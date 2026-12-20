@@ -86,7 +86,9 @@ related_formalizations:
       proof sources for these results are included here.
   - id: https://github.com/TauCetiProject/TauCeti/tree/b6d1ecaf5bf5781b2852ea17e3e2b00f4416afae
     relationship: builds-on
-    note: The proof uses selected modules on singular homology from the Tau Ceti contributors.
+    note: >-
+      The proofs use Tau Ceti's results on singular homology, the variational
+      spectral theorem, and the Rayleigh principle.
   - id: https://github.com/YuanheZ/lean-stat-learning-theory/tree/d0f506f0a695018265dccb33bcb05e2f5ca1c876
     relationship: builds-on
     note: >-

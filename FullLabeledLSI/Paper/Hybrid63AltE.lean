@@ -48,6 +48,7 @@ theorem measurable_pP (hG : GoodBasis μ e) {N : ℕ} (B : Finset (Fin N))
     Measurable fun w : Fin N → Torus d × (Fin J → ℝ) => pP e c B w :=
   measurable_polyF_lf hG B c
 
+set_option maxHeartbeats 400000 in
 theorem pair_moments (hG : GoodBasis μ e) (hmom : HybridPolyMoment μ e lam J)
     (hlam0 : lam 0 = 0) (L B : ℝ) :
     ∃ M8 M4 Kd : ℝ, 0 ≤ M8 ∧ 0 ≤ M4 ∧ 0 ≤ Kd ∧
