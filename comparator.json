@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SharpMeanFieldLSIChallenge.R01_sharp_symmetric_lsi_limit",
+    "SharpMeanFieldLSIChallenge.S01_full_labeled_lsi_limit",
+    "SharpMeanFieldLSIChallenge.NV01_nonvacuous",
+    "SharpMeanFieldLSIChallenge.NV01_prop82_applies"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

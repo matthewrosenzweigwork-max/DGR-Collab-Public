@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Mean-field limit of the log Sobolev constant
+  description: >-
+    We determine the limit of the optimal log Sobolev constant for mean-field
+    Gibbs measures on the unit torus in any positive dimension. We assume that
+    the confinement and interaction potentials are continuous and semiconvex,
+    and that the interaction is symmetric and vanishes on the diagonal.
+    For symmetric observables the limit is the infimum, over single densities,
+    of the dissipation divided by twice the excess free energy. For unrestricted
+    observables we take the corresponding infimum over all finite families of
+    densities and their weights. For the repulsive cosine interaction on the
+    circle with unit coupling and no confinement, the unrestricted limit is
+    strictly smaller. In this example a smooth, strictly positive density
+    attains the scalar infimum and has Poincaré constant below it.
+  authors:
+    - Matias G. Delgadino
+    - Rishabh S. Gvalani
+    - Matthew Rosenzweig
+  license: Apache-2.0
+  responsible_maintainers: [Rishabh Gvalani]
+
+classification:
+  arxiv: [math.PR, math.AP]
+  msc2020: [60E15, 26D10]
+
+sources:
+  - title: Mean-field limit of the log Sobolev constant
+    authors:
+      - Matias G. Delgadino
+      - Rishabh S. Gvalani
+      - Matthew Rosenzweig
+    type: paper
+    relationship: formalizes
+    location: >-
+      Authors' manuscript dated 17 December 2026. See the theorem entitled
+      “Sharp limiting rates” and the subsection “Repulsive interactions and
+      strict separation”, including the proposition on the optimiser at unit coupling.
+    note: >-
+      The original Lean proofs were developed alongside earlier versions of
+      the manuscript. The four statements below identify the results in the
+      revised account. No public preprint identifier was available for this draft.
+  - title: >-
+      Phase transitions, logarithmic Sobolev inequalities, and uniform-in-time
+      propagation of chaos for weakly interacting diffusions
+    authors:
+      - Matías G. Delgadino
+      - Rishabh S. Gvalani
+      - Grigorios A. Pavliotis
+      - Scott A. Smith
+    type: paper
+    id: https://doi.org/10.1007/s00220-023-04659-z
+    location: Communications in Mathematical Physics 401 (2023), 275–323, Theorem 3.3 and Conjecture 1
+    relationship: background
+    note: >-
+      This work motivates the comparison with the scalar limiting constant.
+      The distinction between symmetric and unrestricted observables matters
+      for interpreting that comparison.
+  - title: Uniform log-Sobolev inequalities for mean field particles with flat-convex energy
+    authors: [Songbo Wang]
+    type: paper
+    id: https://arxiv.org/abs/2408.03283v2
+    location: Theorem 1
+    relationship: background
+    note: Wang obtains a bound uniform in the particle number under flat convexity.
+  - title: >-
+      Equivalence between N-particle log-Sobolev inequalities and non-linear
+      Łojasiewicz inequalities for a class of mean field systems
+    authors: [Pierre Monmarché]
+    type: paper
+    id: https://arxiv.org/abs/2609.06574v2
+    relationship: background
+    note: >-
+      The manuscript compares the sharp limits with uniform bounds for a class
+      of mean-field energies treated by Monmarché.
+
+related_formalizations:
+  - id: https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/a2ab45e31ebb916d45b05d9903d8564d8fa28325/projects/sharp-mean-field-lsi
+    relationship: adapts
+    note: >-
+      This distribution contains the Lean proofs needed for four results from
+      the authors' earlier development. It adapts the sources to Lean's module
+      system and provides a shorter independent statement file. The full
+      proof sources for these results are included here.
+  - id: https://github.com/TauCetiProject/TauCeti/tree/b6d1ecaf5bf5781b2852ea17e3e2b00f4416afae
+    relationship: builds-on
+    note: The proof uses selected modules on singular homology from the Tau Ceti contributors.
+  - id: https://github.com/YuanheZ/lean-stat-learning-theory/tree/d0f506f0a695018265dccb33bcb05e2f5ca1c876
+    relationship: builds-on
+    note: >-
+      The development uses the one-dimensional Gaussian log Sobolev inequality
+      formalised by Yuanhe Zhang, Jason D. Lee, and Fanghui Liu. See
+      THIRD_PARTY_NOTICES.md for the source adaptations and licences.
+
+status:
+  scope: >-
+    The four results concern the two limits on the torus, attainment of
+    the scalar infimum for the cosine interaction at unit coupling, and
+    strict separation of the two limits in that example. The comparison
+    does not cover all the additional conclusions of the main theorem, the
+    value of the cosine constants at general coupling, or a whole-space extension.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  count_basis: >-
+    These counts refer to the proof sources. The four deliberate theorem
+    placeholders in Challenge.lean are excluded. The three listed axioms are
+    the only ones permitted by comparator.json.
+
+automation:
+  methods:
+    - method: other
+      framework: ChatGPT, Codex, and Claude
+      tool_setup: >-
+        The authors report assistance with mathematical exploration,
+        literature searches, and exposition in the accompanying manuscript.
+    - method: agent
+      framework: Claude Code and ChatGPT
+      models: [Claude Opus 5.5, Claude Sonnet 5.5, GPT-6 Pro]
+      tool_setup: >-
+        Claude agents contributed Lean definitions, proofs, and checks in the
+        original development. The work on the cosine optimiser began with
+        an informal argument and a partial Lean formalisation produced by
+        GPT-6 Pro. The developers completed the proof in Lean.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents extracted the statements, prepared the independent
+        Challenge and matching Solution, and ran Comparator on the earlier
+        package. They selected the proof dependencies, migrated the modules,
+        and prepared the documentation and metadata for this distribution.
+  notes: >-
+    The authors directed the project and selected the mathematical questions.
+    The available records do not give a complete breakdown of model versions,
+    time, or cost across the development.
+
+fidelity:
+  divergences: >-
+    The manuscript defines the symmetric space by closure of smooth symmetric
+    functions. In Lean the infimum runs over functions in the weighted H¹ space
+    with a pointwise symmetric representative. For each fixed particle number,
+    the Gibbs density is bounded above and away from zero. Smooth approximation
+    followed by averaging over the finite permutation group identifies the two
+    classes up to equality almost everywhere. This identification is not a
+    separate comparison target. Lean states both limits in the extended
+    nonnegative reals. The proof of each limit allows the limiting constant to
+    vanish. The comparison concerns the statements below and makes no claim
+    that every intermediate argument follows the revised manuscript.
+
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5, GPT-6 Astra Pro, OpenAI Codex]
+  notes: >-
+    The original development records human approval by Matthew Rosenzweig of
+    the symmetric and unrestricted statement collections in October 2026, as
+    well as separate automated reviews. Codex agents compared the selected
+    statements with the revised manuscript. The earlier 38-target Comparator
+    run is documented at the pinned source revision above. Its receipt applies
+    to that revision alone. No independent human peer review of this distribution
+    is claimed.
+
+alignment:
+  namespace: SharpMeanFieldLSIChallenge
+  statements:
+    - source: Sharp limiting rates, symmetric limit
+      lean: SharpMeanFieldLSIChallenge.R01_sharp_symmetric_lsi_limit
+      module: Solution
+      note: For symmetric observables the limit is the scalar infimum rStar.
+    - source: Sharp limiting rates, unrestricted limit
+      lean: SharpMeanFieldLSIChallenge.S01_full_labeled_lsi_limit
+      module: Solution
+      note: The infimum rMs ranges over the number of species, their weights, and their densities.
+    - source: Repulsive interactions and strict separation, proposition on the cosine optimiser
+      lean: SharpMeanFieldLSIChallenge.NV01_nonvacuous
+      module: Solution
+      note: >-
+        At unit coupling a smooth positive probability density with positive
+        excess free energy attains rStar. Its Poincaré constant is less than rStar.
+    - source: Repulsive interactions and strict separation, cosine model at unit coupling
+      lean: SharpMeanFieldLSIChallenge.NV01_prop82_applies
+      module: Solution
+      note: Both particle constants converge and rMs is strictly smaller than rStar.
