@@ -51,8 +51,9 @@ $$
 We take the same infimum over symmetric observables to define
 $r_N^{\mathrm{sym}}$. Here $H^1(P_N)$ consists of real functions whose
 values and weak gradients are square integrable with respect to $P_N$.
-Lean defines weak derivatives on the periodic lift and requires a
-representative unchanged by every permutation of the particle labels.
+Lean defines weak derivatives on the periodic lift. For the symmetric
+infimum, it requires a representative unchanged by every permutation
+of the particle labels.
 The manuscript uses the $H^1(P_N)$ closure of smooth symmetric functions.
 These descriptions agree up to null sets. For fixed $N$, the Gibbs density
 is bounded above and away from zero, so one can approximate in the usual

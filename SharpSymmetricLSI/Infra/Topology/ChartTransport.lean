@@ -1,6 +1,7 @@
 module
 
 public import SharpSymmetricLSI.Infra.Topology.Gluing
+import all SharpSymmetricLSI.Vendor.TauCeti.Topology.Category.TopPair
 
 @[expose] public section
 

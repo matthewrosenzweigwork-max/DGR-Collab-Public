@@ -2,6 +2,7 @@ module
 
 public import SharpSymmetricLSI.Infra.Topology.Gluing
 public import SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.DirectedUnion
+import all SharpSymmetricLSI.Vendor.TauCeti.Topology.Category.TopPair
 
 @[expose] public section
 

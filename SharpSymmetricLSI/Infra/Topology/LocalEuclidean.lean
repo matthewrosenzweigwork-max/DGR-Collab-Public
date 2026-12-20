@@ -3,6 +3,8 @@ module
 public import SharpSymmetricLSI.Infra.Topology.Gluing
 public import SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.DiskSphere
 public import Mathlib.Analysis.Convex.Contractible
+import all SharpSymmetricLSI.Vendor.TauCeti.Topology.Category.TopPair
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Reduced
 
 @[expose] public section
 

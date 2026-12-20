@@ -5,6 +5,8 @@ public import SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Triple
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Data.ZMod.Basic
+import all SharpSymmetricLSI.Vendor.TauCeti.Topology.Category.TopPair
+import all SharpSymmetricLSI.Vendor.TauCeti.Topology.Category.TopTriple
 
 @[expose] public section
 
