@@ -26,5 +26,7 @@ They include the one-dimensional Gaussian log Sobolev inequality.
 The [original notice](SharpSymmetricLSI/Vendor/SLT/NOTICE) records the changes
 to import paths and the port to the pinned Lean and Mathlib versions.
 We also adapted these files to Lean’s module system for this distribution.
+In `GaussianPoincare/LevyContinuity.lean`, we added `import all Mathlib.Tactic.CongrExclamation`
+to make the private congruence lemma used by `convert` available to the original proof.
 The [Apache License 2.0](SharpSymmetricLSI/Vendor/SLT/LICENSE) accompanies
 the sources.

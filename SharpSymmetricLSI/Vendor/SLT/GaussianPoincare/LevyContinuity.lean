@@ -22,6 +22,7 @@ public import Mathlib.MeasureTheory.Measure.LevyConvergence
 public import Mathlib.Topology.MetricSpace.Sequences
 public import Mathlib.Order.Monotone.Union
 public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+import all Mathlib.Tactic.CongrExclamation
 
 @[expose] public section
 
