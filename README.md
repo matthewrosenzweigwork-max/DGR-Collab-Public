@@ -18,7 +18,7 @@ The catalogue is organized by research theme. Each project has one home, with it
 
 ## Functional inequalities for mean-field systems
 
-- **[The mean-field limit of the log Sobolev constant](projects/sharp-mean-field-lsi/)** — the [manuscript](projects/sharp-mean-field-lsi/manuscript/paper.pdf) identifies the sharp limits for symmetric and unrestricted observables and shows that they can differ. The [comparison with Lean](projects/sharp-mean-field-lsi/CORRESPONDENCE.md) explains the scope of the [original formalisation](projects/sharp-mean-field-lsi/lean/comparator/) and the [standalone package prepared for Palomar](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/98d942af3b7eef8f88699f5e47e9053067b84aea), including where the proofs differ. See the [verification records](projects/sharp-mean-field-lsi/verification/) for both comparisons and the separate results on singular interactions.
+- **[The mean-field limit of the log Sobolev constant](projects/sharp-mean-field-lsi/)** — the [manuscript](projects/sharp-mean-field-lsi/manuscript/paper.pdf) identifies the sharp limits for symmetric and unrestricted observables and shows that they can differ. The [comparison with Lean](projects/sharp-mean-field-lsi/CORRESPONDENCE.md) explains the scope of the [original formalisation](projects/sharp-mean-field-lsi/lean/comparator/) and the [standalone package prepared for Palomar](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/palomar-lsi), including where the proofs differ. See the [verification records](projects/sharp-mean-field-lsi/verification/) for both comparisons and the separate results on singular interactions.
 - **[Singular Riesz functional inequalities](projects/singular-riesz-functional-inequalities/)** — links to the existing public formalization of periodic LSI/Poincaré inequalities and whole-space Riesz Poincaré inequalities.
 - **[Homogeneous attractive-log LSI](projects/attractive-log-uniform-lsi/)** also belongs to this theme.
 
@@ -26,7 +26,7 @@ The catalogue is organized by research theme. Each project has one home, with it
 
 **Manuscript status**, **formal verification**, and **manuscript–Lean correspondence** are separate. A checked Lean result does not imply that every assertion in a companion working draft has been formalized, or that the authors have completed their review of the draft. Consult each project's scope and verification records.
 
-The four working manuscripts marked with a DRAFT watermark include a Statement on AI use. They are AI-generated working manuscripts, and the authors have not yet reviewed and independently verified all AI-generated content. The authors are formalizing results in Lean and reworking the natural-language presentation. Statements, proofs, references and exposition remain subject to correction.
+The four working manuscripts carry a DRAFT watermark and a Statement on AI use. They are AI-generated working manuscripts, and the authors have not yet reviewed and independently verified all AI-generated content. The authors are formalizing results in Lean and reworking the natural-language presentation. Statements, proofs, references and exposition remain subject to correction.
 
 ## Using the Lean sources
 

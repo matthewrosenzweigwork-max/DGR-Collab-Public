@@ -27,7 +27,7 @@ At unit coupling, the scalar quotient has a smooth, strictly positive optimiser 
 
 ## The manuscript and the formalisation
 
-The manuscript and the Lean proofs were developed alongside one another. Several proofs changed during revision. For example, in Section 5.2 the manuscript uses a bound on the partition function to compare relative entropies. The Lean proof first establishes an entropy bound for symmetric measures and uses it to bound the partition function.
+In Section 5.2 the manuscript uses a bound on the partition function to compare relative entropies. The Lean proof first establishes an entropy bound for symmetric measures and uses it to bound the partition function.
 
 The [section-by-section comparison](CORRESPONDENCE.md) explains which results are formalised, how the proofs differ, and which results on singular interactions go beyond the manuscript.
 
@@ -35,7 +35,7 @@ Both Lean packages establish every conclusion of Theorem 2.1 and strict separati
 
 | Lean package | Statements and proofs | Local Comparator result |
 | --- | --- | --- |
-| [Standalone package for Palomar](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/98d942af3b7eef8f88699f5e47e9053067b84aea) | [Challenge](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/blob/98d942af3b7eef8f88699f5e47e9053067b84aea/Challenge.lean) · [Solution](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/blob/98d942af3b7eef8f88699f5e47e9053067b84aea/Solution.lean) · [Manuscript references](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/blob/98d942af3b7eef8f88699f5e47e9053067b84aea/formalization.yaml#L208) | [47 statements passed](verification/palomar-lsi/verification-receipt.json) |
+| [Standalone package for Palomar](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/palomar-lsi) | [Challenge](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/blob/98d942af3b7eef8f88699f5e47e9053067b84aea/Challenge.lean) · [Solution](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/blob/98d942af3b7eef8f88699f5e47e9053067b84aea/Solution.lean) · [Manuscript references](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/blob/palomar-lsi/formalization.yaml) | [47 statements passed](verification/palomar-lsi/verification-receipt.json) |
 | [Original package on this branch](lean/comparator/) | [Challenge](lean/comparator/Challenge.lean) · [Solution](lean/comparator/Solution.lean) · [Manuscript references](CORRESPONDENCE.md#the-38-comparator-statements) | [38 statements passed](lean/comparator/verification-receipt.json) |
 
 The two lists overlap. The [verification records](verification/README.md#comparator-checks-for-the-manuscript) describe the scope of each run and the separate checks of supporting proofs. Palomar registration and review are separate from these local checks.
