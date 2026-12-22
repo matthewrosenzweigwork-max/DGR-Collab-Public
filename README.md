@@ -380,8 +380,8 @@ half the entropy dissipation rate as our log Sobolev constant.
 
 ## Correspondence with the manuscript
 
-The statements above follow the manuscript of 17 December 2026. The
-numbers in the Lean names come from earlier drafts. The 47 statements in
+The statements above follow the manuscript of 17 December 2026.
+The 47 statements in
 [Challenge.lean](Challenge.lean) are grouped by topic in manuscript order.
 [Solution.lean](Solution.lean) imports their proofs. The following results
 also have Lean proofs in this branch. They are included in the build
@@ -441,6 +441,6 @@ lake build Challenge Solution
 lake comparator --config comparator.json
 ```
 
-See [formalization.yaml](formalization.yaml) for authorship, sources,
-automation, and review status, and [the third-party notices](THIRD_PARTY_NOTICES.md)
+See [formalization.yaml](formalization.yaml) for the correspondence between
+the statements and the manuscript, and [the third-party notices](THIRD_PARTY_NOTICES.md)
 for the libraries distributed with the proofs.

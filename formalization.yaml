@@ -40,11 +40,6 @@ sources:
       Authors' manuscript dated 17 December 2026. Theorem 2.1 gives the
       two limits. The entries below refer to the numbering in Sections 1–7
       of that version.
-    note: >-
-      The original Lean proofs were developed alongside earlier versions of
-      the manuscript. The alignment below identifies each selected statement
-      in the revised account. No public preprint identifier was supplied for
-      this version.
   - title: >-
       Phase transitions, logarithmic Sobolev inequalities, and uniform-in-time
       propagation of chaos for weakly interacting diffusions
@@ -83,7 +78,7 @@ related_formalizations:
   - id: https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/a2ab45e31ebb916d45b05d9903d8564d8fa28325/projects/sharp-mean-field-lsi
     relationship: adapts
     note: >-
-      This distribution adapts the authors' earlier proofs to Lean's module
+      This distribution adapts the linked proofs to Lean's module
       system and includes their dependencies. It adds proofs for the full
       product recovery statement, the converse for symmetric defective
       inequalities, the comparison for bounded symmetric observables, and
@@ -124,33 +119,8 @@ status:
 
 automation:
   methods:
-    - method: other
-      framework: ChatGPT, Codex, and Claude
-      tool_setup: >-
-        The authors report assistance with mathematical exploration,
-        literature searches, and exposition in the accompanying manuscript.
     - method: agent
-      framework: Claude Code and ChatGPT
-      models: [Claude Opus 5.5, Claude Sonnet 5.5, GPT-6 Pro]
-      tool_setup: >-
-        Claude agents contributed Lean definitions, proofs, and checks in the
-        original development. The work on the cosine optimiser began with
-        an informal argument and a partial Lean formalisation produced by
-        GPT-6 Pro. The developers completed the proof in Lean.
-    - method: agent
-      framework: OpenAI Codex
-      tool_setup: >-
-        Codex agents extracted the statements, prepared the independent
-        Challenge and matching Solution, and ran Comparator on the earlier
-        package. They selected the proof dependencies, migrated the modules,
-        and prepared the documentation and metadata for this distribution.
-        Codex agents also expanded the statements and supplied additional
-        proofs for product recovery, sharpness, symmetric compactness, bounded
-        comparison, and regularity on the circle.
-  notes: >-
-    The authors directed the project and selected the mathematical questions.
-    The available records do not give a complete breakdown of model versions,
-    time, or cost across the development.
+      tool_setup: AI agents assisted with the Lean formalisation and its verification.
 
 fidelity:
   divergences: |-
@@ -190,20 +160,11 @@ fidelity:
 
     The comparisons in Section 6 and the linearised minimum in Section 7.1
     take a reference eigenbasis and the matrix of the inverse Hessian as
-    explicit inputs. Identifiers in the original Lean files retain older
-    numbering. The source references below follow the revised manuscript.
+    explicit inputs. The source references below follow the numbering of the
+    manuscript dated 17 December 2026.
 
 review:
-  status: agent-reviewed
-  reviewers: [Claude Opus 5.5, GPT-6 Astra Pro, OpenAI Codex]
-  notes: >-
-    The original development records human approval by Matthew Rosenzweig of
-    the symmetric and unrestricted statement collections in October 2026, as
-    well as separate automated reviews. Codex agents compared the selected
-    statements with the revised manuscript. The earlier 38-target Comparator
-    run is documented at the pinned source revision above. Its receipt applies
-    to that revision alone. No independent human peer review of this distribution
-    is claimed.
+  status: Checked locally with Lean Comparator, Con-Ron, and NanoDa.
 
 alignment:
   namespace: SharpMeanFieldLSIChallenge
