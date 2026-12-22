@@ -26,7 +26,7 @@ project:
 
 classification:
   arxiv: [math.PR, math.AP]
-  msc2020: [60E15, 26D10]
+  msc2020: ["60E15", "26D10"]
 
 sources:
   - title: The mean-field limit of the log Sobolev constant
