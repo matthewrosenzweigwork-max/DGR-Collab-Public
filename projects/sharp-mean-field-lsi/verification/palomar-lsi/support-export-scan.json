@@ -1,0 +1,30 @@
+{
+  "scope": "Read-only scan of explicit theorem records in the frozen Solution export, separate from the kernel verification result.",
+  "export_sha256": "bc1d8a5b17b76b6052447b0621488e5b99e7ba04b21b84dbcda2f978449e91d3",
+  "export_bytes": 1191441993,
+  "selected_target_count": 47,
+  "all_selected_targets_present": true,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "additional_named_theorem_checks": {
+    "SharpLSI.prop_compactness": true,
+    "SharpLSI.prop_compactness_exists": false,
+    "SharpLSI.gibbs_compactness": false,
+    "SharpLSI.FL.joint_rate": false,
+    "SharpLSI.FL.joint_replace": true,
+    "SharpLSI.FL.product_recovery": true,
+    "SharpLSI.symmetric_joint_compactness": false,
+    "SharpLSI.circle_quantitative_lsi": true,
+    "SharpLSI.mf_evolution": true,
+    "SharpLSI.flow_stability": true,
+    "SharpLSI.aemeasurable_dissipation_mild": false,
+    "SharpLSI.FL.Ex.LaneD.nonlinear_equality": false,
+    "SharpLSI.rStar_le_cosWd": false,
+    "SharpLSI.cosine_generator_ibp": false,
+    "SharpLSI.cosine_hessian": false,
+    "SharpLSI.ent_le_two_centered": false
+  }
+}

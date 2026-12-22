@@ -1,16 +1,51 @@
 # Sharp mean-field LSI rates and singular counterexamples
 
-Matias G. Delgadino, Rishabh Gvalani and Matthew Rosenzweig
+Matias G. Delgadino, Rishabh S. Gvalani, and Matthew Rosenzweig
 
-This project brings together the originally accepted symmetric and unrestricted logarithmic Sobolev developments and later checked Lean declarations, including singular-interaction counterexamples.
+## The mean-field limit of the log Sobolev constant
+
+**[Read the manuscript (44 pages)](manuscript/paper.pdf)** · [LaTeX source](manuscript/source/main.tex) · [Comparison with Lean](CORRESPONDENCE.md)
+
+The manuscript, dated 17 December 2026, gives a natural-language account of the main results of the Lean formalisation.
+
+How does the optimal log Sobolev constant of a mean-field Gibbs measure behave as the number of particles tends to infinity? The Gibbs measure is invariant under permutations of the particles. One might therefore expect to recover the limiting constant by considering only symmetric observables. We show that this restriction can change the answer.
+
+We work on the unit torus with continuous, semiconvex confinement and interaction potentials. The interaction is symmetric and vanishes on the diagonal. We identify both limits.
+
+- For **symmetric observables**, the limiting constant is the infimum, over one-particle densities, of the free energy dissipation divided by twice the excess of the free energy over its minimum.
+- For **unrestricted observables**, we can divide the particle labels into groups and assign a different density to each group. All groups interact through their weighted mean density. The limiting constant is obtained by taking the corresponding infimum over the densities, the group proportions, and the number of groups.
+
+The two limits are positive under exactly the same conditions. They can nevertheless differ. On the circle, take no confinement and the repulsive interaction
+
+$$
+W(x,y)=\kappa\bigl(\cos(2\pi(x-y))-1\bigr),\qquad \kappa>0.
+$$
+
+The unrestricted constant converges to $4\pi^2$, whereas the symmetric constant converges to a strictly larger value. In the unrestricted problem, two equally weighted groups can change their densities in opposite directions while keeping their mean density fixed.
+
+At unit coupling, the scalar quotient has a smooth, strictly positive optimiser whose Poincaré constant is strictly smaller than the scalar log Sobolev limit.
+
+## The manuscript and the formalisation
+
+The manuscript and the Lean proofs were developed alongside one another. Several proofs changed during revision. For example, in Section 5.2 the manuscript uses a bound on the partition function to compare relative entropies. The Lean proof first establishes an entropy bound for symmetric measures and uses it to bound the partition function.
+
+The [section-by-section comparison](CORRESPONDENCE.md) explains which results are formalised, how the proofs differ, and which results on singular interactions go beyond the manuscript.
+
+Both Lean packages establish every conclusion of Theorem 2.1 and strict separation for every positive cosine coupling. The standalone package prepared for Palomar also states the full product recovery result of Proposition 3.2 under the manuscript's semiconvexity assumptions.
+
+| Lean package | Statements and proofs | Local Comparator result |
+| --- | --- | --- |
+| [Standalone package for Palomar](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/98d942af3b7eef8f88699f5e47e9053067b84aea) | [Challenge](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/blob/98d942af3b7eef8f88699f5e47e9053067b84aea/Challenge.lean) · [Solution](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/blob/98d942af3b7eef8f88699f5e47e9053067b84aea/Solution.lean) · [Manuscript references](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/blob/98d942af3b7eef8f88699f5e47e9053067b84aea/formalization.yaml#L208) | [47 statements passed](verification/palomar-lsi/verification-receipt.json) |
+| [Original package on this branch](lean/comparator/) | [Challenge](lean/comparator/Challenge.lean) · [Solution](lean/comparator/Solution.lean) · [Manuscript references](CORRESPONDENCE.md#the-38-comparator-statements) | [38 statements passed](lean/comparator/verification-receipt.json) |
+
+The two lists overlap. The [verification records](verification/README.md#comparator-checks-for-the-manuscript) describe the scope of each run and the separate checks of supporting proofs. Palomar registration and review are separate from these local checks.
 
 ## Release status
 
-The distributed source is pinned to `matthewrosenzweigwork-max/DGPS-LSI-` commit `40f266f117e2ac74b447f5fa7372ba2d0355b327` on `codex/dgps-lsi-audit-certification`. This refresh preserves the accepted legacy and singular developments and includes the later T01-led repair campaign. It does not replace the separate DGPS `main` branch or alter the manuscript.
+The original Lean development is pinned to `matthewrosenzweigwork-max/DGPS-LSI-` commit `40f266f117e2ac74b447f5fa7372ba2d0355b327` on `codex/dgps-lsi-audit-certification`. This refresh preserves the accepted legacy and singular developments and includes the later T01-led repair campaign.
 
 - **Current cloud release gate: PASS.** Fresh root and combined checks passed with unchanged source; all 35 selected type outputs are present and their axiom closures contain only `propext`, `Classical.choice` and `Quot.sound`. See the [dated release verification record](verification/release-verification-20261030.md) and [axiom results](verification/release-20261030/PUBLIC_AXIOM_RESULTS.json).
 - **Prior T01 verification:** the [29 October final-root acceptance record](https://github.com/matthewrosenzweigwork-max/DGPS-LSI-/blob/40f266f117e2ac74b447f5fa7372ba2d0355b327/Campaign/repair/20261028/checks/T01_FINAL_ROOT_ACCEPTANCE.json) already reports internal acceptance; this is distinct from author review and from the new cloud integration gate. Author-facing status remains applied/pending review where recorded.
-- **Manuscript:** no revised manuscript is included. This source release is not certification of every statement in the original expanded T01–T14 natural-language campaign.
 
 The governing [repair contract](https://github.com/matthewrosenzweigwork-max/DGPS-LSI-/blob/40f266f117e2ac74b447f5fa7372ba2d0355b327/Campaign/repair/20261028/MASTER_EXECUTION_PROMPT.md) calls for T01 sharp limits and eventual subcritical inequalities, T14 and the subsequent repair queue, with targeted changed-closure checks and a separate final T01 verification—not a fresh global audit after every repair.
 

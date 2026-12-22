@@ -1,5 +1,18 @@
 # Verification records
 
+## Comparator checks for the manuscript
+
+Both runs used Lean 4.35.0-rc3 and the same Mathlib revision. In each run, Comparator matched the selected statements in the Challenge with the proofs in the Solution. Lean's default kernel, NanoDa, and Con-Ron accepted both solutions.
+
+| Date | Source | Evidence |
+| --- | --- | --- |
+| 22 December 2026 | [Standalone package prepared for Palomar at `98d942a`](https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/98d942af3b7eef8f88699f5e47e9053067b84aea) | [47 statements, tool versions, export hashes, and kernel results](palomar-lsi/verification-receipt.json) |
+| 19 December 2026 | [Original package](../lean/comparator/) | [38 statements and three negative controls](../lean/comparator/verification-receipt.json) |
+
+The standalone run reused compiled modules and generated fresh exports. All 1,014 Lean files and four configuration files matched the pinned commit. The [export record](palomar-lsi/support-export-scan.json) reports which of 16 supporting theorems occur by name in that export. Lean also [replayed the declarations in all 12 modules containing those theorems](palomar-lsi/support-replay.json), using each module's compiled imports.
+
+The [statement index](palomar-lsi/statement-comparison.json) gives the names, files, and line numbers in both revisions. The [manuscript comparison](../CORRESPONDENCE.md) explains the mathematical scope and differences in the proofs. These records describe local proof checks. Palomar registration and editorial review are separate.
+
 ## Current source refresh
 
 Source pin: `40f266f117e2ac74b447f5fa7372ba2d0355b327`. Current cloud combined gate: **PASS**. See [the dated current release record](release-verification-20261030.md); do not use the historical receipts below as certification of the refreshed entire tree. The new gate selects `DGPS` plus explicit T05/T06 imports and inspects 35 public declarations; this is an inventory, not a count of 35 independent campaign obligations.

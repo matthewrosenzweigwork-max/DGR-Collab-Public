@@ -1,0 +1,92 @@
+{
+  "scope": "Lean kernel replay of the declarations in each named module from its existing imports. This supplements the separate 47-target Comparator run.",
+  "started_utc": "2026-12-22T20:49:31.863175+00:00",
+  "status": "pass",
+  "modules": {
+    "SharpSymmetricLSI.Statements.R04_Prop_2_3": {
+      "exit": 0,
+      "seconds": 25.37,
+      "output": "replaying SharpSymmetricLSI.Statements.R04_Prop_2_3",
+      "error": "",
+      "source_sha256": "dbd4c6b0569c2942ea6539d921c512f5c3da048c248434cef0ed1721638ca978"
+    },
+    "SharpSymmetricLSI.Statements.R30_Gibbs_Compactness": {
+      "exit": 0,
+      "seconds": 6.97,
+      "output": "replaying SharpSymmetricLSI.Statements.R30_Gibbs_Compactness",
+      "error": "",
+      "source_sha256": "80cbd22ca0aaee8a936decd47f3a87c2078f72b80ffffa8087e1b2a5958008ab"
+    },
+    "FullLabeledLSI.Statements.S26_Lemma_7_1": {
+      "exit": 0,
+      "seconds": 12.84,
+      "output": "replaying FullLabeledLSI.Statements.S26_Lemma_7_1",
+      "error": "",
+      "source_sha256": "4715901e8b5cbfc45725c9605d2fc476bffa7e2584b694ba48cfef84666bfb2a"
+    },
+    "FullLabeledLSI.Statements.S08_Prop_3_2": {
+      "exit": 0,
+      "seconds": 12.41,
+      "output": "replaying FullLabeledLSI.Statements.S08_Prop_3_2",
+      "error": "",
+      "source_sha256": "6fd780e810e22a77f78041b56622cad9a986e0fee8327fe66d9454dd807a78e6"
+    },
+    "SharpSymmetricLSI.ManuscriptComparison": {
+      "exit": 0,
+      "seconds": 8.76,
+      "output": "replaying SharpSymmetricLSI.ManuscriptComparison",
+      "error": "",
+      "source_sha256": "dce39f2813b7466fa69ad9b3556b3b4186572140cf1ed210bf3ab3988b54a31d"
+    },
+    "SharpSymmetricLSI.Statements.R10_Lemma_3_2": {
+      "exit": 0,
+      "seconds": 21.13,
+      "output": "replaying SharpSymmetricLSI.Statements.R10_Lemma_3_2",
+      "error": "",
+      "source_sha256": "ab5df9c8d287aa89179cb9a8976e0184891be1e961a1d25b67b1f4834159184c"
+    },
+    "SharpSymmetricLSI.Statements.R36_Lemma_A_1": {
+      "exit": 0,
+      "seconds": 23.13,
+      "output": "replaying SharpSymmetricLSI.Statements.R36_Lemma_A_1",
+      "error": "",
+      "source_sha256": "23bc015b6f880fe23f863564dcf4e4cfd892a6438a734cbd79831f54a650ebf7"
+    },
+    "SharpSymmetricLSI.Paper.R36Meas2": {
+      "exit": 0,
+      "seconds": 41.32,
+      "output": "replaying SharpSymmetricLSI.Paper.R36Meas2",
+      "error": "",
+      "source_sha256": "b94137cf36fbfea25a0cfc0a2092e325552b2236365a7a2f918d97e635fe0058"
+    },
+    "FullLabeledLSI.Examples.E01h9_Final": {
+      "exit": 0,
+      "seconds": 34.97,
+      "output": "replaying FullLabeledLSI.Examples.E01h9_Final",
+      "error": "",
+      "source_sha256": "c7c07ab388315cfa7a49c61b7766dc3be76220713403a778f550ba6407dc3f33"
+    },
+    "SharpSymmetricLSI.Paper.CosineD7": {
+      "exit": 0,
+      "seconds": 19.66,
+      "output": "replaying SharpSymmetricLSI.Paper.CosineD7",
+      "error": "",
+      "source_sha256": "491a05e198b57161cbf3f19c08b84d3afa2fc5ee174290b33c7575c66ca9b030"
+    },
+    "SharpSymmetricLSI.Statements.R41_Lemma_3_7": {
+      "exit": 0,
+      "seconds": 35.53,
+      "output": "replaying SharpSymmetricLSI.Statements.R41_Lemma_3_7",
+      "error": "",
+      "source_sha256": "346aec2e9c3d1136a4dc581b9471065d960a88e6bede8249c14664fa65e719ce"
+    },
+    "SharpSymmetricLSI.Statements.R42_Lemma_3_8": {
+      "exit": 0,
+      "seconds": 8.48,
+      "output": "replaying SharpSymmetricLSI.Statements.R42_Lemma_3_8",
+      "error": "",
+      "source_sha256": "a8a45025d338e244eb7345766911d6c69b44619b5ce105f7951a117fa139e3da"
+    }
+  },
+  "completed_utc": "2026-12-22T20:53:42.499205+00:00"
+}

@@ -1,0 +1,2103 @@
+{
+  "schema_version": 1,
+  "scope": "The two lists of Comparator statements are compared at the Git revisions below. The index distinguishes the statements selected for comparison, the supporting results present by name in the export, and the results proved in the imported modules. Verification records for the standalone package are stored on the main branch.",
+  "repository": "https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public.git",
+  "main": {
+    "branch": "main",
+    "revision": "a2ab45e31ebb916d45b05d9903d8564d8fa28325",
+    "config": "projects/sharp-mean-field-lsi/lean/comparator/comparator.json",
+    "receipt": "projects/sharp-mean-field-lsi/lean/comparator/verification-receipt.json",
+    "receipt_sha256": "98b8286cf8782a57cd170fe71587a047de163c8c690b06db950ce5c65361444f",
+    "receipt_status": "pass",
+    "receipt_completed_utc": "2026-12-19T02:33:06.751762+00:00",
+    "matched_package_hashes": 10,
+    "matched_lean_source_digest": "1743413bc9777cae8420e3644830f367ba7f38807df5be3c4db679c6fde5c7e3",
+    "matched_lean_source_count": 1046,
+    "source_scope": "Tracked Lean files under projects/sharp-mean-field-lsi/lean/ excluding Campaign/. The SHA-256 of this exact sorted digest map matches the committed receipt. This check does not certify Campaign files.",
+    "comparator_target_count": 38
+  },
+  "palomar": {
+    "branch": "palomar-lsi",
+    "revision": "98d942af3b7eef8f88699f5e47e9053067b84aea",
+    "config": "comparator.json",
+    "revision_receipt": "projects/sharp-mean-field-lsi/verification/palomar-lsi/verification-receipt.json",
+    "revision_receipt_sha256": "79c384ae867a527a28037eb2527cb51d1a3001f6450c59191dda4f337f00798e",
+    "receipt_status": "pass",
+    "receipt_completed_utc": "2026-12-22T20:59:57.124618+00:00",
+    "matched_input_hashes": 1018,
+    "matched_lean_source_count": 1014,
+    "matched_configuration_count": 4,
+    "challenge_lines": 990,
+    "challenge_bytes": 49665,
+    "comparator_target_count": 47,
+    "support_replay_receipt": "projects/sharp-mean-field-lsi/verification/palomar-lsi/support-replay.json",
+    "support_modules_replayed": 12,
+    "solution_export_scan": "projects/sharp-mean-field-lsi/verification/palomar-lsi/support-export-scan.json",
+    "verification_scope": "Local verification. The receipt does not establish publication, Palomar registration, or editorial review.",
+    "full_run_receipt_sha256": "c85bedd0ff948cad7bf590a04be84bdaec00efff5fbd7b20a0851d3edd2dc7e5"
+  },
+  "shared_verification": {
+    "lean": "Lean (version 4.35.0-rc3, aarch64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)",
+    "mathlib": "ec6a61cec0d8f9fda04453e9bb5761a79aa43a70",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "definition_holes": [],
+    "accepted_by": [
+      "Lean default kernel",
+      "NanoDa",
+      "Con-Ron"
+    ]
+  },
+  "counts": {
+    "main": 38,
+    "palomar": 47,
+    "same_name": 32,
+    "main_only_names": 6,
+    "palomar_only_names": 15,
+    "net_change": 9,
+    "main_conclusions_retained_as_equal_or_stronger_targets": 33,
+    "main_formal_proofs_still_declared_in_palomar_sources": 38,
+    "main_support_only_originals_named_in_palomar_export": 2,
+    "main_support_only_originals_absent_by_name_from_palomar_export": 3,
+    "same_name_same_proposition": 26,
+    "same_name_expanded_definition": 6,
+    "support_only": 5,
+    "stronger_replacement": 1,
+    "additional": 14
+  },
+  "selection_rationale": "The standalone Challenge imports only Mathlib and fits within 1,000 lines and 100 KiB. The five technical statements on compactness and joint replacement use additional definitions. Their proofs remain in the imported modules.",
+  "method": "Read the two configurations and proof sources from Git objects at the listed commits. Matched both receipts to those objects. Compared the bodies of all 32 common propositions after unfolding the aliases listed in their individual rows, ignoring spacing, comments, and the rho/ρ and Real/ℝ spelling variants. All 32 wrappers cite the same original theorem on both branches. Verified that each of the 38 original theorem signatures remains in the Palomar sources. This cross-branch comparison is a source audit, separate from the two successful local Comparator runs.",
+  "main_only_names": [
+    "SharpMeanFieldLSIChallenge.R04_prop_compactness",
+    "SharpMeanFieldLSIChallenge.R04_prop_compactness_exists",
+    "SharpMeanFieldLSIChallenge.S08_product_recovery",
+    "SharpMeanFieldLSIChallenge.S26_joint_rate",
+    "SharpMeanFieldLSIChallenge.S26_joint_replace",
+    "SharpMeanFieldLSIChallenge.R30_gibbs_compactness"
+  ],
+  "palomar_only_names": [
+    "SharpMeanFieldLSIChallenge.S08_product_recovery_full",
+    "SharpMeanFieldLSIChallenge.R35_rStar_eq_smooth_inf",
+    "SharpMeanFieldLSIChallenge.R03_le_rStar_of_uniform_defective",
+    "SharpMeanFieldLSIChallenge.S11_defective_optimal",
+    "SharpMeanFieldLSIChallenge.R04_symmetric_bounded_comparison",
+    "SharpMeanFieldLSIChallenge.R04_symmetric_poincare_limit",
+    "SharpMeanFieldLSIChallenge.E01_logarithmic_equation",
+    "SharpMeanFieldLSIChallenge.R40_cosine_defective",
+    "SharpMeanFieldLSIChallenge.R39_cosine_labeled_poincare",
+    "SharpMeanFieldLSIChallenge.R39_cosine_labeled_lsi",
+    "SharpMeanFieldLSIChallenge.R39_cosine_uniform_all",
+    "SharpMeanFieldLSIChallenge.R43_cosine_labeled_constants",
+    "SharpMeanFieldLSIChallenge.R43_cosine_labeled_lsi_rothaus",
+    "SharpMeanFieldLSIChallenge.R43_bb_hypothesis_fails",
+    "SharpMeanFieldLSIChallenge.R37_physical_convention"
+  ],
+  "targets": [
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.R01_sharp_symmetric_lsi_limit",
+        "index": 1,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1425
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1814
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 434
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.sharp_symmetric_lsi_limit",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/SharpSymmetricLSI/Statements/R01_Theorem_1_1.lean",
+          "line": 35
+        },
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R01_Theorem_1_1.lean",
+          "line": 39
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R01_sharp_symmetric_lsi_limit",
+        "index": 1,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 503
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 26
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.R01_equilibrium_of_rStar_pos",
+        "index": 2,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1432
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1817
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 437
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.equilibrium_of_rStar_pos",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/SharpSymmetricLSI/Statements/R01_Theorem_1_1.lean",
+          "line": 42
+        },
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R01_Theorem_1_1.lean",
+          "line": 46
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R01_equilibrium_of_rStar_pos",
+        "index": 12,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 603
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 127
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.R01_sharp_symmetric_lsi_finiteN",
+        "index": 3,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1443
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1820
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 440
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.sharp_symmetric_lsi_finiteN",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/SharpSymmetricLSI/Statements/R01_Theorem_1_1.lean",
+          "line": 52
+        },
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R01_Theorem_1_1.lean",
+          "line": 56
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R01_sharp_symmetric_lsi_finiteN",
+        "index": 3,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 516
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 39
+        }
+      },
+      "relationship": "same_name_expanded_definition",
+      "expanded_definitions": [
+        "FiniteNConclusion"
+      ]
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.R02_prop_equilibrium",
+        "index": 4,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1450
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1823
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 443
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.prop_equilibrium",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/SharpSymmetricLSI/Statements/R02_Prop_2_1.lean",
+          "line": 46
+        },
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R02_Prop_2_1.lean",
+          "line": 50
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R02_prop_equilibrium",
+        "index": 13,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 614
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 138
+        }
+      },
+      "relationship": "same_name_expanded_definition",
+      "expanded_definitions": [
+        "EquilibriumConclusion"
+      ]
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.R03_prop_defective",
+        "index": 5,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1457
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1826
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 446
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.prop_defective",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/SharpSymmetricLSI/Statements/R03_Prop_2_2.lean",
+          "line": 32
+        },
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R03_Prop_2_2.lean",
+          "line": 36
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R03_prop_defective",
+        "index": 17,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 664
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 188
+        }
+      },
+      "relationship": "same_name_expanded_definition",
+      "expanded_definitions": [
+        "DefectiveConclusion"
+      ]
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.R04_prop_compactness",
+        "index": 6,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1464
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1829
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 449
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.prop_compactness",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/SharpSymmetricLSI/Statements/R04_Prop_2_3.lean",
+          "line": 75
+        },
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R04_Prop_2_3.lean",
+          "line": 79
+        },
+        "declaration_signature_unchanged": true,
+        "in_palomar_solution_export_by_name": true,
+        "separate_local_lean_module_replay": true
+      },
+      "palomar": null,
+      "relationship": "support_only",
+      "explanation": "The full statement constructs the basis, inverse, Gaussian measure, functional inequalities, and subsequential compactness. Two shorter targets extract the symmetric comparison and the Poincaré conclusion, which do not imply the full statement.",
+      "related_non_equivalent_targets": [
+        "SharpMeanFieldLSIChallenge.R04_symmetric_bounded_comparison",
+        "SharpMeanFieldLSIChallenge.R04_symmetric_poincare_limit"
+      ]
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.R04_prop_compactness_exists",
+        "index": 7,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1471
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1832
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 452
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.prop_compactness_exists",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/SharpSymmetricLSI/Statements/R04_Prop_2_3.lean",
+          "line": 90
+        },
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R04_Prop_2_3.lean",
+          "line": 94
+        },
+        "declaration_signature_unchanged": true,
+        "in_palomar_solution_export_by_name": false,
+        "separate_local_lean_module_replay": true
+      },
+      "palomar": null,
+      "relationship": "support_only",
+      "explanation": "The existential formulation of the Gaussian inputs follows from the concrete compactness theorem. The two comparison targets assume relevant spectral data and do not assert this existence result.",
+      "related_non_equivalent_targets": [
+        "SharpMeanFieldLSIChallenge.R04_symmetric_bounded_comparison",
+        "SharpMeanFieldLSIChallenge.R04_symmetric_poincare_limit"
+      ]
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.R08_prop_cosine",
+        "index": 8,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1478
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1835
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 455
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.prop_cosine",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/SharpSymmetricLSI/Statements/R08_Prop_3_1.lean",
+          "line": 18
+        },
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R08_Prop_3_1.lean",
+          "line": 22
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R08_prop_cosine",
+        "index": 36,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 861
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 387
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.R13_minimizers_regular",
+        "index": 9,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1489
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1838
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 458
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.minimizers_regular",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/SharpSymmetricLSI/Statements/R13_Lemma_4_1.lean",
+          "line": 30
+        },
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R13_Lemma_4_1.lean",
+          "line": 34
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R13_minimizers_regular",
+        "index": 11,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 590
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 114
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S01_full_labeled_lsi_limit",
+        "index": 10,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1503
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1841
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 461
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.full_labeled_lsi_limit",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S01_Theorem_1_1.lean",
+          "line": 30
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S01_Theorem_1_1.lean",
+          "line": 34
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S01_full_labeled_lsi_limit",
+        "index": 2,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 510
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 33
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S01_full_labeled_lsi_finiteN",
+        "index": 11,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1510
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1844
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 464
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.full_labeled_lsi_finiteN",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S01_Theorem_1_1.lean",
+          "line": 36
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S01_Theorem_1_1.lean",
+          "line": 40
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S01_full_labeled_lsi_finiteN",
+        "index": 4,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 525
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 48
+        }
+      },
+      "relationship": "same_name_expanded_definition",
+      "expanded_definitions": [
+        "FiniteNConclusionAll"
+      ]
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S01_rMs_eq_zero_of_rStar_eq_zero",
+        "index": 12,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1517
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1847
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 467
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.rMs_eq_zero_of_rStar_eq_zero",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S01_Theorem_1_1.lean",
+          "line": 42
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S01_Theorem_1_1.lean",
+          "line": 46
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S01_rMs_eq_zero_of_rStar_eq_zero",
+        "index": 5,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 535
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 58
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S02_upper_comparison",
+        "index": 13,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1524
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1850
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 470
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.upper_comparison",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S02_Prop_2_1.lean",
+          "line": 25
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S02_Prop_2_1.lean",
+          "line": 29
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S02_upper_comparison",
+        "index": 10,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 582
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 106
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S02_rMs_pos_le_rLS",
+        "index": 14,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1531
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1853
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 473
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.rMs_pos_le_rLS",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S02_Prop_2_1.lean",
+          "line": 31
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S02_Prop_2_1.lean",
+          "line": 35
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S02_rMs_pos_le_rLS",
+        "index": 14,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 631
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 155
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S02_rMs_eq_smooth_inf",
+        "index": 15,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1539
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1856
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 476
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.rMs_eq_smooth_inf",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S02_Prop_2_1.lean",
+          "line": 38
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S02_Prop_2_1.lean",
+          "line": 42
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S02_rMs_eq_smooth_inf",
+        "index": 9,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 574
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 98
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S03_prop_defective_all",
+        "index": 16,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1548
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1859
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 479
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.prop_defective_all",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S03_Prop_2_2.lean",
+          "line": 32
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S03_Prop_2_2.lean",
+          "line": 36
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S03_prop_defective_all",
+        "index": 18,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 675
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 199
+        }
+      },
+      "relationship": "same_name_expanded_definition",
+      "expanded_definitions": [
+        "DefectiveConclusionAll"
+      ]
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S04_prop_bounded",
+        "index": 17,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1555
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1862
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 482
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.prop_bounded",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S04_Prop_2_3.lean",
+          "line": 42
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S04_Prop_2_3.lean",
+          "line": 46
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S04_prop_bounded",
+        "index": 23,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 727
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 251
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S06_liminf_lamAll_ge",
+        "index": 18,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1565
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1865
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 485
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.liminf_lamAll_ge",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S06_Lemma_2_5.lean",
+          "line": 21
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S06_Lemma_2_5.lean",
+          "line": 25
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S06_liminf_lamAll_ge",
+        "index": 25,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 746
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 272
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S07_species_decomposition",
+        "index": 19,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1575
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1868
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 488
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.species_decomposition",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S07_Prop_3_1.lean",
+          "line": 22
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S07_Prop_3_1.lean",
+          "line": 26
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S07_species_decomposition",
+        "index": 6,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 543
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 66
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S08_product_recovery",
+        "index": 20,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1586
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1871
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 491
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.product_recovery",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S08_Prop_3_2.lean",
+          "line": 28
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S08_Prop_3_2.lean",
+          "line": 32
+        },
+        "declaration_signature_unchanged": true,
+        "in_palomar_solution_export_by_name": true,
+        "separate_local_lean_module_replay": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S08_product_recovery_full",
+        "index": 7,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 554
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 77
+        }
+      },
+      "relationship": "stronger_replacement",
+      "explanation": "Smooth, strictly positive, normalised product factors. All factors agree for a one-species family. Both per-particle limits hold for every admissible family, without a positive-gap or positive-dimension hypothesis. The old target assumed 1 ≤ d and positive gap, and only required measurable nonnegative normalised factors. Smoothness implies measurability and strict positivity implies nonnegativity, so forgetting the extra clauses recovers the old conclusion.",
+      "palomar_proof": {
+        "name": "SharpLSI.FL.product_recovery_full",
+        "palomar": {
+          "file": "FullLabeledLSI/ManuscriptRecovery.lean",
+          "line": 151
+        }
+      }
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S08_le_rMs_of_uniform_defective",
+        "index": 21,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1599
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1874
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 494
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.le_rMs_of_uniform_defective",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S08_Prop_3_2.lean",
+          "line": 40
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S08_Prop_3_2.lean",
+          "line": 44
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S08_le_rMs_of_uniform_defective",
+        "index": 20,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 696
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 220
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S09_equilibrium_families",
+        "index": 22,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1609
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1877
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 497
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.equilibrium_families",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S09_Prop_3_3.lean",
+          "line": 21
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S09_Prop_3_3.lean",
+          "line": 25
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S09_equilibrium_families",
+        "index": 15,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 639
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 163
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S10_rMs_lower_bound",
+        "index": 23,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1618
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1880
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 500
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.rMs_lower_bound",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S10_Prop_3_4.lean",
+          "line": 26
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S10_Prop_3_4.lean",
+          "line": 30
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S10_rMs_lower_bound",
+        "index": 16,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 647
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 171
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S12_criterion_terms_finite",
+        "index": 24,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1634
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1883
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 503
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.criterion_terms_finite",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S12_Cor_8_1.lean",
+          "line": 37
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S12_Cor_8_1.lean",
+          "line": 41
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S12_criterion_terms_finite",
+        "index": 26,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 757
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 283
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S12_agreement_iff",
+        "index": 25,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1643
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1886
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 506
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.agreement_iff",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S12_Cor_8_1.lean",
+          "line": 45
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S12_Cor_8_1.lean",
+          "line": 49
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S12_agreement_iff",
+        "index": 27,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 765
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 291
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S12_agreement_smooth_suffices",
+        "index": 26,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1652
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1889
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 509
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.agreement_smooth_suffices",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S12_Cor_8_1.lean",
+          "line": 53
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S12_Cor_8_1.lean",
+          "line": 57
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S12_agreement_smooth_suffices",
+        "index": 28,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 773
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 299
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S12_agreement_necessary",
+        "index": 27,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1661
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1892
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 512
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.agreement_necessary",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S12_Cor_8_1.lean",
+          "line": 61
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S12_Cor_8_1.lean",
+          "line": 65
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S12_agreement_necessary",
+        "index": 29,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 781
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 307
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S13_quotient_optimizer_obstruction",
+        "index": 28,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1671
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1895
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 515
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.quotient_optimizer_obstruction",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S13_Prop_8_2.lean",
+          "line": 22
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S13_Prop_8_2.lean",
+          "line": 26
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S13_quotient_optimizer_obstruction",
+        "index": 30,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 791
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 317
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S14_linearization_expansions",
+        "index": 29,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1682
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1898
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 518
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.linearization_expansions",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S14_Linearization.lean",
+          "line": 58
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S14_Linearization.lean",
+          "line": 62
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S14_linearization_expansions",
+        "index": 31,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 803
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 329
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S14_linearized_minimum",
+        "index": 30,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1697
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1901
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 521
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.linearized_minimum",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S14_Linearization.lean",
+          "line": 74
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S14_Linearization.lean",
+          "line": 78
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S14_linearized_minimum",
+        "index": 32,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 817
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 343
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S15_cosine_full_labeled_limit",
+        "index": 31,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1712
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1904
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 524
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.cosine_full_labeled_limit",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S15_Cor_8_3.lean",
+          "line": 22
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S15_Cor_8_3.lean",
+          "line": 26
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S15_cosine_full_labeled_limit",
+        "index": 35,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 853
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 379
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S16_fourier_positive_type_limit",
+        "index": 32,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1721
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1907
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 527
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.fourier_positive_type_limit",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S16_Cor_8_4.lean",
+          "line": 28
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S16_Cor_8_4.lean",
+          "line": 32
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S16_fourier_positive_type_limit",
+        "index": 34,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 842
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 368
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S17_no_interaction",
+        "index": 33,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1730
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1910
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 530
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.no_interaction",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S17_Remark_W0.lean",
+          "line": 23
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S17_Remark_W0.lean",
+          "line": 27
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S17_no_interaction",
+        "index": 33,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 833
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 359
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S26_joint_rate",
+        "index": 34,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1740
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1913
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 533
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.joint_rate",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S26_Lemma_7_1.lean",
+          "line": 36
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S26_Lemma_7_1.lean",
+          "line": 40
+        },
+        "declaration_signature_unchanged": true,
+        "in_palomar_solution_export_by_name": false,
+        "separate_local_lean_module_replay": true
+      },
+      "palomar": null,
+      "relationship": "support_only",
+      "explanation": "The quantitative replacement bound for smooth compactly supported functions requires the hybrid product space and the spectral polynomial definitions. It remains a supporting lemma. The bounded comparison does not state the replacement estimate.",
+      "related_non_equivalent_targets": [
+        "SharpMeanFieldLSIChallenge.S04_prop_bounded"
+      ]
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.S26_joint_replace",
+        "index": 35,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1758
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1916
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 536
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.joint_replace",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Statements/S26_Lemma_7_1.lean",
+          "line": 54
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S26_Lemma_7_1.lean",
+          "line": 58
+        },
+        "declaration_signature_unchanged": true,
+        "in_palomar_solution_export_by_name": true,
+        "separate_local_lean_module_replay": true
+      },
+      "palomar": null,
+      "relationship": "support_only",
+      "explanation": "The replacement theorem for continuous functions of polynomial growth requires the same hybrid measure and spectral definitions. It supports the bounded comparison, which does not itself state this replacement theorem.",
+      "related_non_equivalent_targets": [
+        "SharpMeanFieldLSIChallenge.S04_prop_bounded"
+      ]
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.R30_gibbs_compactness",
+        "index": 36,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1776
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1919
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 539
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.gibbs_compactness",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/SharpSymmetricLSI/Statements/R30_Gibbs_Compactness.lean",
+          "line": 51
+        },
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R30_Gibbs_Compactness.lean",
+          "line": 55
+        },
+        "declaration_signature_unchanged": true,
+        "in_palomar_solution_export_by_name": false,
+        "separate_local_lean_module_replay": true
+      },
+      "palomar": null,
+      "relationship": "support_only",
+      "explanation": "The theorem uses the second-chaos representation of the tilted Gaussian measure and finite fluctuation blocks. The shorter comparison targets do not state joint convergence. The branch additionally proves symmetric_joint_compactness in SharpSymmetricLSI/ManuscriptComparison.lean.",
+      "related_non_equivalent_targets": [
+        "SharpMeanFieldLSIChallenge.R04_symmetric_bounded_comparison",
+        "SharpMeanFieldLSIChallenge.R04_symmetric_poincare_limit"
+      ]
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.NV01_nonvacuous",
+        "index": 37,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1801
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1922
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 542
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.Prop82.nonvacuous",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Nonvacuity/Prop82/Final.lean",
+          "line": 29
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Nonvacuity/Prop82/Final.lean",
+          "line": 33
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.NV01_nonvacuous",
+        "index": 38,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 885
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 411
+        }
+      },
+      "relationship": "same_name_expanded_definition",
+      "expanded_definitions": [
+        "Nonvacuous",
+        "mfRate"
+      ]
+    },
+    {
+      "main": {
+        "name": "SharpMeanFieldLSIChallenge.NV01_prop82_applies",
+        "index": 38,
+        "challenge_proposition": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1806
+        },
+        "challenge": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Challenge.lean",
+          "line": 1925
+        },
+        "solution": {
+          "file": "projects/sharp-mean-field-lsi/lean/comparator/Solution.lean",
+          "line": 545
+        }
+      },
+      "original_proof": {
+        "name": "SharpLSI.FL.Prop82.prop82_applies",
+        "main": {
+          "file": "projects/sharp-mean-field-lsi/lean/FullLabeledLSI/Nonvacuity/Prop82/Final.lean",
+          "line": 45
+        },
+        "palomar": {
+          "file": "FullLabeledLSI/Nonvacuity/Prop82/Final.lean",
+          "line": 49
+        },
+        "declaration_signature_unchanged": true
+      },
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.NV01_prop82_applies",
+        "index": 39,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 896
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 422
+        }
+      },
+      "relationship": "same_name_same_proposition",
+      "expanded_definitions": []
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R35_rStar_eq_smooth_inf",
+        "index": 8,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 567
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 90
+        }
+      },
+      "relationship": "additional",
+      "explanation": "The single-density infimum is unchanged by restriction to smooth positive densities. The target projects the first clause of rStar_smooth_approx.",
+      "palomar_proof": {
+        "name": "SharpLSI.rStar_smooth_approx",
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R35_Appendix_A1.lean",
+          "line": 51
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R03_le_rStar_of_uniform_defective",
+        "index": 19,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 686
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 210
+        }
+      },
+      "relationship": "additional",
+      "explanation": "A uniform defective entropy inequality for symmetric measures has rate at most rStar.",
+      "palomar_proof": {
+        "name": "SharpLSI.le_rStar_of_uniform_defective",
+        "palomar": {
+          "file": "FullLabeledLSI/ManuscriptSharpness.lean",
+          "line": 20
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.S11_defective_optimal",
+        "index": 21,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 705
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 229
+        }
+      },
+      "relationship": "additional",
+      "explanation": "rMs is the supremum of unrestricted uniform defective rates over measures of finite Fisher information.",
+      "palomar_proof": {
+        "name": "SharpLSI.FL.defective_optimal",
+        "palomar": {
+          "file": "FullLabeledLSI/Statements/S11_Cor_5_6.lean",
+          "line": 35
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R04_symmetric_bounded_comparison",
+        "index": 22,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 713
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 237
+        }
+      },
+      "relationship": "additional",
+      "explanation": "Uniform eventual entropy comparison at the Gaussian rate for symmetric observables under fixed bounds on the observable and its energy. This is a consequence of compactness, not the full compactness theorem.",
+      "palomar_proof": {
+        "name": "SharpLSI.symmetric_bounded_comparison",
+        "palomar": {
+          "file": "SharpSymmetricLSI/ManuscriptComparison.lean",
+          "line": 36
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R04_symmetric_poincare_limit",
+        "index": 24,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 736
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 260
+        }
+      },
+      "relationship": "additional",
+      "explanation": "The symmetric Poincaré constants converge to the Gaussian rate and rStar is bounded by this rate. These are two consequences of prop_compactness for a supplied reference basis and inverse matrix.",
+      "palomar_proof": {
+        "name": "SharpLSI.prop_compactness",
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R04_Prop_2_3.lean",
+          "line": 79
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.E01_logarithmic_equation",
+        "index": 37,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 872
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 398
+        }
+      },
+      "relationship": "additional",
+      "explanation": "A nonnegative normalised weak solution on the circle has a strictly positive C² representative satisfying the equation pointwise. Smooth coefficients yield smoothness.",
+      "palomar_proof": {
+        "name": "SharpLSI.FL.logarithmic_equation",
+        "palomar": {
+          "file": "FullLabeledLSI/ManuscriptRegularity.lean",
+          "line": 19
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R40_cosine_defective",
+        "index": 40,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 904
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 430
+        }
+      },
+      "relationship": "additional",
+      "explanation": "Explicit defective log Sobolev inequality for the cosine interaction at every positive coupling and particle number.",
+      "palomar_proof": {
+        "name": "SharpLSI.cosine_defective",
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R40_Lemma_3_6.lean",
+          "line": 29
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R39_cosine_labeled_poincare",
+        "index": 41,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 912
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 438
+        }
+      },
+      "relationship": "additional",
+      "explanation": "Explicit finite-particle lower bound for the unrestricted Poincaré constant of the cosine model.",
+      "palomar_proof": {
+        "name": "SharpLSI.cosine_labeled_poincare",
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R39_Prop_3_5.lean",
+          "line": 54
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R39_cosine_labeled_lsi",
+        "index": 42,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 918
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 444
+        }
+      },
+      "relationship": "additional",
+      "explanation": "Explicit finite-particle unrestricted log Sobolev bound in terms of the Poincaré constant.",
+      "palomar_proof": {
+        "name": "SharpLSI.cosine_labeled_lsi",
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R39_Prop_3_5.lean",
+          "line": 60
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R39_cosine_uniform_all",
+        "index": 43,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 925
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 451
+        }
+      },
+      "relationship": "additional",
+      "explanation": "Explicit lower bound on the infimum of the Poincaré constants, and positivity of the infimum of the log Sobolev constants.",
+      "palomar_proof": {
+        "name": "SharpLSI.cosine_uniform_all",
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R39_Prop_3_5.lean",
+          "line": 67
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R43_cosine_labeled_constants",
+        "index": 44,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 933
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 459
+        }
+      },
+      "relationship": "additional",
+      "explanation": "Lower bounds for both unrestricted constants above an explicit particle-number threshold.",
+      "palomar_proof": {
+        "name": "SharpLSI.cosine_labeled_constants",
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R43_Remark_3_9.lean",
+          "line": 27
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R43_cosine_labeled_lsi_rothaus",
+        "index": 45,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 940
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 466
+        }
+      },
+      "relationship": "additional",
+      "explanation": "Improved unrestricted log Sobolev bounds via the Rothaus estimate.",
+      "palomar_proof": {
+        "name": "SharpLSI.cosine_labeled_lsi_rothaus",
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R43_Remark_3_9.lean",
+          "line": 34
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R43_bb_hypothesis_fails",
+        "index": 46,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 949
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 475
+        }
+      },
+      "relationship": "additional",
+      "explanation": "The stated simultaneous matrix positivity conditions are impossible for coupling at least two and at least two particles.",
+      "palomar_proof": {
+        "name": "SharpLSI.bb_hypothesis_fails",
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R43_Remark_3_9.lean",
+          "line": 43
+        }
+      }
+    },
+    {
+      "main": null,
+      "palomar": {
+        "name": "SharpMeanFieldLSIChallenge.R37_physical_convention",
+        "index": 47,
+        "challenge": {
+          "file": "Challenge.lean",
+          "line": 959
+        },
+        "solution": {
+          "file": "Solution.lean",
+          "line": 485
+        }
+      },
+      "relationship": "additional",
+      "explanation": "Temperature conversion for the free energy, dissipation, single-density quotient, and both finite-particle quotients.",
+      "palomar_proof": {
+        "name": "SharpLSI.physical_convention",
+        "palomar": {
+          "file": "SharpSymmetricLSI/Statements/R37_Remark_8_1.lean",
+          "line": 56
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3155 @@
+\documentclass[11pt]{amsart}
+%%%%%%%%%% begin preamble.tex %%%%%%%%%%
+\usepackage[T1]{fontenc}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\newcommand{\rgc}[1]{{\sout{#1}}}
+\newcommand{\rgtodo}[1]{\marginpar{\raggedright\footnotesize\textbf{TODO:} #1}}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=magenta,urlcolor=magenta]{hyperref}
+\pdfstringdefDisableCommands{\def\rgc#1{#1}}
+\usepackage{xurl,needspace}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+\newcommand{\ZZ}{\mathsf Z}
+\newcommand{\KK}{\mathsf K}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\scrF}{\mathscr F}
+\newcommand{\bforce}{\mathbf b}
+\newcommand{\Bforce}{\mathbf B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newcommand{\rms}{r_{\mathrm{ms}}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\Prob}{\mathcal P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\readingmark}[1]{\ifdefined\CompressionReview\marginpar{\raggedright\tiny\sffamily\color{black!55}#1}\fi}
+\setlength{\marginparwidth}{0.58in}
+%%%%%%%%%% end preamble.tex %%%%%%%%%%
+\title[The mean-field limit of the log Sobolev constant]{The mean-field limit of the log Sobolev constant}
+\author[M. G. Delgadino]{Matias G. Delgadino}
+\address{Matias Delgadino, Department of Mathematics, The University of Texas at Austin, PMA 8.100, 2515 Speedway, Austin, TX 78712, USA}
+\email{matias.delgadino@math.utexas.edu}
+\urladdr{https://math.utexas.edu/directory/matias-delgadino}
+
+\author[R. S. Gvalani]{Rishabh S. Gvalani}
+\address{Rishabh Gvalani, School of Mathematics, University of Edinburgh, James Clerk Maxwell Building, Peter Guthrie Tait Road, Edinburgh EH9 3FD, United Kingdom}
+\email{rishabh.gvalani@ed.ac.uk}
+\urladdr{https://webhomes.maths.ed.ac.uk/~rgvalani/}
+
+\author[M. Rosenzweig]{Matthew Rosenzweig}
+\address{Matthew Rosenzweig, Department of Mathematical Sciences, Carnegie Mellon University, 7127 Wean Hall, 5000 Forbes Avenue, Pittsburgh, PA 15213, USA}
+\email{mrosenz2@andrew.cmu.edu}
+\urladdr{https://matthewrosenzweigwork-max.github.io/}
+
+\thanks{M.G.D. was supported by NSF grant DMS-2205937. R.S.G. was partially funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) - SPP 2410 Hyperbolic Balance Laws in Fluid Mechanics: Complexity, Scales, Randomness (CoScaRa). M.R. was supported by NSF grants DMS-2441170, DMS-2345533, and DMS-2342349.}
+
+\hypersetup{pdfauthor={Matias G. Delgadino, Rishabh S. Gvalani, and Matthew Rosenzweig}}
+\date{17 December 2026}
+\begin{document}
+\begin{abstract}
+We exactly characterise the limit as $N \to \infty$ of the logarithmic Sobolev constant for
+mean-field Gibbs measures on the $d$-dimensional torus, both for symmetric
+observables and for arbitrary labelled observables. The rate for symmetric observables converges to the scalar free-energy dissipation quotient, i.e. the Polyak--\L{}ojasiewicz constant of the limiting gradient flow. On the other hand, the unrestricted
+rate converges to a variational quotient over finite mixtures of probability
+densities subject to a common mean-field force. Positivity of the limiting rate for symmetric observables implies positivity of the rate obtained for labelled observables, although the two limits can strictly differ. The results of this article thus resolve the conjecture posed by the first two authors together with Pavliotis and Smith \cite[Conjecture 1]{DGPS}.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+%%%%%%%%%% begin introduction.tex %%%%%%%%%%
+\section{Introduction}\label{sec:introduction}
+The study of logarithmic Sobolev (henceforth, log Sobolev) inequalities goes back to the work of Gross \cite{Gross1975}, who introduced it as a nonlinear version of the Sobolev inequality and proved the inequality for the Gaussian measure using it to establish hypercontractivity of the Ornstein--Uhlenbeck semigroup. Since then, the inequality has become a fundamental tool in the study of reversible Markov processes with applications to concentration of measure, convergence to equilibrium, and transportation-cost inequalities. For an excellent review of the subject, we refer to the monograph by Bakry, Gentil, and Ledoux \cite{BakryGentilLedoux} and the references therein.
+
+\subsection{The particle system and its Gibbs measure}
+In this article, we are interested in the large $N$ behaviour of the log Sobolev constant for mean-field Gibbs measures. To this end, we fix $m$ to be the normalised Haar measure on the $d$-dimensional torus $\T^d=\R^d/\mathbb Z^d$, $d\ge1$. We use $(\T^d)^N \ni X= (x_1,\ldots,x_N) $ to denote a typical configuration of $N$ particles on $\T^d$. We then consider a mean-field Hamiltonian of the form
+
+\begin{equation}\label{eq:hamiltonian}
+\cH_N(X)=\sum_{i=1}^NV(x_i)+\frac1{2N}\sum_{i,j=1}^NW(x_i,x_j) \, ,
+\end{equation}
+
+where $V\in C(\T^d)$ and $W\in C(\T^d\times\T^d)$ are confining and interaction potentials satisfying
+\begin{equation}\label{eq:hyp}
+ D^2V\ge-K_V\mathrm{Id}_d,\qquad D^2W\ge-K_W\mathrm{Id}_{2d},
+ \qquad W(x,y)=W(y,x),\qquad W(x,x)=0,
+\end{equation}
+for some $K_V,K_W\ge0$. The Hessian bounds are understood in the sense of distributions for the periodic lifts. They imply that both potentials are Lipschitz, which is the regularity used for the rest of the article. We can then define the canonical Gibbs measure $\PP_N \in \mathcal{P}(\T^{dN})$ as
+\begin{equation}\label{eq:gibbs}
+ \qquad \dd\PP_N\coloneqq\ZZ_N^{-1}e^{-\cH_N}\dd m^{\otimes N} \, .
+\end{equation}
+The above measure shows up as the natural description of the equilibrium state of a system of $N$ interacting particles in contact with an infinite heat bath at inverse temperature $\beta=1$, under the assumption that each microscopic configuration with the same energy is equally likely. It is also the invariant measure of the following system of weakly interacting diffusions
+\begin{equation}
+\label{eq:intsde}
+d X_t=-\nabla\cH_N(X_t)dt+\sqrt{2}dB_t\, ,
+\end{equation}
+where $B_t$ is a standard $Nd$-dimensional Brownian motion. 
+
+
+\subsection{Log Sobolev constants for unrestricted and symmetric observables}
+Associated to the Gibbs measure $\PP_N$ and the Markov process \eqref{eq:intsde}, we have the following unscaled Dirichlet form
+\begin{equation}\label{eq:dirichlet}
+ \cE_N(f)=\int\sum_{i=1}^N|\nabla_i f|^2\dd\PP_N \, ,
+\end{equation}
+which is defined for $f\in H^1(\PP_N)$, the weighted Sobolev space with respect to the measure $\PP_N$. We also define for any Borel probability measure $\nu \in \mathcal{P}(\T^n)$ the entropy functional $\Ent_\nu: L^1_{\geq 0}(\nu) \to [0,\infty]$ as
+\begin{equation}
+      \Ent_\nu(u) \coloneqq 
+      \int u\log\left(\frac{u}{\int u\dd \nu}\right)\dd \nu \, .
+\end{equation}
+
+Given these two objects, we can introduce the (optimal) log Sobolev constant for the Gibbs measure $\PP_N$ as
+\begin{equation}  
+ r_N^{\mathrm{all}}=\inf_{\substack{f\in H^1(\PP_N)\\
+                      \Ent_{\PP_N}(f^2)>0}}
+       \frac{2\cE_N(f)}{\Ent_{\PP_N}(f^2)}\label{eq:r-all} \, .
+\end{equation}
+
+
+However, if we are interested in studying the relaxation properties of the dynamics of \eqref{eq:intsde} for exchangeable initial conditions, it is sufficient to study the above infimum for observables which are permutation-invariant, i.e. symmetric in the particle labels. To this end, we define for any probability measure $P\in \mathcal{P}(\T^{dN})$ that is invariant under particle permutations and has a density bounded above and away from zero
+relative to $m^{\otimes N}$, the following quantity
+\begin{equation}\label{eq:symmetric-sobolev}
+ H^1_{\mathrm{sym}}(P)
+ :=\overline{C^\infty_{\mathrm{sym}}((\T^d)^N)}^{\,H^1(P)}.
+\end{equation}
+Here $C^\infty_{\mathrm{sym}}((\T^d)^N)$ consists of smooth functions
+unchanged by every permutation of the $N$ particle coordinates.
+ This leads to the following restricted version of the infimum in \eqref{eq:r-all}:
+\begin{equation}  
+ r_N^{\mathrm{sym}}=\inf_{\substack{ f \in H^1_{\mathrm{sym}}(\PP_N)\\
+                      \Ent_{\PP_N}(f^2)>0}}
+       \frac{2\cE_N(f)}{\Ent_{\PP_N}(f^2)}\label{eq:r-sym} \, .
+\end{equation}
+In this article, we are interested in the large $N$ behaviour of the two constants $r_N^{\mathrm{all}}$ and $r_N^{\mathrm{sym}}$. We show that the two limits exist and are characterised by two different variational problems which we describe in the next subsection.  
+
+
+
+
+
+% In this paper, we determine the limiting optimal
+% constant. The answer depends on the observable class: the variational
+% problem governing functions in $H^1_{\mathrm{sym}}(\PP_N)$ can have a strictly
+% larger value than the one governing arbitrary labelled observables. We
+% identify both problems and prove convergence to their respective rates.
+
+
+
+
+
+\subsection{The limiting problems}\label{subsec:limiting-problems}
+
+Before we can present the main results, we first introduce and motivate the limiting constants. We begin by defining the relative entropy and relative Fisher information. For probability measures $\nu$ and $\mu$, we write
+\begin{align}
+ \HH(\nu\mid\mu)&:=
+ \begin{cases}
+  \displaystyle\int\log\!\left(\frac{\dd\nu}{\dd\mu}\right)\dd\nu,
+       &\nu\ll\mu,\\
+  +\infty,&\text{otherwise},
+ \end{cases}\label{eq:relative-entropy}\\
+ \II(\nu\mid\PP_N)&:=
+ \begin{cases}
+  \displaystyle4\int\sum_{i=1}^N|\nabla_i\sqrt h|^2\dd\PP_N,
+       &\nu=h\PP_N,\quad\sqrt h\in H^1(\PP_N),\\
+  +\infty,&\text{otherwise}.
+ \end{cases}\label{eq:relative-fisher-information}
+\end{align}
+To recover the entropy of observables used above, take the square root of the probability density:
+\begin{equation}\label{eq:observable-entropy-fisher}
+ \begin{gathered}
+  f=\sqrt h,\qquad \int f^2\dd\PP_N=1,\\
+  \HH(h\PP_N\mid\PP_N)=\Ent_{\PP_N}(f^2),\qquad
+  \II(h\PP_N\mid\PP_N)=4\cE_N(f).
+ \end{gathered}
+\end{equation}
+The quotient is unchanged by rescaling the observable, so this normalisation imposes no restriction in \eqref{eq:r-all}.
+
+Note that the law $\nu_t^N$ of \eqref{eq:intsde} is described by a solution of the so-called \emph{Fokker--Planck} equation, which itself can be interpreted as the $2$-Wasserstein gradient flow of the relative entropy $\HH(\cdot\mid\PP_N)$~\cite{JordanKinderlehrerOtto1998}. At positive times, its energy-dissipation identity takes the following form:
+\begin{equation}\label{eq:particle-energy-identity}
+ \frac{\dd}{\dd t}\HH(\nu_t^N\mid\PP_N)=-\II(\nu_t^N\mid\PP_N).
+\end{equation}
+Note that the minimum of the relative entropy is attained at $\PP_N$ and equals zero, so the energy defect is
+\begin{equation}\label{eq:particle-energy-defect}
+ \HH(\nu\mid\PP_N)
+ -\min_{\eta\in\Prob((\T^d)^N)}\HH(\eta\mid\PP_N)
+ =\HH(\nu\mid\PP_N).
+\end{equation}
+The quotient in \eqref{eq:r-all} is therefore the dissipation divided by twice the energy defect. Equivalently, $r_N^{\mathrm{all}}$ is the optimal Polyak--\L{}ojasiewicz constant of this $2$-Wasserstein gradient flow describing the law $\nu_t^N$. Restricting the quotient to exchangeable laws then recovers the symmetric constant $r_N^{\mathrm{sym}}$.
+
+We will now conjecture limiting forms for both these constants using limiting forms of the corresponding gradient flows. Let us place ourselves in the setting in which the initial law of the particle system $\nu_0^N$ is exchangeable. It is well known that exchangeability allows us to realise the limit of the initial law as an element $\Pi_0 \in \Prob(\Prob(\T^d))$; see the discussion in \cite[Section~2.2]{DGPS}. A straightforward extension of the classical mean-field limit result in \cite{Sznitman1991,Oelschlaeger1984} then establishes that the limit of $\nu_t^N$ is nothing but $\Pi_0$ transported by the McKean--Vlasov flow $S_t$, acting on each component, i.e.
+\begin{equation}\label{eq:mixture-flow-limit}
+ \nu_0^N\rightharpoonup\Pi_0\in\Prob(\Prob(\T^d))
+ \quad\Longrightarrow\quad
+ \nu_t^N\rightharpoonup(S_t)_\#\Pi_0.
+\end{equation}
+The McKean--Vlasov flow $S_t$ is defined by
+\begin{equation}\label{eq:intro-mean-field-flow}
+ \partial_t\rho_t=\Delta\rho_t+
+ \nabla\cdot\bigl(\rho_t\nabla(V+W*\rho_t)\bigr).
+\end{equation}
+Note that this equation is itself the $2$-Wasserstein gradient flow of the free energy
+\begin{equation}\label{eq:free-energy}
+ \cF(\nu)=\HH(\nu\mid m)+\int V\dd\nu
+       +\frac12\iint W(x,y)\dd\nu(x)\dd\nu(y),\qquad
+ \cF_* =\min_{\nu\in\Prob(\T^d)}\cF(\nu).
+\end{equation}
+For a probability density $\rho$ with $\sqrt\rho\in H^1(m)$, its energy defect and dissipation are
+\begin{equation}\label{eq:scalar-variational}
+ \begin{gathered}
+  \cG(\rho)=\cF(\rho m)-\cF_*,\\
+  \cD(\rho)=\int\left|2\nabla\sqrt\rho+
+             \sqrt\rho\nabla(V+W*\rho)\right|^2\dd m.
+ \end{gathered}
+\end{equation}
+The scalar flow $S_t$ satisfies the energy identity
+\begin{equation}\label{eq:scalar-energy-identity}
+ \frac{\dd}{\dd t}\cG(\rho_t)=-\cD(\rho_t).
+\end{equation}
+We therefore conjecture that the scalar limiting constant is given by
+\begin{equation}\label{eq:scalar-rate}
+ r_*:=\inf_{\substack{\rho\geq0,\ \int\rho\dd m=1\\
+                    \sqrt\rho\in H^1(m),\ \cG(\rho)>0}}
+       \frac{\cD(\rho)}{2\cG(\rho)}.
+\end{equation}
+
+For the unrestricted constant, we are forced to keep track of the labels in a finite mixture. We assume that the particles at time $0$ are divided into $q$ groups whose proportions tend to $\theta_s>0$ as $N\to\infty$, with $\sum_s\theta_s=1$. Assuming exchangeability within each group, the limit of the initial law $\nu_0^N$ can now be realised as a law on vectors of one-particle measures. A straightforward adaptation of the same mean-field argument then gives
+\begin{equation}\label{eq:labelled-mixture-flow-limit}
+ \nu_0^N\rightharpoonup\Pi_0^{\mathrm{lab}}\in\Prob\bigl(\Prob(\T^d)^q\bigr)
+ \quad\Longrightarrow\quad
+ \nu_t^N\rightharpoonup(\boldsymbol S_t)_\#\Pi_0^{\mathrm{lab}}.
+\end{equation}
+Here convergence means joint convergence in law of the empirical measures of the groups. The vector flow $\boldsymbol S_t$ is defined by the coupled equations
+\begin{equation}\label{eq:multispecies-flow}
+ \partial_t\rho_t^{(s)}=\Delta\rho_t^{(s)}+
+ \nabla\cdot\bigl(\rho_t^{(s)}\nabla(V+W*\bar\rho_t)\bigr),\qquad
+ \bar\rho_t=\sum_s\theta_s\rho_t^{(s)}.
+\end{equation}
+For independent initial particles with group densities $\rho^{(s)}$, the initial limiting law is
+\begin{equation}\label{eq:labelled-product-limit}
+ \Pi_0^{\mathrm{lab}}=\delta_{(\rho^{(1)}m,\ldots,\rho^{(q)}m)}.
+\end{equation}
+Each species has mass one. For $\boldsymbol\rho=(\rho^{(1)},\ldots,\rho^{(q)})$ with $\sqrt{\rho^{(s)}}\in H^1(m)$, put $\bar\rho=\sum_s\theta_s\rho^{(s)}$ and define
+\begin{align}
+ \cG_{\boldsymbol\theta}(\boldsymbol\rho)
+ &=\sum_s\theta_s\HH(\rho^{(s)}m\mid m)+\int V\bar\rho\dd m
+  +\frac12\iint W(x,y)\bar\rho(x)\bar\rho(y)\dd m(x)\dd m(y)-\cF_*,
+       \label{eq:ms-gap}\\
+ \cD_{\boldsymbol\theta}(\boldsymbol\rho)
+ &=\sum_s\theta_s\int\left|2\nabla\sqrt{\rho^{(s)}}
+        +\sqrt{\rho^{(s)}}\nabla(V+W*\bar\rho)\right|^2\dd m.
+       \label{eq:ms-diss}
+\end{align}
+Now the above coupled system is the gradient flow of $\cG_{\boldsymbol\theta}$ with respect to the product Wasserstein metric weighted by $\theta_s$. Its energy-dissipation identity is
+\begin{equation}\label{eq:ms-energy-identity}
+ \frac{\dd}{\dd t}\cG_{\boldsymbol\theta}(\boldsymbol\rho_t)
+ =-\cD_{\boldsymbol\theta}(\boldsymbol\rho_t).
+\end{equation}
+We call $(q,\boldsymbol\theta,\boldsymbol\rho)$ a finite admissible
+family if it belongs to
+\begin{equation}\label{eq:finite-admissible-families}
+ \mathfrak A_{\mathrm{fin}}
+ :=\left\{(q,\boldsymbol\theta,\boldsymbol\rho):
+ \begin{array}{l}
+ q\in\mathbb N,\quad \theta_s>0,\quad \sum_{s=1}^q\theta_s=1,\\
+ \rho^{(s)}\geq0,\quad \displaystyle\int\rho^{(s)}\dd m=1,\quad
+ \sqrt{\rho^{(s)}}\in H^1(m),\quad 1\leq s\leq q
+ \end{array}\right\}.
+\end{equation}
+We therefore conjecture the multispecies limiting constant to be
+\begin{equation}\label{eq:ms-rate}
+ \rms:=\inf_{\substack{(q,\boldsymbol\theta,\boldsymbol\rho)
+                         \in\mathfrak A_{\mathrm{fin}}\\
+                     \cG_{\boldsymbol\theta}(\boldsymbol\rho)>0}}
+       \frac{\cD_{\boldsymbol\theta}(\boldsymbol\rho)}
+            {2\cG_{\boldsymbol\theta}(\boldsymbol\rho)}.
+\end{equation}
+In particular, the number of groups is not fixed before taking the infimum. Taking a single species, it is easy to see that $\rms\le r_*$.
+
+
+
+\section{Main results}\label{sec:setting}
+
+We are now in a position to present the main results of this paper.
+
+\begin{theorem}[Sharp limiting rates]\label{thm:sharp-limits}
+\readingmark{C01}
+Under \eqref{eq:hyp},
+\begin{equation}\label{eq:sharp-limits}
+ \lim_{N\to\infty}r_N^{\mathrm{all}}=\rms,
+ \qquad
+ \lim_{N\to\infty}r_N^{\mathrm{sym}}=r_*.
+\end{equation}
+If $r_*>0$, then $\rms>0$, and for every $0<r<\rms$ there is $N_r$ such that
+\begin{equation}\label{eq:eventual-lsi}
+ \Ent_{\PP_N}(f^2)\le\frac2r\cE_N(f),\qquad
+ N\ge N_r,\quad f\in H^1(\PP_N).
+\end{equation}
+For $f\in H^1_{\mathrm{sym}}(\PP_N)$, the same eventual inequality holds for
+every $0<r<r_*$.
+If $r_*=0$, then $\rms=0$.
+\end{theorem}
+
+\begin{remark}[The whole space]\label{rem:whole-space}
+We work on the torus for convenience. We expect the conclusions of Theorem~\ref{thm:sharp-limits} to hold on $\R^d$ under suitable assumptions on the confinement and interaction potentials.
+For example, one could assume that $W$ is bounded, symmetric, and jointly semiconvex, with $W(x,x)=0$, and that $V$ is finite and semiconvex, with
+\[
+ V(x)=a|x|^{2+\delta}\quad\text{outside a compact set},
+ \qquad a,\delta>0.
+\]
+\end{remark}
+
+
+
+The two limits can differ from each other strictly. For the repulsive cosine interaction
+on the unit circle,
+\[
+ V=0,\qquad W(x,y)=\kappa\bigl(\cos(2\pi(x-y))-1\bigr),\qquad\kappa>0,
+\]
+we prove $\rms=4\pi^2<r_*$. The unrestricted variational problem permits variations of the species
+which leave their mean density fixed. They account for the strict
+separation in this example. Section~\ref{sec:examples} gives a general
+criterion for equality, a sufficient condition for strict separation at a
+scalar optimiser, and examples of both.
+
+\subsection{Strategy of proof and structure of the paper}\label{subsec:proof-strategy}
+The upper bounds are proved in Section~\ref{sec:variational} by constructing explicit competitors which are generalisations of the competitors constructed in \cite[Theorem~3.3]{DGPS}.
+
+The main part of the proof is the lower bounds for the constants, for which we assume $r_*>0$. It has three steps. In Section~\ref{sec:equilibrium}, we show that $r_*>0$ forces the free energy to have a unique minimiser $\mu$, that $\mu$ is nondegenerate, and that $\cF-\cF_*$ controls the relative entropy with respect to $\mu$ (Theorem~\ref{thm:coercivity}). The uniqueness step relies on showing that the set of minimisers forms a contractible compact manifold without boundary, which is impossible if the minimiser is not unique. 
+
+In Section~\ref{sec:defective}, we prove a sharp defective log Sobolev inequality for $\PP_N$ with any constant below $\rms$ (Theorem~\ref{thm:defective}). We do this by conditioning on a random subset of the particles and applying the entropy chain rule (see \eqref{eq:product-entropy-chain}, \cite{GrayEntropy}) together with the PL inequality in the limit. 
+
+Finally, in Section~\ref{sec:lower}, we remove the additive error in the defective inequality by arguing by contradiction, for which we need to understand the fine properties of sequences which violate the sharp inequality. We separate the analysis into two cases based on the behaviour of the entropy of violating sequences: when oscillations live at the CLT scaling or below it. In the CLT case, we rely on a Gaussian compactness theorem (Proposition~\ref{prop:symmetric-compactness}), while in the sub-CLT case we rely on linearisation arguments and an associated sharp Poincar\'e inequality.
+
+
+
+Section~\ref{sec:examples} compares the two limiting constants and contains the examples. Appendix~\ref{sec:circle-lsi} proves a quantitative log Sobolev inequality on the circle, which is used in the examples and, for finitely many values of $N$, in the proof of Theorem~\ref{thm:defective}. Appendix~\ref{sec:evolution-technical} contains the well-posedness and energy estimates for the mean-field evolution used in Section~\ref{sec:equilibrium}.
+
+
+\subsection{Previous work and connection to the literature}
+\label{sec:previous-work}
+The use of log Sobolev inequalities to study mean-field particle systems and their McKean--Vlasov limits goes back at least to Malrieu~\cite{Malrieu2001}.
+Under uniformly convex confinement and convex interactions, he used inequalities uniform in the number of particles to study convergence to equilibrium and propagation of chaos uniformly in time.
+Guillin, Liu, Wu, and Zhang~\cite{GuillinLiuWuZhang2022} subsequently obtained uniform Poincar\'e and log Sobolev inequalities under quantitative conditions on the interaction and one-particle conditional measures.
+Their assumptions allow nonconvex confinement potentials with several local minima.
+
+Wang~\cite[Theorem~1 and Section~2]{Wang} proved uniform log Sobolev inequalities for mean-field energies that are convex along linear interpolations of probability measures, subject to regularity assumptions and one-particle functional inequalities.
+His proof combines a defective log Sobolev inequality, obtained from the estimates of Chen, Ren, and Wang~\cite{ChenRenWang2025}, with a uniform Poincar\'e inequality.
+Monmarch\'e~\cite{Monmarche2024} extended this argument to certain energies that are not convex along such interpolations, under a quantitative bound on their concavity and suitable one-particle functional inequalities.
+
+The connection between the particle constants and the scalar Polyak--\L{}ojasiewicz constant was studied by the first two authors, Pavliotis, and Smith~\cite[Theorem~3.3 and Conjecture~1]{DGPS}.
+They proved an upper comparison using identical product densities and conjectured that the scalar constant identifies the particle limit.
+Bauerschmidt, Bodineau, and Dagallier~\cite[Theorems~1.3 and 1.8]{BauerschmidtBodineauDagallier2025} obtained uniform log Sobolev bounds from conditions on a coarse-grained free energy.
+For certain double-well models, their results give bounds at every temperature above the critical temperature.
+
+More recently, Monmarch\'e~\cite[Theorem~5]{Monmarche2026} proved that a positive scalar Polyak--\L{}ojasiewicz constant and uniqueness of the free-energy minimiser imply uniform particle log Sobolev inequalities under his structural and regularity assumptions.
+The nonconvex part of the energy in that result depends on finitely many integrals of prescribed functions.
+This establishes uniform positivity without identifying the optimal limiting constant.
+
+
+\subsection{Notation}\label{subsec:notation}
+Before presenting the proofs in the next section, we introduce some further notation that will be used throughout. For any Polish space $E$, we write $\Prob(E)$ for the Borel probability measures on $E$. For $1\le p\le\infty$, we write $L^p(\mu)$ for the usual Lebesgue spaces with respect to $\mu$, and $\ell^p$ for the space of sequences whose $p$\textsuperscript{th}-powers are summable. We add a subscript $0$ to $L^p(\mu)$ to indicate zero mean with respect to $\mu$. We write $W^{k,p}(\mu)$ for the weighted Sobolev spaces on a torus, and use $H^k(\mu)$ when $p=2$. We omit the dependency on the measure only for normalised Haar measure $m$ and its tensor powers. We use $\nabla$ for the spatial gradient and indicate a particular variable by a subscript, as in $\nabla_{x_i}$ and $\nabla_xW(x,y)$. For probability measures $\mu,\nu$ and a density $\rho$ on $\T^d$, we define the convolutions and the $1$-Wasserstein distance by
+\[
+ \begin{gathered}
+ (W*\mu)(x):=\int_{\T^d}W(x,y)\dd\mu(y),\qquad
+ (W*\rho)(x):=\int_{\T^d}W(x,y)\rho(y)\dd m(y),\\
+ W_1(\mu,\nu):=\sup_{\Lip(f)\le1}\left|\int f\dd(\mu-\nu)\right|.
+ \end{gathered}
+\]
+The Lipschitz constant here is taken for the geodesic distance on $\T^d$.
+
+%%%%%%%%%% end introduction.tex %%%%%%%%%%
+
+\medskip
+\noindent\textbf{Statement on AI use.} ChatGPT, Codex, and Claude assisted with mathematical exploration,
+literature searches, and exposition.
+
+\noindent\textbf{Formalisation.} A Lean verification of Theorem~\ref{thm:sharp-limits} and the other results of this paper is available at
+\url{https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/main/projects/sharp-mean-field-lsi}. The repository also contains further results and examples. 
+
+%%%%%%%%%% begin variational.tex %%%%%%%%%%
+\section{Variational structure and upper bounds}\label{sec:variational}
+
+The distinction between the scalar and multispecies problems can be understood by looking at the decompositions discussed below. For $(q,\boldsymbol\theta,\boldsymbol\rho)\in\mathfrak A_{\mathrm{fin}}$, set $u_s =\sqrt{\rho^{(s)}}$ and $h=\sqrt{\bar{\rho}}$. The Sobolev
+chain rule for the norm of $(\sqrt{\theta_s}u_s)_s$ gives
+\begin{equation}\label{eq:mean-sqrt-gradient}
+ h\in H^1(m),\qquad
+ \nabla h=\frac{\sum_s\theta_su_s\nabla u_s}{h}\ \text{on }\{h>0\},
+ \qquad |\nabla h|^2\le\sum_s\theta_s|\nabla u_s|^2 \, ,
+\end{equation}
+with the gradient vanishing almost everywhere on $\{h=0\}$.
+ We then define
+\[
+ \II(\rho^{(s)}m\mid\bar\rho m)
+ =\int|2\nabla u_s-u_s\mathfrak s|^2\dd m,
+ \qquad \mathfrak s=2\nabla h/h\text{ on }\{h>0\},\quad
+ \mathfrak s=0\text{ on }\{h=0\}.
+\]
+We use this definition also when the densities vanish.
+The bound $u_s/h\le\theta_s^{-1/2}$ on $\{h>0\}$ makes every integral
+finite.
+
+\begin{proposition}\label{prop:decompositions}
+For every $(q,\boldsymbol\theta,\boldsymbol\rho)\in\mathfrak A_{\mathrm{fin}}$,
+\begin{align}
+ \cG_{\boldsymbol\theta}(\boldsymbol\rho)
+ &=\cG(\bar\rho)+\sum_s\theta_s\HH(\rho^{(s)}m\mid\bar\rho m),
+       \label{eq:ms-gap-decomp}\\
+ \cD_{\boldsymbol\theta}(\boldsymbol\rho)
+ &=\cD(\bar\rho)+\sum_s\theta_s\II(\rho^{(s)}m\mid\bar\rho m).
+       \label{eq:ms-fisher-decomp}
+\end{align}
+In particular, the multispecies energy defect is nonnegative.
+\end{proposition}
+\begin{proof}
+The inequality $\theta_s\rho^{(s)}\le\bar\rho$ gives absolute continuity of
+each species with respect to the mean. On $\{\rho^{(s)}>0\}$, we multiply the identity
+$\log\rho^{(s)}=\log(\rho^{(s)}/\bar\rho)+\log\bar\rho$ by $\theta_s\rho^{(s)}$. Summing over $s$ and integrating with respect to $m$ gives
+\begin{equation}
+      \sum_s\theta_s\HH(\rho^{(s)}m\mid m)
+      =\sum_s\theta_s\HH(\rho^{(s)}m\mid\bar\rho m) +\HH(\bar\rho m\mid m) \, .
+\end{equation}
+ This proves \eqref{eq:ms-gap-decomp}, since the terms involving $V,W$ depend only on $\bar\rho$. 
+
+For the dissipation identity, put
+\[
+ b=\nabla(V+W*\bar\rho).
+\]
+For each species, we decompose the term inside the absolute value in \eqref{eq:ms-diss} as
+\begin{equation}\label{eq:species-information-splitting}
+ 2\nabla u_s+u_sb
+ =(2\nabla u_s-u_s\mathfrak s)+u_s(\mathfrak s+b).
+\end{equation}
+On $\{h>0\}$, if we square the expression in \eqref{eq:species-information-splitting}, the cross term vanishes after summing over the species with weights $\theta_s$,
+because
+\begin{align}
+ \sum_s\theta_su_s(2\nabla u_s-u_s\mathfrak s)
+ &=2\sum_s\theta_su_s\nabla u_s
+      -\mathfrak s\sum_s\theta_su_s^2 \notag\\
+ &=2h\nabla h-h^2\frac{2\nabla h}{h}=0.
+ \label{eq:information-cross-term}
+\end{align}
+Squaring \eqref{eq:species-information-splitting}, summing with weights
+$\theta_s$, and using $\sum_s\theta_su_s^2=h^2$ therefore gives
+\begin{align}
+ \cD_{\boldsymbol\theta}(\boldsymbol\rho)
+ &=\sum_s\theta_s\int|2\nabla u_s-u_s\mathfrak s|^2\dd m
+   +\int h^2|\mathfrak s+b|^2\dd m \notag\\
+ &=\sum_s\theta_s\II(\rho^{(s)}m\mid\bar\rho m)
+   +\int|2\nabla h+h\nabla(V+W*\bar\rho)|^2\dd m \notag\\
+ &=\sum_s\theta_s\II(\rho^{(s)}m\mid\bar\rho m)+\cD(\bar\rho).
+ \label{eq:information-decomposition-computation}
+\end{align}
+On $\{h=0\}$, every $u_s$ and its weak gradient vanish almost everywhere,
+as do $h$ and its weak gradient. Hence the computation holds on the whole
+torus and proves \eqref{eq:ms-fisher-decomp}.
+\end{proof}
+
+\subsection{Recovery of the variational problems}
+By \eqref{eq:hyp}, \(W\) is Lipschitz. Hence \(W*\rho\in W^{1,\infty}\) and
+\[
+\nabla(W*\rho)=B*\rho
+\qquad\text{a.e.},
+\]
+where $B(x,y)=\nabla_x W(x,y)$.
+
+
+\begin{proposition}\label{prop:product-recovery}
+For every finite admissible family $(q,\boldsymbol\theta,\boldsymbol\rho)\in\mathfrak A_{\mathrm{fin}}$ there exists a product probability measure $\mathcal{P}(\T^{dN})\ni \nu_N=\prod_{i=1}^{N}\rho_{N,i}\, m$ where the $\rho_{N,i}$ are smooth and positive densities, such that
+\begin{equation}\label{eq:product-recovery}
+ \frac1N\HH(\nu_N\mid\PP_N)\longrightarrow
+      \cG_{\boldsymbol\theta}(\boldsymbol\rho),\qquad
+ \frac1N\II(\nu_N\mid\PP_N)\longrightarrow
+      \cD_{\boldsymbol\theta}(\boldsymbol\rho).
+\end{equation}
+When $q=1$, the factors of the product can be chosen to be identical. It follows from the limits in \eqref{eq:product-recovery} that
+\begin{equation}\label{eq:upper-bounds}
+ \limsup_N r_N^{\mathrm{all}}\le\rms,
+ \qquad \limsup_N r_N^{\mathrm{sym}}\le r_*.
+\end{equation}
+The infima defining both limiting rates are unchanged by restricting to
+smooth, strictly positive densities.
+\end{proposition}
+\begin{proof}
+We first note that we can compute the following limit of the partition function (see \cite{MesserSpohn1982})
+\readingmark{P01}
+\begin{equation}\label{eq:partition-limit}
+ \lim_{N \to \infty}N^{-1}\log\ZZ_N= -\cF_* \, ,
+\end{equation}
+where $\cF_*$ is the infimum of the free energy functional $\cF$ over $\mathcal{P}(\T^d)$.  
+% \[
+%  N^{-1}\log\ZZ_N\ge-\cF(\rho m)
+%                       +\frac1{2N}\iint W\rho\otimes\rho.
+% \]
+
+% \[
+%  N^{-1}\log\ZZ_N\le-\cF_*+
+%        2\omega_V(\delta)+\omega_W(2\delta)+\frac{L\log(N+1)}N.
+% \]
+
+Suppose first that every $\rho^{(s)}$ is smooth and positive.  We first choose group
+sizes $n_s(N)$  such that
+\begin{equation}
+      \sum_{s} n_s(N)=N,\qquad \lim_{N\to \infty } \frac{n_s(N)}{N} = \theta_s \, .
+\end{equation}
+Write $p_s(N):=n_s(N)/N$ for these proportions.
+We then partition the $N$ particles into $q$ groups of sizes $n_s(N)$.
+We can then define a product measure $\nu_N$ on $\T^{dN}$ as follows:
+\begin{equation}
+      \nu_N \coloneqq \left(\prod_{s=1}^{q} \bigl(\rho^{(s)}\bigr)^{\otimes n_s(N)}\right) \, m^{\otimes N} \, .
+\end{equation}
+We also define the finite $N$ version of the mean density
+$\bar\rho_N=\sum_sp_s(N)\rho^{(s)}$ and
+\[
+U_{st}=\iint W\rho^{(s)}\otimes\rho^{(t)} \, .
+\] 
+After a straightforward computation where we use that the entropy tensorises, we then have
+\begin{align}
+ \frac1N\HH(\nu_N\mid\PP_N)
+ &=\sum_sp_s(N)\left(\HH(\rho^{(s)}m\mid m)+\int V\rho^{(s)}\dd m\right)
+   +\frac12\sum_{s,t}p_s(N)p_t(N)U_{st}\notag\\
+ &\quad-\frac1{2N}\sum_sp_s(N)U_{ss}+\frac1N\log\ZZ_N.
+       \label{eq:product-entropy}
+\end{align}
+ The entropy part of the limit \eqref{eq:product-recovery} then follows from the convergence of the empirical proportions $p_s(N)$ and the partition function limit in
+\eqref{eq:partition-limit}.
+
+For a label $i$ in group $s$, put $A_s(x)=\nabla_x\log\rho^{(s)}(x)+\nabla_xV(x)$. Then
+\[
+ \nabla_{x_i}\log\frac{\dd\nu_N}{\dd\PP_N}(X)
+ =A_s(x_i)+\frac1N\sum_{j\ne i}B(x_i,x_j).
+\]
+Let $\nu_N^{\widehat i}$ denote the product measure with the factor corresponding to label $i$ omitted. Fixing $x_i=x$, product integration gives
+\begin{align*}
+ \int\left[\frac1N\sum_{j\ne i}B(x,x_j)-(B*\bar\rho_N)(x)\right]\dd\nu_N^{\widehat i}
+ &=-\frac1N(B*\rho^{(s)})(x),\\
+ \int\left|\frac1N\sum_{j\ne i}B(x,x_j)-(B*\bar\rho_N)(x)\right|^2\dd\nu_N^{\widehat i}
+ &\le\frac{\|B\|^2_{L^\infty}}{N}.
+\end{align*}
+For the second bound, subtract $(B*\rho^{(t)})(x)$ from each summand whose label lies in group $t$. Cross terms between distinct labels integrate to zero. Each of the $N-1$ integrals of $|B(x,y)-(B*\rho^{(t)})(x)|^2$ against $\rho^{(t)}(y)\dd m(y)$ is at most $\|B\|_{L^\infty}^2$. The term $N^{-2}|(B*\rho^{(s)})(x)|^2$ is at most $N^{-2}\|B\|_{L^\infty}^2$. Their sum is therefore bounded by $(N-1)N^{-2}\|B\|_{L^\infty}^2+N^{-2}\|B\|_{L^\infty}^2=\|B\|_{L^\infty}^2/N$. Expanding the square, integrating over $x_i$, and summing over the labels therefore yields
+\begin{equation}\label{eq:product-information}
+ \begin{aligned}
+ &\left|\frac1N\II(\nu_N\mid\PP_N)
+ -\sum_sp_s(N)\int|A_s+B*\bar\rho_N|^2\rho^{(s)}\dd m\right|\\
+ &\qquad\le\frac{2\|B\|_{L^\infty}\max_s\|A_s\|_{L^\infty}+3\|B\|_{L^\infty}^2}{N}.
+ \end{aligned}
+\end{equation}
+The right-hand side tends to zero. Since $p_s(N)\to\theta_s$ and $B*\bar\rho_N\to B*\bar\rho$ uniformly, this proves convergence of the Fisher information in \eqref{eq:product-recovery}. By the weak chain rule, the
+square root of the density of $\nu_N$ with respect to $\PP_N$ belongs to $H^1(\PP_N)$, with Dirichlet
+energy equal to one quarter of its information. When the factors are
+identical, this square root belongs to $H^1_{\mathrm{sym}}(\PP_N)$.
+
+For a general admissible family, write $u_s=\sqrt{\rho^{(s)}}$. Choose nonnegative periodic mollifiers $\varphi_j$ of integral one and set
+\[
+ v_{s,j}=\varphi_j*u_s,\qquad
+ m_{s,j}=\int v_{s,j}^2\dd m,\qquad
+ \rho_j^{(s)}=\frac{v_{s,j}^2+t_j}{m_{s,j}+t_j},\qquad t_j>0,\quad t_j\to0.
+\]
+Then $v_{s,j}\to u_s$ in $H^1$ and $m_{s,j}\to1$. Jensen's inequality gives $m_{s,j}\le1$. Each $\rho_j^{(s)}$ is smooth, strictly positive, and has integral one. Moreover, $\rho_j^{(s)}\to\rho^{(s)}$ in $L^1$ and
+\[
+ \|\sqrt{\rho_j^{(s)}}-u_s\|_{L^2}^2
+ \le\|\rho_j^{(s)}-\rho^{(s)}\|_{L^1}\to0.
+\]
+To prove convergence of the gradients, put
+\[
+ a_{s,j}=\frac{v_{s,j}}{(v_{s,j}^2+t_j)^{1/2}(m_{s,j}+t_j)^{1/2}}.
+\]
+After discarding finitely many indices, $m_{s,j}\ge1/2$, so $0\le a_{s,j}\le\sqrt2$. Take a common subsequence along which $v_{s,j}\to u_s$ almost everywhere for every species. Differentiation gives
+\begin{equation}\label{eq:recovery-gradient}
+ \nabla_x\sqrt{\rho_j^{(s)}}-\nabla_xu_s
+ =a_{s,j}(\nabla_xv_{s,j}-\nabla_xu_s)
+  +(a_{s,j}-1)\nabla_xu_s.
+\end{equation}
+The first term on the right tends to zero in $L^2$. On $\{u_s>0\}$, $a_{s,j}\to1$. On $\{u_s=0\}$, $\nabla_xu_s=0$ almost everywhere. Dominated convergence therefore shows that the second term also tends to zero in $L^2$. Thus $\sqrt{\rho_j^{(s)}}\to\sqrt{\rho^{(s)}}$ strongly in $H^1$.
+
+For the entropy, let $P(z)=(z\log z)_+$. Sobolev embedding gives $\rho^{(s)}\in L^{1+\varepsilon}$ for some $\varepsilon>0$, so $P(\rho^{(s)})$ is integrable. Jensen's inequality gives $P(v_{s,j}^2)\le\varphi_j*P(\rho^{(s)})$. Since
+\[
+ \rho_j^{(s)}
+ =\frac{m_{s,j}}{m_{s,j}+t_j}\frac{v_{s,j}^2}{m_{s,j}}
+  +\frac{t_j}{m_{s,j}+t_j},
+\]
+convexity of $P$, $P(1)=0$, and $m_{s,j}\le1$ imply
+\begin{equation}\label{eq:recovery-entropy}
+ \int P(\rho_j^{(s)})\dd m
+ \le\frac{\int P(v_{s,j}^2)\dd m-m_{s,j}\log m_{s,j}}{m_{s,j}+t_j}
+ \le\frac{\int P(\rho^{(s)})\dd m-m_{s,j}\log m_{s,j}}{m_{s,j}+t_j}.
+\end{equation}
+The last expression tends to $\int P(\rho^{(s)})\dd m$. Fatou's lemma gives the reverse limiting inequality. The negative parts of $\rho_j^{(s)}\log\rho_j^{(s)}$ converge by dominated convergence, since their absolute values are at most $1/e$. Hence $\HH(\rho_j^{(s)}m\mid m)\to\HH(\rho^{(s)}m\mid m)$.
+
+Set $\boldsymbol\rho_j=(\rho_j^{(1)},\ldots,\rho_j^{(q)})$ and $\bar\rho_j=\sum_s\theta_s\rho_j^{(s)}$. The $L^1$ convergence gives
+\[
+ \|B*(\bar\rho_j-\bar\rho)\|_{L^\infty}
+ \le\|B\|_{L^\infty}\|\bar\rho_j-\bar\rho\|_{L^1}\to0.
+\]
+The convergence of the square roots and their gradients therefore implies
+\[
+ \begin{aligned}
+ &2\nabla_x\sqrt{\rho_j^{(s)}}
+   +\sqrt{\rho_j^{(s)}}\bigl(\nabla_xV+B*\bar\rho_j\bigr)\\
+ &\qquad\longrightarrow
+ 2\nabla_x\sqrt{\rho^{(s)}}
+   +\sqrt{\rho^{(s)}}\bigl(\nabla_xV+B*\bar\rho\bigr)
+ \quad\text{in }L^2.
+ \end{aligned}
+\]
+Taking squared norms gives convergence of $\cD_{\boldsymbol\theta}(\boldsymbol\rho_j)$. Entropy convergence, together with the $L^1$ convergence and boundedness of $V,W$, gives convergence of $\cG_{\boldsymbol\theta}(\boldsymbol\rho_j)$.
+
+For each fixed $j$, apply the smooth construction to
+\[
+ \nu_N^{(j)}
+ =\left(\prod_{s=1}^q\bigl(\rho_j^{(s)}\bigr)^{\otimes n_s(N)}\right)m^{\otimes N}.
+\]
+Choose increasing integers $N_j$ such that, for every $N\ge N_j$,
+\[
+ \begin{aligned}
+ \left|\frac1N\HH(\nu_N^{(j)}\mid\PP_N)
+       -\cG_{\boldsymbol\theta}(\boldsymbol\rho_j)\right|&\le\frac1j,\\
+ \left|\frac1N\II(\nu_N^{(j)}\mid\PP_N)
+       -\cD_{\boldsymbol\theta}(\boldsymbol\rho_j)\right|&\le\frac1j.
+ \end{aligned}
+\]
+For $N_j\le N<N_{j+1}$, set $\nu_N=\nu_N^{(j)}$. Choose any smooth positive product for $N<N_1$. Since $j\to\infty$ with $N$, the two inequalities and convergence of the limiting functionals give \eqref{eq:product-recovery}.
+
+If $\cG_{\boldsymbol\theta}(\boldsymbol\rho)>0$, the corresponding smooth quotients converge to $\cD_{\boldsymbol\theta}(\boldsymbol\rho)/(2\cG_{\boldsymbol\theta}(\boldsymbol\rho))$. Thus restricting to smooth positive densities leaves both infima unchanged. Also, $\HH(\nu_N\mid\PP_N)>0$ for all sufficiently large $N$. The function $\sqrt{\dd\nu_N/\dd\PP_N}$ is then an admissible test function in \eqref{eq:r-all}. When $q=1$, all product factors are identical, so it is also an admissible test function in \eqref{eq:r-sym}. This proves \eqref{eq:upper-bounds}.
+\end{proof}
+
+The same product measures $\nu_N$ constructed in the proof of Proposition \ref{prop:product-recovery} give an upper bound on every uniform defective rate. If $2r\HH(\nu\mid\PP_N)\le\II(\nu\mid\PP_N)+C$
+holds for every $N$ and every admissible $\nu$, with $C$ independent of
+$N$, then $r\le\rms$. For symmetric $\nu$ the same conclusion is $r\le r_*$. Indeed, divide the inequality for the corresponding products
+by $N$ and use \eqref{eq:product-recovery}.
+%%%%%%%%%% end variational.tex %%%%%%%%%%
+%%%%%%%%%% begin equilibrium.tex %%%%%%%%%%
+\section{Equilibrium and coercivity}\label{sec:equilibrium}
+Let $\mu$ be a minimiser of $\cF$. Then $\mu$ has finite entropy, and we write $\mu=qm$.
+For a density $\rho$ of finite entropy, put $\rho_t=(1-t)q+t\rho$. Convexity of the entropy and the quadratic expansion of the interaction give
+\[
+ 0\le\liminf_{t\downarrow0}\frac{\cF(\rho_tm)-\cF(\mu)}{t}
+ \le\left[\HH(\rho m\mid m)+\int\Phi_\mu\rho\dd m\right]
+   -\left[\HH(\mu\mid m)+\int\Phi_\mu q\dd m\right],
+ \qquad \Phi_\mu=V+W*\mu.
+\]
+Thus $\mu$ minimises $\nu\mapsto\HH(\nu\mid m)+\int\Phi_\mu\dd\nu$, and the Gibbs variational principle gives the Euler--Lagrange equation
+\begin{equation}\label{eq:equilibrium-density}
+ q=Z_\mu^{-1}e^{-\Phi_\mu}.
+\end{equation}
+Since $V$ and $W$ are Lipschitz, $q$ is strictly positive and Lipschitz, and
+\begin{equation}\label{eq:equilibrium-score}
+ \nabla\log q=-\nabla\Phi_\mu,
+ \qquad 2\nabla\sqrt q+\sqrt q\nabla\Phi_\mu=0.
+\end{equation}
+The same characterisation holds for every critical point of $\cF$; see, for instance, \cite[Proposition~2.4]{CarrilloGvalaniPavliotisSchlichting2020} for $V=0$ and translation-invariant $W$.
+We now centre the interaction at $\mu$:
+\begin{equation}
+ K(x,y)\coloneqq W(x,y)-(W*\mu)(x)-(W*\mu)(y)+\iint W\dd\mu^{\otimes2} \, ,
+       \label{eq:centered-kernel}
+\end{equation}
+and define the centred interaction energy
+\begin{equation}
+ J(\nu) \coloneqq \frac12\iint K(x,y)\dd\nu(x)\dd\nu(y) \, .
+       \label{eq:centered-energy}
+\end{equation}
+
+Notice that the kernel $K$ has zero mean in each variable when integrated against $\mu$. The Euler--Lagrange
+equation \eqref{eq:equilibrium-density} then gives the following free-energy decomposition which is valid for any probability measure $\nu$ of finite Haar entropy:
+\begin{equation}\label{eq:centered-gap}
+ \cF(\nu)-\cF(\mu)=\HH(\nu\mid\mu)+J(\nu).
+\end{equation}
+If $\mu$ is a minimiser, then $\cF(\mu)=\cF_*$, and the left-hand side is the free-energy defect $\cF(\nu)-\cF_*$.
+On the space $L^2_0(\mu)$, we define $T: L^2_0(\mu)\to L^2_0(\mu)$ by $Th(x)=\int K(x,y)h(y)\dd\mu(y)$.
+
+We now show that positivity of the limiting Polyak--\L{}ojasiewicz constant implies that the free energy is coercive, i.e. it has a unique minimiser, which is nondegenerate.
+\begin{theorem}\label{thm:coercivity}
+If $r_*>0$, the free energy has a unique minimiser $\mu=q m$.
+There exist $\sigma>0$ and $0<c\le1$ such that
+\begin{equation}\label{eq:equilibrium-coercivity}
+ \langle h,(I+T)h\rangle_{L^2(\mu)}\ge\sigma\|h\|_{L^2(\mu)}^2
+ \quad(h\in L^2_0(\mu)),\qquad
+ \cF(\nu)-\cF_*\ge c\HH(\nu\mid\mu)
+\end{equation}
+for every probability measure $\nu$ of finite Haar entropy.
+\end{theorem}
+\begin{proof}
+\readingmark{P02}
+We fix $0<r<r_*$ and write $S$ for the set of minimisers of $\cF$.
+We first show that $S$ is contractible in the weak topology of probability measures.
+We take $\rho_0\in L^\infty(\T^d)$ with $\rho_0\ge0$ and $\int_{\T^d}\rho_0\dd m=1$, and consider the mean-field evolution with initial datum $\rho|_{t=0}=\rho_0$
+\begin{equation}\label{eq:mean-field-flow}
+ \partial_t\rho=\Delta\rho+\operatorname{div}
+             \bigl(\rho\nabla(V+W*\rho)\bigr).
+\end{equation}
+The existence, uniqueness, and finite-time $L^1$ stability of this evolution for bounded probability initial densities are established in Appendix~\ref{sec:evolution-technical}.
+We write
+\[
+ G(t):=\cG(\rho_t),\qquad D(t):=\cD(\rho_t).
+\]
+The energy-dissipation inequality \eqref{eq:evolution-edi} gives
+\[
+ G(t)+\int_s^tD(u)\dd u\le G(s),\qquad 0\le s\le t.
+\]
+The definition of $r_*$ gives $D(u)\ge2rG(u)$, so applying Gronwall's inequality yields $G(t)\le e^{-2r(t-s)}G(s)$. The same energy-dissipation inequality then gives $\int_v^\infty D(u)\dd u\le G(v)$.
+Using $e^{r(u-t)}=1+\int_t^u r e^{r(v-t)}\dd v$, we interchange the nonnegative integrals by Tonelli's theorem and obtain
+\[
+ \int_t^\infty e^{r(u-t)}D(u)\dd u
+ \le G(t)+\int_t^\infty r e^{r(v-t)}G(v)\dd v\le2G(t).
+\]
+We then apply Cauchy--Schwarz with the displayed exponential weights:
+\[
+ \int_t^\infty\sqrt{D(u)}\dd u
+ \le\left(\int_t^\infty e^{-r(u-t)}\dd u\right)^{1/2}
+     \left(\int_t^\infty e^{r(u-t)}D(u)\dd u\right)^{1/2}
+ \le\left(\frac{2G(t)}r\right)^{1/2}.
+\]
+We have therefore proved
+\begin{equation}\label{eq:flow-tail}
+ \cG(\rho_t)\le e^{-2rt}\cG(\rho_0),\qquad
+ \int_t^\infty\sqrt{\cD(\rho_u)}\dd u
+       \le\left(\frac{2\cG(\rho_t)}r\right)^{1/2}.
+\end{equation}
+
+The transport estimate \eqref{eq:evolution-length} gives
+\[
+ W_1(\rho_s m,\rho_t m)
+ \le\int_s^t\sqrt{\cD(\rho_u)}\dd u
+ \le\left(\frac{2\cG(\rho_s)}r\right)^{1/2}.
+\]
+The decay of $\cG(\rho_s)$ shows that $\rho_t m$ is Cauchy in $W_1$ as time tends to infinity.
+The space $\Prob(\T^d)$ is compact for $W_1$, which metrises weak convergence.
+We define
+\[
+ R(\rho_0):=\lim_{t\to\infty}\rho_t m\quad\text{in }W_1.
+\]
+The lower semicontinuity of $\cF$ and the convergence $\cG(\rho_t)\to0$ imply that $R(\rho_0)\in S$.
+The preceding estimates also give
+\[
+ W_1(\rho_t m,R(\rho_0))
+ \le\left(\frac{2\cG(\rho_0)}r\right)^{1/2}e^{-rt}.
+\]
+The convergence in $W_1$ is therefore uniform over bounded initial densities with a common bound on $\cG$. We associate to each $\nu\in\Prob(\T^d)$ the probability density
+\[
+ p_\nu:=Z_\nu^{-1}e^{-V-W*\nu},\qquad
+ Z_\nu:=\int e^{-V-W*\nu}\dd m.
+\]
+The continuity of $W$ on $\T^d$ implies that weak convergence of $\nu$ gives uniform convergence of $p_\nu$.
+The boundedness of $V,W$ gives common positive lower bounds and upper bounds for these densities.
+We fix $\mu=q m\in S$ and define
+\[
+ H:S\times[0,1]\longrightarrow S,\qquad
+ H(\nu,s):=R((1-s)p_\nu+s q).
+\]
+The Euler--Lagrange equation gives $\nu=p_\nu m$ for $\nu\in S$.
+The map $[0,1]\times S \ni (s,\nu) \mapsto (1-s)p_{\nu} +s q \in L^\infty$ is continuous when $S$ is equipped with the weak topology. The common upper bound on this family of densities gives a uniform bound on their initial free-energy gaps $\cG((1-s)p_\nu+ s q)$.
+To prove continuity of $H$, take $\nu_n\rightharpoonup\nu$ in $S$ and $s_n\to s$, and set
+\[
+ \rho_0^n:=(1-s_n)p_{\nu_n}+s_nq,\qquad
+ \rho_0:=(1-s)p_\nu+s q.
+\]
+The uniform convergence $p_{\nu_n}\to p_\nu$ gives $\rho_0^n\to\rho_0$ in $L^1$.
+Let $\rho_t^n$ and $\rho_t$ be the corresponding solutions of \eqref{eq:mean-field-flow}.
+For each fixed $T<\infty$, the $L^1$ stability established in Appendix~\ref{sec:evolution-technical} gives
+\[
+ \|\rho_T^n-\rho_T\|_{L^1}
+ \le C_T\|\rho_0^n-\rho_0\|_{L^1}\longrightarrow0.
+\]
+Consequently, $W_1(\rho_T^n m,\rho_T m)\to0$ for each fixed $T$.
+Choose $M<\infty$ bounding all the initial gaps $\cG(\rho_0^n)$ and $\cG(\rho_0)$.
+The triangle inequality and the preceding bound on convergence to $R$ give
+\[
+ \begin{aligned}
+ W_1\bigl(H(\nu_n,s_n),H(\nu,s)\bigr)
+ &\le W_1\bigl(R(\rho_0^n),\rho_T^n m\bigr)
+       +W_1(\rho_T^n m,\rho_T m)
+       +W_1\bigl(\rho_T m,R(\rho_0)\bigr)\\
+ &\le 2\left(\frac{2M}{r}\right)^{1/2}e^{-rT}
+       +W_1(\rho_T^n m,\rho_T m).
+ \end{aligned}
+\]
+First let $n\to\infty$ with $T$ fixed, and then let $T\to\infty$.
+This proves continuity of $H$ in $W_1$, and hence in the weak topology.
+The energy-dissipation inequality gives zero dissipation for a solution starting from a minimiser, and the transport estimate then shows that the solution is stationary.
+We consequently have
+\[
+ H(\nu,0)=\nu,\qquad H(\nu,1)=\mu,\qquad H(\mu,s)=\mu.
+\]
+The map $H$ is thus a contraction of $S$ to $\mu$ and $S$ is contractible.
+
+We next show that $S$ is locally a manifold using $r_*>0$ and a Lyapunov--Schmidt reduction of the critical-point equation.
+We fix $\mu=q m\in S$ and equip the Banach space
+\[
+ X:=C(\T^d)\cap L^2_0(\mu)
+\]
+with the uniform norm.  Note that it is sufficient to work in this space since,  by the discussion at the start of this section, every minimiser of the free energy has a strictly positive Lipschitz density. For $h\in X$ with $1+h>0$, we set $\nu=(1+h)\mu$.
+Given $z\in X$, the measure $\nu+tz\mu$ remains a probability measure for all sufficiently small $|t|$.
+Indeed, $1+h$ has a positive minimum and $z$ is bounded.
+Using \eqref{eq:centered-gap}, we compute the first variation at $\nu$:
+\[
+ \begin{aligned}
+ \left.\frac{\mathrm{d}}{\mathrm{d}t}\cF(\nu+tz\mu)\right|_{t=0}
+ &=\int \bigl(1+\log(1+h)\bigr)z\dd\mu
+   +\langle z,Th\rangle_{L^2(\mu)}\\
+ &=\int \bigl[\log(1+h)+Th\bigr]z\dd\mu.
+ \end{aligned}
+\]
+The last equality uses $\int z\dd\mu=0$.
+Thus, in these coordinates, $\nu$ is a critical point precisely when $\log(1+h)+Th$ is constant, since the first variation must vanish for every $z\in X$.
+As $Th$ has zero $\mu$-mean, subtracting the mean gives us the following form of the critical-point equation
+\begin{equation}\label{eq:local-critical-equation}
+ \log(1+h)-\int\log(1+h)\dd\mu+Th=0.
+\end{equation}
+The second variation at the same point $\nu$ is
+\[
+ \left.\frac{\mathrm{d}^2}{\mathrm{d}t^2}\cF(\nu+tz\mu)\right|_{t=0}
+ =\int\frac{z^2}{1+h}\dd\mu
+  +\langle z,Tz\rangle_{L^2(\mu)}.
+\]
+At $h=0$, the Hessian simplifies to
+\[
+ \left.\frac{\mathrm{d}^2}{\mathrm{d}t^2}\cF((1+tz)\mu)\right|_{t=0}
+ =\langle z,(I+T)z\rangle_{L^2(\mu)}\ge0,
+\]
+where nonnegativity follows because $\mu$ is a minimiser.
+By density of $X$ in $L^2_0(\mu)$, $I+T$ is a nonnegative operator on $L^2_0(\mu)$.
+ Since $I+T$ is a compact perturbation of the identity on $L^2_0(\mu)$, it is Fredholm of index $0$ and its kernel $E$ and cokernel are both finite dimensional with the same dimension. It follows that $(I+T) \big|_{E^\perp}:E^\perp\to \mathrm{Ran}(I+T) $ is invertible with bounded inverse (by the open mapping theorem). Note that every element of $E$ is Lipschitz, since $h=-Th$ for $h \in E$ and so $E \subset X$. We now choose an $L^2_0(\mu)$-orthonormal basis
+$\phi_1,\ldots,\phi_k$ of $E$. We set
+\[
+ Y:=C(\T^d)\cap E^\perp ,
+\]
+and equip $Y$ with the uniform norm, so that $X=E\oplus Y$ as Banach spaces.
+For $f\in X$, we define
+\[
+ P_Yf:=f-\sum_{i=1}^k\langle f,\phi_i\rangle_{L^2(\mu)}\phi_i.
+\]
+ Note that $(I+T)\big|_{Y}: Y \to Y$ is also invertible on $Y$. To see this, note that since $T$ is self-adjoint, $\mathrm{Ran}(I+T)=E^\perp$. For any $g \in Y$, we can then solve $(I+T)h=g$ for $h\in E^\perp$. One can then easily check that $h \in Y$. Since it is also continuous on $Y$ it has a bounded inverse. We now write $h=\sum_{i=1}^k a_i\phi_i+y$ and define the two-parameter map
+\[
+ F(a,y):=\log(1+h)-\int\log(1+h)\dd\mu+Th.
+\]
+Its domain is the open subset of $\mathbb R^k\times Y$ on which $1+h>0$, and it takes values in $X$.
+The map $F$ is Fr\'echet smooth and satisfies $F(0,0)=0$.
+The full critical-point equation is $F(a,y)=0$.
+We first solve its $Y$ component $P_YF(a,y)=0$ for $y\in Y$.
+The Fr\'echet derivative of $y\mapsto P_YF(0,y)$ at zero is the isomorphism $(I+T)|_Y:Y\to Y$.
+Applying the implicit-function theorem in the uniform norm, with $a\in\mathbb R^k$ as a parameter, gives a smooth graph
+\[
+ h(a)=\sum_{i=1}^ka_i\phi_i+y(a),\qquad y(0)=Dy(0)=0,
+ \qquad P_YF(a,y(a))=0.
+\]
+We shrink the parameter ball so that $1+h(a)>0$ and define
+\[
+ \begin{aligned}
+ b_i(a)&:=\langle F(a,y(a)),\phi_i\rangle_{L^2(\mu)},\qquad 1\le i\le k,\\
+ b(a)&:=(b_1(a),\ldots,b_k(a)),\\
+ c(a)&:=\int\log(1+h(a))\dd\mu.
+ \end{aligned}
+\]
+The projected equation then gives
+\begin{equation}\label{eq:reduced-score}
+ \log(1+h(a))+Th(a)=c(a)+\sum_i b_i(a)\phi_i.
+\end{equation}
+The full critical-point equation along this graph is therefore equivalent to $b(a)=0$.
+This equation also gives Lipschitz regularity of $h(a)$. Define the
+reduced energy by $\Phi(a)=\cG(q(1+h(a)))$. Differentiating gives
+$\nabla\Phi=b$, with $b(0)=Db(0)=0$. The equilibrium identity
+\eqref{eq:equilibrium-score} and \eqref{eq:reduced-score} imply
+\begin{equation}\label{eq:reduced-dissipation}
+ 2r\Phi(a)\le\cD(q(1+h(a)))\le C_D|b(a)|^2.
+\end{equation}
+The left-hand inequality is the Polyak--\L{}ojasiewicz inequality, which holds for $r<r_*$.
+For the right-hand inequality, the equilibrium identity and \eqref{eq:reduced-score} give
+\[
+ \begin{aligned}
+ &\nabla\log(q(1+h(a)))
+  +\nabla\bigl(V+W*(q(1+h(a)))\bigr)\\
+ &\qquad=\nabla\bigl[\log(1+h(a))+Th(a)\bigr]
+ =\sum_i b_i(a)\nabla\phi_i.
+ \end{aligned}
+\]
+Consequently,
+\[
+ \begin{aligned}
+ \cD(q(1+h(a)))
+ &=\int\left|\sum_i b_i(a)\nabla\phi_i\right|^2q(1+h(a))\dd m\\
+ &\le |b(a)|^2\sum_i\|\nabla\phi_i\|_{L^\infty}^2.
+ \end{aligned}
+\]
+Since the $\phi_i$ are Lipschitz and $q(1+h(a))$ has mass one, we may choose a positive $C_D$ independent of $a$.
+
+Now set $c_0=2r/C_D$. Since $Db(0)=0$, we can shrink the parameter ball until
+$\|Db\|\le L=c_0/4$. If $a$ lies in the ball of half this radius, then
+$a-b(a)/L$ remains in the original ball since $b(0)=0$ and $\|Db\|\le L$. Taylor's theorem now gives
+\[
+ 0\le\Phi(a-b(a)/L)\le\Phi(a)-\frac{|b(a)|^2}{2L}.
+\]
+Since by \eqref{eq:reduced-dissipation}, $c_0\Phi\le|b|^2$ and $c_0>2L$, it follows that $\Phi=0$ in some small neighbourhood of $0$ in $\R^k$.
+
+We will now show that the graph contains every minimiser in a neighbourhood of $\mu$ in the weak topology. Assume $\nu$ is a minimiser of $\cF$ which is close to $\mu$ in the weak topology. Using \eqref{eq:equilibrium-density}, we have that $\nu=(1+h)\mu$ for some $h\in X$ with small uniform norm as long as $\nu,\mu$ are sufficiently close. Decomposing $h$ as $h=\sum_i a_i\phi_i+y$ with $y\in Y$, we have that $F(a,y)=0$ and thus $P_YF(a,y)=0$. Since the map in the implicit-function theorem is unique, we have that $y=y(a)$ for some $a$ close to $0$. Thus, every minimiser $\nu$ in a neighbourhood of $\mu$ is represented by a point $a$ on the graph.
+ The
+inverse coordinates $a_i=\int\phi_i\dd\nu$ are weakly continuous and form a local coordinate system, i.e. $N(\mu) \ni \nu \mapsto (a_i=\int\phi_i\dd\nu)_{1\le i\le k}\in \R^k$ is a homeomorphism onto an open set, where $N(\mu)$ is a sufficiently small neighbourhood of $\mu$ in the weak topology. The map is clearly invertible by the argument above, and the inverse is continuous by the continuity of the map $a \mapsto y(a)$ in the implicit-function theorem.   Thus $S$ is locally Euclidean without boundary, with local dimension
+$\dim E$. Existence of a minimiser and lower semicontinuity on the weakly
+compact space of probability measures make $S$ nonempty and compact.
+Invariance of dimension makes its dimension locally constant. Since $S$
+is contractible, the dimension is constant. A nonempty compact connected manifold
+without boundary of positive dimension has nonzero top homology over
+$\mathbb F_2$ \cite[Theorem~3.26 and Lemma~3.27]{HatcherAT}. Contractibility excludes this.
+It follows that $S$ is a connected zero-dimensional manifold and hence a
+singleton.
+
+For $\mu\in S$, the local dimension of $S$ at $\mu$ equals $\dim\ker(I+T)$, so $I+T$ has trivial kernel on $L^2_0(\mu)$.
+We apply the spectral theorem to the compact self-adjoint operator $T$.
+Its nonzero eigenvalues can accumulate only at zero, so the corresponding eigenvalues of $I+T$ can accumulate only at one.
+Since $I+T$ is nonnegative and has trivial kernel, its spectrum is bounded below by some $\sigma>0$.
+This gives the first inequality in \eqref{eq:equilibrium-coercivity}.
+
+We prove the entropy bound by decreasing the coefficient of relative entropy.
+For $|\varepsilon|<1/2$, define
+\[
+ \cF_\varepsilon(\nu):=(1-\varepsilon)\HH(\nu\mid\mu)+J(\nu).
+\]
+For $0<\varepsilon<1/2$, let $\nu_\varepsilon$ be any minimiser, which exists by weak compactness and lower semicontinuity.
+Since $\cF_\varepsilon(\mu)=0$ and $|J|\le\|K\|_{L^\infty}/2$, we have
+\[
+ \HH(\nu_\varepsilon\mid\mu)\le\|K\|_{L^\infty},\qquad
+ 0\le\cF(\nu_\varepsilon)-\cF_*
+ \le\varepsilon\|K\|_{L^\infty}.
+\]
+Uniqueness of the minimiser of $\cF$ therefore gives $\nu_\varepsilon\rightharpoonup\mu$ as $\varepsilon\downarrow0$.
+
+The argument leading to \eqref{eq:equilibrium-density}, applied to $\cF_\varepsilon$ with reference measure $\mu$, gives
+\[
+ \frac{\dd\nu_\varepsilon}{\dd\mu}(x)
+ =Z_\varepsilon^{-1}\exp\left(-\frac1{1-\varepsilon}\int K(x,y)\dd\nu_\varepsilon(y)\right).
+\]
+Since $K$ is continuous, this density is continuous and strictly positive, and we write $\nu_\varepsilon=(1+h_\varepsilon)\mu$ with $h_\varepsilon\in X$.
+The critical-point equation is
+\[
+ (1-\varepsilon)\left[\log(1+h_\varepsilon)
+       -\int\log(1+h_\varepsilon)\dd\mu\right]+Th_\varepsilon=0.
+\]
+This formula and continuity of $K$ upgrade the weak convergence to uniform convergence $h_\varepsilon\to0$.
+At $\varepsilon=0$, the Fr\'echet derivative of the critical-point equation at $h=0$ is $I+T:X\to X$.
+This is an isomorphism by the preceding argument, since $E=\{0\}$ and $Y=X$.
+The implicit-function theorem gives a unique small solution for every sufficiently small $\varepsilon$.
+As $h=0$ always solves the equation, $h_\varepsilon=0$ for all sufficiently small positive $\varepsilon$.
+Thus $\mu$ remains the minimiser of $\cF_\varepsilon$.
+Fixing any such $\varepsilon>0$, we obtain
+\[
+ 0\le\cF_\varepsilon(\nu)
+ =\cF(\nu)-\cF_*-\varepsilon\HH(\nu\mid\mu)
+\]
+for every $\nu$ of finite Haar entropy.
+Taking $c=\varepsilon$ proves the second inequality in \eqref{eq:equilibrium-coercivity}.
+\end{proof}
+
+For a probability measure $\mu$ on $\T^d$ whose density is bounded above and away from zero, we write
+\begin{equation}\label{eq:one-particle-ls}
+ r_{\mathrm{LS}}(\mu):=\inf_{\substack{f\in H^1(\mu)\\ \Ent_\mu(f^2)>0}}
+ \frac{2\int|\nabla f|^2\dd\mu}{\Ent_\mu(f^2)}
+\end{equation}
+for its optimal log Sobolev constant. It is positive, by bounded perturbation of the log Sobolev inequality for $m$.
+
+\begin{proposition}\label{prop:rate-comparisons-equilibrium}
+Suppose $r_*>0$ and let $\mu=q m$ be the unique minimiser of $\cF$ given by Theorem~\ref{thm:coercivity}.
+Let $a=r_{\mathrm{LS}}(\mu)>0$ be the optimal
+one-particle log Sobolev rate. Then $\rms>0$ and
+$\rms\le a$. More precisely, the infimum of the multispecies quotient
+over $(k,\boldsymbol\theta,\boldsymbol\rho)\in
+\mathfrak A_{\mathrm{fin}}$ satisfying $\bar\rho m=\mu$ is exactly $a$.
+If $r_*<\infty$ and $\|\nabla_1W\|_{L^\infty}\le B$, then
+\begin{equation}\label{eq:ms-positive}
+ \rms\ge\left[\frac1{r_*}+\frac2a
+                  \left(1+\frac{B^2}{cr_*}\right)\right]^{-1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $(k,\boldsymbol\theta,\boldsymbol\rho)\in
+\mathfrak A_{\mathrm{fin}}$ and a finite $0<b\le r_*$. The dissipation decomposition \eqref{eq:ms-fisher-decomp} and the definition \eqref{eq:scalar-rate} give
+\[
+ 2b\cG(\bar\rho)\le\cD_{\boldsymbol\theta}(\boldsymbol\rho).
+\]
+The entropy bound in Theorem~\ref{thm:coercivity} and Pinsker's inequality give
+\[
+ \|\bar\rho-q\|_{L^1}^2\le\frac{2}{c}\cG(\bar\rho).
+\]
+Moreover, one can check that \[
+ \sum_s\theta_s\HH(\rho^{(s)} m\mid\bar\rho m)
+ \le\sum_s\theta_s\HH(\rho^{(s)} m\mid\mu).
+\] Apply the
+one-particle inequality and compare the drift generated by $\bar\rho$
+with the equilibrium drift generated by $q$ to obtain
+\begin{align}
+ 2a\sum_s\theta_s\HH(\rho^{(s)} m\mid\bar\rho m)&\le\sum_s\theta_s\II(\rho^{(s)}m\mid\mu)\notag\\
+ &\le2\cD_{\boldsymbol\theta}(\boldsymbol\rho)+2\int\bar\rho\left|\nabla\bigl(W*(q-\bar\rho)\bigr)\right|^2\dd m\notag\\
+ &\le2\cD_{\boldsymbol\theta}(\boldsymbol\rho)+2B^2\|\bar\rho-q\|_{L^1}^2\notag\\
+ &\le2\cD_{\boldsymbol\theta}(\boldsymbol\rho)+\frac{2B^2}{cb}\cD_{\boldsymbol\theta}(\boldsymbol\rho).
+\end{align}
+By \eqref{eq:ms-gap-decomp},
+\[
+ \cG_{\boldsymbol\theta}(\boldsymbol\rho)
+ =\cG(\bar\rho)+\sum_s\theta_s\HH(\rho^{(s)} m\mid\bar\rho m).
+\]
+These estimates therefore give a positive lower bound for the multispecies rate. Choosing $b=r_*<\infty$ gives
+\eqref{eq:ms-positive}.
+
+If $(k,\boldsymbol\theta,\boldsymbol\rho)\in
+\mathfrak A_{\mathrm{fin}}$ has mean $q$, its gap and dissipation are respectively
+$\sum_s\theta_s\HH(\rho^{(s)}m\mid\mu)$ and
+$\sum_s\theta_s\II(\rho^{(s)}m\mid\mu)$. The one-particle inequality bounds
+their quotient below by $a$. To prove the reverse inequality, fix $f\in H^1(\mu)\cap L^\infty(\mu)$ with $f\ge0$ $\mu$-almost everywhere.
+We assume $\int f^2\dd\mu=1$ and $\Ent_\mu(f^2)>0$.
+For $0<\varepsilon<\|f\|_{L^\infty(\mu)}^{-2}$, set
+\[
+ \rho^{(1)}=qf^2,\qquad
+ \rho^{(2)}=q\frac{1-\varepsilon f^2}{1-\varepsilon},\qquad
+ (\theta_1,\theta_2)=(\varepsilon,1-\varepsilon).
+\]
+The Sobolev chain rule gives an admissible family, and $\varepsilon\rho^{(1)}+(1-\varepsilon)\rho^{(2)}=q$.
+Nonnegativity of the second species' relative entropy and direct differentiation give
+\[
+ \cG_{\boldsymbol\theta}(\boldsymbol\rho)\ge\varepsilon\Ent_\mu(f^2),\qquad
+ \cD_{\boldsymbol\theta}(\boldsymbol\rho)
+ =4\varepsilon\int\frac{|\nabla f|^2}{1-\varepsilon f^2}\dd\mu.
+\]
+Consequently,
+\[
+ \limsup_{\varepsilon\downarrow0}
+ \frac{\cD_{\boldsymbol\theta}(\boldsymbol\rho)}{2\cG_{\boldsymbol\theta}(\boldsymbol\rho)}
+ \le\frac{2\int|\nabla f|^2\dd\mu}{\Ent_\mu(f^2)}.
+\]
+Taking absolute values, truncating, and normalising shows that bounded nonnegative functions give the same infimum defining $a$.
+Taking this infimum proves the reverse inequality.
+\end{proof}
+%%%%%%%%%% end equilibrium.tex %%%%%%%%%%
+%%%%%%%%%% begin defective.tex %%%%%%%%%%
+\section{Uniform defective inequalities}\label{sec:defective}
+
+Throughout this section, assume $r_*>0$, and let $\mu$ be the unique minimiser of $\cF$ given by Theorem~\ref{thm:coercivity}.
+We compare $\PP_N$ with the product measure $Q_N=\mu^{\otimes N}$, using the centred kernel \eqref{eq:centered-kernel}.
+For the empirical measure $L_N=N^{-1}\sum_i\delta_{x_i}$, define the centred interaction energy $U_N$ and the modulated partition function $K_N(s)$ by
+\begin{equation}\label{eq:reference-tilt}
+ U_N=NJ(L_N)=\frac1{2N}\sum_{i,j}K(x_i,x_j),\qquad
+ K_N(s)=\int e^{-sU_N}\dd Q_N,\qquad
+ \dd\PP_N=K_N(1)^{-1}e^{-U_N}\dd Q_N.
+\end{equation}
+Although $W(x,x)=0$, the centred diagonal $K(x,x)$ need not vanish.
+For $\nu\in\Prob((\T^d)^N)$ with $\HH(\nu\mid\PP_N)<\infty$, write
+$H=\HH(\nu\mid\PP_N)$, $H_0=\HH(\nu\mid Q_N)$, and
+$I=\II(\nu\mid\PP_N)$. Then
+\begin{equation}\label{eq:reference-entropy-identity}
+ H=H_0+\E_\nu U_N+\log K_N(1),\qquad
+ \E_{Q_N}U_N=\frac12\int K(x,x)\dd\mu(x).
+\end{equation}
+
+\begin{theorem}[Sharp defective inequality]\label{thm:defective}
+For every $0<r<\rms$, there is $C_r<\infty$, independent of $N$, such that
+\begin{equation}\label{eq:defective}
+ \Ent_{\PP_N}(f^2)\le\frac2r\cE_N(f)+C_r\int f^2\dd\PP_N
+ \qquad(f\in H^1(\PP_N),\ N\ge1).
+\end{equation}
+For $f\in H^1_{\mathrm{sym}}(\PP_N)$, the same assertion holds for every
+$0<r<r_*$.
+\end{theorem}
+
+The proof uses the entropy chain rule (see \cite[Lemma~5.3.1]{GrayEntropy}) after disintegrating $\nu$ with respect to a randomly chosen set of coordinate projections. The remaining one-particle marginals form a species
+family. For a symmetric law, they coincide and the scalar variational
+inequality applies. We first establish entropy estimates and bounds on $\nabla U_N$ relative to $Q_N$, which control the errors in this conditional argument.
+
+For a set $S$ of coordinate indices, put $R=S^c$ and let $\nu_S$ be the marginal of $\nu$ on those coordinates.
+We use the disintegration
+\[
+ \nu(\dd x_S,\dd x_R)=\nu_S(\dd x_S)\nu^S(x_S;\dd x_R),\qquad
+ \nu^S(x_S;\cdot)\in\Prob((\T^d)^{|R|}).
+\]
+For $i\in R$, write the $i$th marginal of this kernel as
+\[
+ \nu_i^S(x_S;\dd x_i)=\rho_{S,i}(x_S;x_i)m(\dd x_i).
+\]
+These kernels and densities are defined for $\nu_S$-almost every $x_S$.
+For any partition of the coordinate labels into $S$ and $R=S^c$, the entropy chain rule reads
+\begin{equation}\label{eq:product-entropy-chain}
+ \HH(\nu\mid Q_N)
+ =\HH(\nu_S\mid\mu^{\otimes|S|})
+ +\int\HH\bigl(\nu^S(x_S;\cdot)\mid\mu^{\otimes|R|}\bigr)
+ \,\nu_S(\dd x_S).
+\end{equation}
+The same identity applies to marginal measures and to the disintegration kernels, with any partition of their coordinate labels.
+
+\subsection{Random conditional marginals}\label{subsec:random-marginals}
+
+For $0\le j<N$, average uniformly over the subsets $S$ of size $j$, and put $R=S^c$ and $n=N-j$.
+For each fixed $x_S$, define
+\[
+ \bar\rho_S(x_S;x):=\frac1n\sum_{i\in R}\rho_{S,i}(x_S;x).
+\]
+For any integrable function $F(S,x_S,x_R)$, we write
+\[
+ \E_jF:=\binom Nj^{-1}\sum_{|S|=j}\int\int
+ F(S,x_S,x_R)\nu^S(x_S;\dd x_R)\nu_S(\dd x_S).
+\]
+When $F$ depends only on $S,x_S$, the inner integral is omitted.
+We suppress the fixed parameter $x_S$ in $\rho_{S,i}$ and $\bar\rho_S$ when no ambiguity arises.
+Define
+\[
+ h_j:=\E_j\frac1n\sum_{i\in R}\HH(\rho_{S,i}m\mid\mu).
+\]
+For an ordered tuple $\mathbf i=(i_1,\ldots,i_k)$ of distinct labels in $R$, let $\nu^S_{\mathbf i}(x_S;\cdot)$ be the corresponding marginal of $\nu^S(x_S;\cdot)$.
+We define, for $1\le k\le n$,
+\begin{equation}\label{eq:conditional-dependence-definition}
+ d_{j,k}:=\E_j\left[
+ \frac{1}{n(n-1)\cdots(n-k+1)}
+ \sum_{\substack{i_1,\ldots,i_k\in R\\\text{all distinct}}}
+ \HH\left(\nu^S_{\mathbf i}(x_S;\cdot)\,\middle|\,
+   \bigotimes_{a=1}^k\bigl(\rho_{S,i_a}(x_S;\cdot)m\bigr)\right)
+ \right].
+\end{equation}
+We set $d_{j,0}:=0$. The entropy chain rule gives
+\begin{equation}\label{eq:random-chain}
+ \sum_{j=0}^{N-1}h_j=H_0,\qquad
+ h_{j+1}-h_j=d_{j,2}\ge0,\qquad
+ d_{j,k}=\sum_{a=0}^{k-1}h_{j+a}-kh_j,
+\end{equation}
+where the second and third identities hold for $j+2\le N$ and $j+k\le N$, respectively.
+For the first identity, start from $H_0$ and repeatedly apply \eqref{eq:product-entropy-chain} to the remaining marginal entropy, separating off one coordinate at each step.
+Averaging the resulting sum over all orders of the labels gives $H_0=\sum_{j=0}^{N-1}h_j$.
+
+For the second identity, fix $S,x_S$ and an ordered pair $(i_1,i_2)$ of distinct labels in $R$.
+Write $P$ for their joint marginal under $\nu^S(x_S;\cdot)$ and $P_1,P_2$ for its one-coordinate marginals.
+Disintegrate $P(\dd x,\dd y)=P_1(\dd x)\kappa_x(\dd y)$.
+The entropy chain rule in the two coordinate orders gives the identity we average:
+\[
+ \int\HH(\kappa_x\mid\mu)\dd P_1(x)
+ =\HH(P_2\mid\mu)+\HH(P\mid P_1\otimes P_2).
+\]
+Fubini and uniqueness of disintegration give
+\[
+ \kappa_x(\dd y)
+ =\rho_{S\cup\{i_1\},i_2}(x_S,x;y)m(\dd y),\qquad
+ \nu_S(\dd x_S)P_1(\dd x)
+ =\nu_{S\cup\{i_1\}}(\dd x_S,\dd x).
+\]
+Thus the left-hand side averages to $h_{j+1}$.
+Each set of $j+1$ fixed labels occurs $j+1$ times, and
+$\binom Nj(N-j)=\binom N{j+1}(j+1)$ gives the required normalisation.
+The two terms on the right average to $h_j$ and $d_{j,2}$, respectively, so $h_{j+1}=h_j+d_{j,2}$.
+
+The third identity follows by the same argument applied to an ordered $k$-tuple of remaining labels.
+
+For $0\le k\le M\le N$, these identities imply
+\begin{equation}\label{eq:random-correlation}
+ \sum_{j<N-M}d_{j,k}\le\frac{k(k-1)}{M-k+2}H_0.
+\end{equation}
+For $k=0,1$, both sides are zero.
+For $k\ge2$, write the entropy differences as sums of increments:
+\[
+ d_{j,k}
+ =\sum_{a=1}^{k-1}\sum_{b=0}^{a-1}(h_{j+b+1}-h_{j+b})
+ \le k\sum_{b=0}^{k-2}(h_{j+b+1}-h_{j+b}).
+\]
+Summing over $j$ now gives the telescoping form
+\[
+ \begin{aligned}
+ \sum_{j=0}^{N-M-1}d_{j,k}
+ &\le k\sum_{b=0}^{k-2}\sum_{j=0}^{N-M-1}(h_{j+b+1}-h_{j+b})\\
+ &=k\sum_{b=0}^{k-2}(h_{N-M+b}-h_b)\\
+ &\le k(k-1)h_{N-M+k-2}.
+ \end{aligned}
+\]
+Finally, monotonicity gives
+\[
+ (M-k+2)h_{N-M+k-2}
+ \le\sum_{a=N-M+k-2}^{N-1}h_a\le H_0,
+\]
+which proves \eqref{eq:random-correlation}.
+
+In this subsection, we want to compare products of the averaged conditional densities with the empirical measure.
+For a bounded measurable test function $A:(\T^d)^k\to\mathbb R$, the two quantities are
+\[
+ \E_j\int A\bar\rho_S^{\otimes k}\dd m^{\otimes k}
+ \qquad\text{and}\qquad
+ \E_\nu\int A\,\dd L_N^{\otimes k}.
+\]
+This comparison will relate the interaction terms in the conditional variational inequalities to the particle interaction.
+Fix $k\le M\le N$ and $0\le j<N-M$.
+We insert the average of products at distinct labels, followed by the average of the corresponding joint marginals.
+First, the standard counting estimate for excluding repeated labels gives
+\[
+ \begin{aligned}
+ \biggl|\int A\bar\rho_S^{\otimes k}\dd m^{\otimes k}
+ &-\frac1{n(n-1)\cdots(n-k+1)}
+ \sum_{\substack{\mathbf i\in R^k\\\text{all distinct}}}
+ \int A(y)\prod_{a=1}^k\rho_{S,i_a}(y_a)\dd m^{\otimes k}(y)\biggr|\\
+ &\le\frac{k(k-1)}n\|A\|_{L^\infty}.
+ \end{aligned}
+\]
+Pinsker's inequality and Cauchy--Schwarz for the normalised averages defining $d_{j,k}$ give
+\[
+ \begin{aligned}
+ &\frac1{n(n-1)\cdots(n-k+1)}
+ \E_j\sum_{\substack{\mathbf i\in R^k\\\text{all distinct}}}
+ \biggl|\int A(y)\prod_{a=1}^k\rho_{S,i_a}(y_a)\dd m^{\otimes k}(y)\\
+ &\hspace{7em}-\int A\,\dd\nu^S_{\mathbf i}(x_S;\cdot)\biggr|
+ \le\|A\|_{L^\infty}\sqrt{2d_{j,k}}.
+ \end{aligned}
+\]
+Linearity of integration and disintegration give
+\[
+ \begin{aligned}
+ &\frac1{n(n-1)\cdots(n-k+1)}
+ \E_j\sum_{\substack{\mathbf i\in R^k\\\text{all distinct}}}
+ \int A\,\dd\nu^S_{\mathbf i}(x_S;\cdot)\\
+ &=\frac1{\binom Nj n(n-1)\cdots(n-k+1)}
+ \int\sum_{|S|=j}
+ \sum_{\substack{\mathbf i\in(S^c)^k\\\text{all distinct}}}
+ A(x_{i_1},\ldots,x_{i_k})\dd\nu(x)\\
+ &=\frac1{N(N-1)\cdots(N-k+1)}
+ \int\sum_{\substack{\mathbf i\in\{1,\ldots,N\}^k\\\text{all distinct}}}
+ A(x_{i_1},\ldots,x_{i_k})\dd\nu(x).
+ \end{aligned}
+\]
+For the last equality, each ordered tuple occurs for exactly $\binom{N-k}{j}$ sets $S$.
+The counting estimate for excluding repeated labels now gives
+\[
+ \begin{aligned}
+ &\biggl|\frac1{N(N-1)\cdots(N-k+1)}
+ \int\sum_{\substack{\mathbf i\in\{1,\ldots,N\}^k\\\text{all distinct}}}
+ A(x_{i_1},\ldots,x_{i_k})\dd\nu(x)\\
+ &\hspace{7em}-\E_\nu\int A\,\dd L_N^{\otimes k}\biggr|
+ \le\frac{k(k-1)}N\|A\|_{L^\infty}.
+ \end{aligned}
+\]
+For $M/N\ge\tau>0$, summing the three comparisons gives
+\begin{equation}\label{eq:conditional-products}
+ \begin{aligned}
+ &\biggl|\sum_{j<N-M}\E_j\int A\bar\rho_S^{\otimes k}\dd m^{\otimes k}
+ -(N-M)\E_\nu\int A\dd L_N^{\otimes k}\biggr|\\
+ &\quad\le\|A\|_{L^\infty}\biggl[
+ k(k-1)\sum_{j<N-M}\left(\frac1{N-j}+\frac1N\right)
+ +\sqrt2\sum_{j<N-M}\sqrt{d_{j,k}}\biggr]\\
+ &\quad\le\|A\|_{L^\infty}\biggl[
+ k(k-1)\left(\log\frac NM+\frac{N-M}N\right)
+ +\sqrt{2(N-M)\sum_{j<N-M}d_{j,k}}\biggr]\\
+ &\quad\le\|A\|_{L^\infty}\biggl[
+ k(k-1)\left(\log\frac1\tau+1\right)
+ +\left(\frac{2(N-M)k(k-1)}{M-k+2}H_0\right)^{1/2}\biggr]\\
+ &\quad\le C_{k,A,\tau}(1+\sqrt{H_0}).
+ \end{aligned}
+\end{equation}
+We used Cauchy--Schwarz in the second inequality and \eqref{eq:random-correlation} in the third.
+
+\subsection{Reference entropy and derivatives of $U_N$}
+
+In this subsection, we first compare the relative entropies of $\nu$ with respect to $Q_N$ and $\PP_N$.
+We will prove the following bounds, with $p>1$ and $C$ independent of $N$:
+\begin{equation}\label{eq:reference-bounds}
+ \begin{gathered}
+ H_0\le C(H+1),\qquad |\log K_N(1)|\le C,\\
+ \int\left(\frac{\dd\PP_N}{\dd Q_N}\right)^p\dd Q_N\le C.
+ \end{gathered}
+\end{equation}
+These bounds will control the change of reference in the entropy and Fisher information.
+We then compare $\nabla_{x_i}U_N$ with the convolution generated by $\bar\rho_S$.
+
+Theorem~\ref{thm:coercivity} gives $0<c\le1$ such that
+$\HH(\rho m\mid\mu)+J(\rho m)\ge c\HH(\rho m\mid\mu)$.
+More generally, suppose that, for some $s\ge0$ and $0<c_s\le1$,
+\[
+ \HH(\rho m\mid\mu)+sJ(\rho m)\ge c_s\HH(\rho m\mid\mu)
+\]
+for every density of finite relative entropy.
+We apply the nondegenerate Laplace estimate of Ben Arous and Brunaud
+\cite[Theorem~B]{BenArousBrunaud1990} in the bounded continuous kernel extension
+\cite[Lemma~2.3(a), (10), p.~72]{Guionnet1999}.
+In that result, we take the reference measure to be $\mu$ and
+\[
+ \Gamma(\eta)=-sJ(\eta),\qquad \eta\in\Prob(\T^d),\qquad
+ W_2=-sK,\qquad W_k=0\quad(k\ge3).
+\]
+The entropic lower bound makes $\mu$ the unique minimiser of
+$\HH(\eta\mid\mu)-\Gamma(\eta)$, and its second variation gives
+$I+sT\ge c_sI$ on $L^2_0(\mu)$.
+The kernel $K$ is bounded, continuous, and centred.
+It therefore has the regularity required by that lemma, and the approximation hypothesis follows from \cite[Lemma~5.4]{Guionnet1999}.
+Sanov's theorem and continuity of $J$ give the large-deviation hypothesis.
+The normalising constant in the cited result is exactly $K_N(s)$, including its diagonal terms.
+The resulting upper bound and Jensen's inequality give
+\[
+ \sup_NK_N(s)<\infty,\qquad
+ \log K_N(s)\ge-s\E_{Q_N}U_N
+              =-\frac s2\int K(x,x)\dd\mu(x).
+\]
+
+We recover the estimate for $H_0+s\E_\nu U_N$ by entropy duality.
+Set $a_s=(1-c_s/4)^{-1}$.
+The assumed inequality also gives
+\[
+ \HH(\rho m\mid\mu)+a_ssJ(\rho m)
+ \ge\frac{3c_s}{4-c_s}\HH(\rho m\mid\mu).
+\]
+Thus $\sup_NK_N(a_ss)<\infty$ by the same result.
+For every $\nu\in\Prob((\T^d)^N)$ with $H_0<\infty$, entropy duality gives
+\begin{equation}\label{eq:joint-coercivity}
+ \begin{aligned}
+ H_0+s\E_\nu U_N
+ &\ge(1-a_s^{-1})H_0-a_s^{-1}\log K_N(a_ss)\\
+ &\ge\frac{c_s}{4}H_0-C_s.
+ \end{aligned}
+\end{equation}
+
+We now take $s=1$ and $p=1+c/2$.
+The partition bound applies at $p$ because
+\[
+ \HH(\rho m\mid\mu)+pJ(\rho m)
+ \ge\bigl(pc-(p-1)\bigr)\HH(\rho m\mid\mu)
+ \ge\frac c2\HH(\rho m\mid\mu).
+\]
+Using \eqref{eq:reference-entropy-identity}, \eqref{eq:joint-coercivity}, and the partition bounds gives the remaining estimates in \eqref{eq:reference-bounds}:
+\[
+ \begin{aligned}
+ H_0&\le\frac4c\bigl(H-\log K_N(1)+C_1\bigr)\le C(H+1),\\
+ \int\left(\frac{\dd\PP_N}{\dd Q_N}\right)^p\dd Q_N
+ &=\frac{K_N(p)}{K_N(1)^p}\le C.
+ \end{aligned}
+\]
+
+We next compare the Fisher information relative to $Q_N$ with that relative to $\PP_N$.
+The product rule for the square roots of the densities gives
+\[
+ \II(\nu\mid Q_N)\le2I+2\E_\nu|\nabla U_N|^2.
+\]
+It remains to bound the second term by $H+1$.
+Define
+\begin{equation}\label{eq:particle-force}
+ \begin{gathered}
+ b(x,y)=\nabla_1W(x,y)-\nabla(W*\mu)(x),\qquad
+ b_\Delta(x)=-\nabla(W*\mu)(x),\\
+ G_i:=\nabla_{x_i}U_N
+ =\frac1N\left(\sum_{l\ne i}b(x_i,x_l)+b_\Delta(x_i)\right).
+ \end{gathered}
+\end{equation}
+The term $b_\Delta$ is the derivative of $K(x,x)/2$.
+For fixed $x_i$, the functions $b(x_i,x_l)$, $l\ne i$, are bounded, independent, and have zero mean under $\mu^{\otimes(N-1)}(\dd x_{-i})$.
+Hoeffding's bound \cite[Eq.~(4.16)]{Hoeffding1963}, followed by Gaussian integration, gives $a_0>0$ such that
+\[
+ \begin{aligned}
+ \int e^{a_0N|G_i|^2}\dd\mu^{\otimes(N-1)}(x_{-i})&\le C,\\
+ \int e^{a_0|\nabla U_N|^2}\dd Q_N
+ &\le\frac1N\sum_{i=1}^N\int e^{a_0N|G_i|^2}\dd Q_N\le C.
+ \end{aligned}
+\]
+The second line uses Jensen's inequality.
+Entropy duality, followed by \eqref{eq:reference-bounds}, therefore gives the required comparisons:
+\begin{equation}\label{eq:reference-force}
+ \begin{aligned}
+ \E_\nu|\nabla U_N|^2
+ &\le\frac1{a_0}\left(H_0+\log\int e^{a_0|\nabla U_N|^2}\dd Q_N\right)
+ \le C(H+1),\\
+ \II(\nu\mid Q_N)&\le2I+C(H+1).
+ \end{aligned}
+\end{equation}
+
+Finally, we compare $G_i$ with the convolution generated by the averaged conditional density.
+We define
+\[
+ \begin{aligned}
+ B_S(x_S;x)&:=\int b(x,y)\bar\rho_S(x_S;y)\dd m(y),\\
+ \Delta_j&:=\E_j\frac1n\sum_{i\in R}|B_S(x_S;x_i)-G_i(x)|^2.
+ \end{aligned}
+\]
+We need to control the sum of these squared differences when $j<N-M$.
+We will prove
+\begin{equation}\label{eq:conditional-force}
+ \sum_{j<N-M}\Delta_j\le C_\tau(1+\sqrt{H_0}),
+ \qquad 3\le M\le N,\quad M/N\ge\tau>0.
+\end{equation}
+Expanding the square gives the bounded test functions $b(x,y)\cdot b(x,z)$ and $|b(x,y)|^2$.
+The terms from $|B_S|^2$, the two parts of $-2B_S\cdot G_i$ with the second label in $S$ or $R$, and $|G_i|^2$ have coefficients $1,-2j/N,-2(n-1)/N,1$, up to the comparisons estimated in Section~\ref{subsec:random-marginals}.
+The counting estimates and Pinsker's inequality used there give, for $j+3\le N$,
+\[
+ \begin{aligned}
+ \Delta_j
+ &\le\biggl|2-\frac{2j}N-\frac{2(n-1)}N\biggr|\|b\|_{L^\infty}^2
+   +C\left(\frac1N+\frac1n+\sqrt{2d_{j,2}}+\sqrt{2d_{j,3}}\right)\\
+ &\le C\left(\frac1N+\frac1{N-j}+\sqrt{2d_{j,2}}+\sqrt{2d_{j,3}}\right).
+ \end{aligned}
+\]
+Here the coefficient in absolute values equals $2/N$.
+Summing this bound and using \eqref{eq:random-correlation} gives
+\[
+ \begin{aligned}
+ \sum_{j<N-M}\Delta_j
+ &\le C\left(1+\log\frac NM
+       +\sum_{k=2}^3\sqrt{(N-M)\sum_{j<N-M}d_{j,k}}\right)\\
+ &\le C_\tau(1+\sqrt{H_0}),
+ \end{aligned}
+\]
+which proves \eqref{eq:conditional-force}.
+
+\subsection{The variational estimate and absorption}
+
+\begin{proof}[Proof of Theorem~\ref{thm:defective}]
+\readingmark{P03}
+We want to compare the relative entropy $H$ with the Fisher information $I$ and prove
+\[
+ 2rH\le I+C_r,
+\]
+with $C_r$ independent of $N$.
+For $\nu=f^2\PP_N$ with $\int f^2\dd\PP_N=1$, this gives \eqref{eq:defective}, since $H=\Ent_{\PP_N}(f^2)$ and $I=4\cE_N(f)$.
+Fix $0<r<r_0<\rms$.
+In the symmetric case, we instead take $0<r<r_0<r_*$.
+First assume that $\nu\in\Prob((\T^d)^N)$ has a density bounded above and away from zero relative to $m^{\otimes N}$ and satisfies $I<\infty$.
+
+We first compare the energy defect of the conditional family with its dissipation.
+For each $S,x_S$, the densities $(\rho_{S,i})_{i\in R}$ with weights $1/n$ form an element of $\mathfrak A_{\mathrm{fin}}$.
+Their square roots belong to $H^1(m)$ for $\nu_S$-almost every $x_S$.
+By \eqref{eq:centered-gap}, the energy defect of this family and its averaged interaction term are
+\[
+ \frac1n\sum_{i\in R}\HH(\rho_{S,i}m\mid\mu)+J(\bar\rho_Sm),
+ \qquad b_j:=\E_jJ(\bar\rho_Sm).
+\]
+Thus the average of the energy defect is $h_j+b_j$.
+To estimate its dissipation, set
+\[
+ s_i:=\nabla_{x_i}\log(\dd\nu/\dd\PP_N),
+ \qquad\sum_{i=1}^N\int|s_i|^2\dd\nu=I.
+\]
+Differentiating the marginal density gives
+\begin{equation}\label{eq:conditional-score}
+ \begin{aligned}
+ &\nabla_{x_i}\log\rho_{S,i}(x_S;x_i)+\nabla\Phi_\mu(x_i)\\
+ &\quad=\int(s_i-G_i)(x_S,x_i,x_{R\setminus\{i\}})
+ \,\nu^{S\cup\{i\}}(x_S,x_i;\dd x_{R\setminus\{i\}}).
+ \end{aligned}
+\end{equation}
+We add $B_S$ to both sides, using $\nabla(V+W*\bar\rho_S)=\nabla\Phi_\mu+B_S$.
+Jensen's inequality for the disintegration kernels and Young's inequality then give
+\begin{equation}\label{eq:conditional-variational}
+ \begin{aligned}
+ 2r_0(h_j+b_j)
+ &\le\E_j\frac1n\sum_{i\in R}
+ \int\rho_{S,i}\left|\nabla\log\rho_{S,i}
+                 +\nabla(V+W*\bar\rho_S)\right|^2\dd m\\
+ &\le(1+\varepsilon)I/N+(1+\varepsilon^{-1})\Delta_j.
+ \end{aligned}
+\end{equation}
+The first inequality is the multispecies variational inequality.
+For symmetric $\nu$, the conditional densities coincide, so the scalar inequality gives the same bound with $r_0<r_*$.
+In the second inequality, averaging over $S$ gives each coordinate weight $1/N$, and hence gives $I/N$ from the terms $s_i$.
+
+We will sum \eqref{eq:conditional-variational} over $j<N-M$.
+To control the omitted terms $h_j$, we use the one-particle log Sobolev inequality of $\mu$.
+For a fixed $A<\infty$, that inequality and \eqref{eq:conditional-score} give
+\begin{equation}\label{eq:terminal-entropy}
+ h_j\le A\E_j\frac1n\sum_{i\in R}\II(\rho_{S,i}m\mid\mu)
+ \le\frac{2A}{N}\bigl(I+\E_\nu|\nabla U_N|^2\bigr).
+\end{equation}
+For sufficiently large $N$, take $M=\lceil\tau N\rceil$, with $0<\tau<1/2$ chosen below.
+Then $3\le M\le N$ and $\tau\le M/N\le2\tau$.
+The chain identity and the monotonicity of $h_j$ give
+\[
+ \sum_{j<N-M}h_j
+ =H_0-\sum_{j=N-M}^{N-1}h_j
+ \ge H_0-Mh_{N-1}.
+\]
+For the interaction terms, \eqref{eq:conditional-products} with test function $K/2$ gives
+\[
+ \biggl|\sum_{j<N-M}b_j-(1-M/N)\E_\nu U_N\biggr|
+ \le C_\tau(1+\sqrt{H_0}).
+\]
+We now express these bounds in terms of $H$ and $I$.
+Using \eqref{eq:reference-entropy-identity}, \eqref{eq:terminal-entropy}, \eqref{eq:reference-bounds}, and \eqref{eq:reference-force}, we obtain
+\[
+ \sum_{j<N-M}(h_j+b_j)
+ \ge\bigl[1-(2+4AC)\tau\bigr]H-4A\tau I
+       -C_\tau(1+\sqrt{H+1}),
+\]
+where $C$ is a fixed constant in the reference bounds, increased if necessary.
+Summing \eqref{eq:conditional-variational} and applying \eqref{eq:conditional-force} therefore gives
+\begin{equation}\label{eq:absorption}
+ \begin{gathered}
+ \alpha H\le\beta I+C_{\tau,\varepsilon}(1+\sqrt{H+1}),\\
+ \alpha=2r_0\bigl[1-(2+4AC)\tau\bigr],\qquad
+ \beta=1+\varepsilon+8r_0A\tau.
+ \end{gathered}
+\end{equation}
+Choose $\tau,\varepsilon>0$ so that $\alpha>2r\beta$.
+With these parameters fixed, there is $C_r<\infty$ such that
+\[
+ C_{\tau,\varepsilon}(1+\sqrt{H+1})
+ \le(\alpha-2r\beta)H+C_r.
+\]
+Substituting this into \eqref{eq:absorption} and dividing by $\beta$ proves $2rH\le I+C_r$, after renaming the constant.
+
+It remains to extend the estimate to every $f\in H^1(\PP_N)$.
+We use the bounded positive contractions
+\[
+ \psi_n(t)=\left(\frac{t^2}{1+t^2/(n+1)^2}+(n+1)^{-2}\right)^{1/2},
+ \qquad
+ \nu_n=\frac{(\psi_n\circ f)^2\PP_N}{\int(\psi_n\circ f)^2\dd\PP_N}.
+\]
+We have $|\psi_n'|\le1$, $\psi_n^2\le t^2+1$, and $\psi_n^2\to t^2$.
+Applying the proved estimate to $\nu_n$ gives
+\[
+ \Ent_{\PP_N}((\psi_n\circ f)^2)
+ \le\frac2r\cE_N(\psi_n\circ f)
+       +C_r\int(\psi_n\circ f)^2\dd\PP_N.
+\]
+The derivative bound gives $\cE_N(\psi_n\circ f)\le\cE_N(f)$, and dominated convergence gives convergence of the masses.
+Lower semicontinuity of the entropy therefore gives \eqref{eq:defective}.
+The contractions preserve $H^1_{\mathrm{sym}}(\PP_N)$, so the same passage to the limit applies in the symmetric case.
+For the finitely many remaining $N$, use \eqref{eq:fixed-N-defective} and increase $C_r$.
+\end{proof}
+
+For families with bounded $L^2(\PP_N)$ norm and energy, \eqref{eq:defective} gives
+\[
+ \sup_N\int f_N^2\log^+(f_N^2)\dd\PP_N<\infty.
+\]
+Consequently, their squares are uniformly integrable.
+We will also use this bound for rescaled deviations from constants.
+%%%%%%%%%% end defective.tex %%%%%%%%%%
+%%%%%%%%%% begin lower_bounds.tex %%%%%%%%%%
+\section{Gaussian limits and sharp lower bounds}\label{sec:lower}
+We continue to assume $r_*>0$, and let $\mu=q m$ be the unique minimiser given by Theorem~\ref{thm:coercivity}.
+We write $Q_N=\mu^{\otimes N}$.
+Our goal is to prove the lower bounds for $r_N^{\mathrm{sym}}$ and $r_N^{\mathrm{all}}$ by removing the additive constant in Theorem~\ref{thm:defective}.
+We first identify the Gaussian limit of the empirical fluctuations.
+We then compare the particle Dirichlet forms with the Gaussian form.
+For functions in $H^1_{\mathrm{sym}}(\PP_N)$, we use the expansion in symmetrised tensor eigenfunctions.
+For functions in $H^1(\PP_N)$, we retain selected particle labels and replace the remaining variables by Gaussian vectors.
+
+
+\subsection{The reference spectrum and the fluctuation law}
+We identify the joint limit of the empirical fluctuations and $U_N$.
+We also approximate $U_N$ and its gradient for the comparison of Dirichlet forms.
+The form $\int|\nabla f|^2\dd\mu$, with domain $H^1(\mu)$, has a real orthonormal eigenbasis in $L^2(\mu)$
+$(e_j)_{j\ge0}$, with $e_0=1$ and
+\[
+ -L_\mu e_j=\lambda_je_j,\qquad
+ L_\mu=\Delta+\nabla\log q\cdot\nabla,\qquad
+ 0=\lambda_0<\lambda_1\le\lambda_2\le\cdots.
+\]
+Compactness of $H^1(\mu)\hookrightarrow L^2(\mu)$ and the min--max
+principle give $\lambda_j\ge c j^{2/d}$. The eigenfunctions have $C^1$
+representatives with
+\begin{equation}\label{eq:eigenfunction-bounds}
+ \|e_j\|_{L^\infty}+\|\nabla e_j\|_{L^\infty}\le A(1+\lambda_j)^{q_0}
+\end{equation}
+for a fixed integer $q_0$. Multiplying the eigenvalue equation by truncated powers and integrating gives a polynomial $L^\infty$ bound. The equation
+$\Delta e_j=-\nabla\log q\cdot\nabla e_j-\lambda_je_j$, the torus
+$W^{2,p}$ estimate, and Sobolev bootstrap then give $W^{2,p}$ regularity
+for every finite $p$, proving \eqref{eq:eigenfunction-bounds}. The constants
+depend only on the fixed density bounds, its Lipschitz bound, and dimension.
+
+We identify $L^2_0(\mu)$ with $\ell^2$ through $(e_j)_{j\ge1}$.
+In these coordinates, define
+\begin{equation}\label{eq:gaussian-data}
+ T_{ij}=\iint K(x,y)e_i(x)e_j(y)\dd\mu(x)\dd\mu(y),\qquad
+ \Lambda=\operatorname{diag}(\lambda_j)_{j\ge1},\qquad C=(I+T)^{-1}.
+\end{equation}
+Parseval's identity in the norm and form domains, together with
+Theorem~\ref{thm:coercivity}, gives
+\begin{equation}\label{eq:weighted-kernel}
+ \sum_{i,j}T_{ij}^2=\|K\|_{L^2(\mu^{\otimes2})}^2,\qquad
+ \sum_{i,j}\lambda_iT_{ij}^2=\|\nabla_1K\|_{L^2(\mu^{\otimes2})}^2,\qquad I+T\ge\sigma I.
+\end{equation}
+The operators $C$ and $\Lambda$ need not commute.
+Let $\gamma_0$ be the standard product Gaussian on $\R^\N$, and define
+\[
+ Q_T=\lim_{R\to\infty}\sum_{i,j\le R}T_{ij}(z_iz_j-\delta_{ij})
+       \quad\text{in }L^2(\gamma_0),\qquad
+ d_K=\int K(x,x)\dd\mu,\qquad U_\infty=\tfrac12(Q_T+d_K).
+\]
+The centring in $Q_T$ allows $T$ to be Hilbert--Schmidt without a
+trace-class assumption.
+Define the empirical fluctuations by
+\[
+ Z_{N,j}(x_1,\ldots,x_N)=N^{-1/2}\sum_{\ell=1}^Ne_j(x_\ell).
+\]
+For each fixed finite block, we will prove convergence in law under $Q_N$ of that block and $U_N$ to the corresponding coordinates under $\gamma_0$ and $U_\infty$.
+To prove this joint convergence, define
+\[
+ T_R=(T_{ij})_{1\le i,j\le R},\qquad
+ K_R^{\mathrm{sp}}=\sum_{i,j\le R}T_{ij}e_i\otimes e_j.
+\]
+In the quadratic form $Z_N^TT_RZ_N$, we use the vector $(Z_{N,1},\ldots,Z_{N,R})$.
+We decompose the energy into its spectral approximation, diagonal correction, and remaining distinct pairs:
+\begin{align*}
+ U_N={}&\tfrac12Z_N^TT_RZ_N
+ +\frac1{2N}\sum_\ell(K-K_R^{\mathrm{sp}})(x_\ell,x_\ell)\\
+ &+\frac1N\sum_{\ell<m}(K-K_R^{\mathrm{sp}})(x_\ell,x_m).
+\end{align*}
+Centring gives
+\[
+ \left\|\frac1N\sum_{\ell<m}(K-K_R^{\mathrm{sp}})(x_\ell,x_m)\right\|_{L^2(Q_N)}^2
+ =\frac{N-1}{2N}\|K-K_R^{\mathrm{sp}}\|_{L^2(\mu^{\otimes2})}^2.
+\]
+For fixed $R$, apply the central limit theorem to the spectral term and
+the law of large numbers to the diagonal term. We then let $R\to\infty$.
+
+For some $p>1$, \eqref{eq:reference-bounds} gives
+\[
+ \sup_N\int e^{-pU_N}\dd Q_N
+ =\sup_N K_N(1)^p\int\left(\frac{\dd\PP_N}{\dd Q_N}\right)^p\dd Q_N<\infty.
+\]
+The joint convergence and this uniform integrability imply
+\begin{equation}\label{eq:gaussian-law}
+ K_N(1)\longrightarrow K_\infty:=\int e^{-U_\infty}\dd\gamma_0>0,
+ \qquad
+ \dd\gamma_\infty=K_\infty^{-1}e^{-U_\infty}\dd\gamma_0.
+\end{equation}
+We identify the covariance of $\gamma_\infty$ using the Gaussian sections
+\[
+ U_{\infty,R}=\frac12\left[\sum_{i,j\le R}T_{ij}(z_iz_j-\delta_{ij})+d_K\right].
+\]
+Decrease $p>1$ if necessary so that $I+pT_R\ge\delta I$ for some $0<\delta\le1$, uniformly in $R$.
+The particle moment bound remains valid for this smaller exponent by Hölder's inequality.
+Diagonalising $T_R$ and using $x-\log(1+x)\le x^2/\delta$ for $1+x\ge\delta$ gives
+\[
+ \sup_R\int e^{-pU_{\infty,R}}\dd\gamma_0
+ \le\exp\left(\frac{p|d_K|}{2}
+       +\frac{p^2}{2\delta}\sum_{i,j}T_{ij}^2\right)<\infty.
+\]
+Thus $e^{-U_{\infty,R}}\to e^{-U_\infty}$ in $L^1(\gamma_0)$.
+The normalised finite-section measures are Gaussian with covariance $(I+T_R)^{-1}$, extending $T_R$ by zero on the remaining coordinates.
+The resolvent identity and $T_R\to T$ in operator norm give $(I+T_R)^{-1}\to C$.
+Consequently, $\gamma_\infty$ is centred Gaussian with covariance $C$, and $Z_N$ converges under $\PP_N$ to this sequence in finite-dimensional law.
+
+To pass the Dirichlet energies to the limit, we also need approximation
+of the kernel and its derivatives.
+There are centred symmetric finite-rank kernels
+$K_R=\sum_{i,j}a^R_{ij}e_i\otimes e_j$ such that
+\begin{equation}\label{eq:kernel-approximation}
+ K_R\to K\text{ uniformly and in }H^1(\mu^{\otimes2}),\qquad
+ \sup_R(\|K_R\|_{L^\infty}+\|\nabla K_R\|_{L^\infty}
+                 +\|\nabla[K_R(x,x)]\|_{L^\infty})<\infty.
+\end{equation}
+Their diagonal values converge uniformly. We construct them by first
+smoothing $K$ in both variables with $e^{tL_\mu}$ and then truncating
+its spectral series.
+Let $K_\Phi\ge0$ be a semiconvexity constant, so that
+\[
+ D^2\Phi_\mu\ge-K_\Phi I
+ \qquad\text{in the sense of distributions}.
+\]
+We first prove the resolvent estimate
+\[
+ u-hL_\mu u=f,\qquad h>0,\quad hK_\Phi<1
+ \quad\Longrightarrow\quad
+ \Lip(u)\le\frac{\Lip(f)}{1-hK_\Phi}.
+\]
+For a smooth potential, take $L>\Lip(f)/(1-hK_\Phi)$, maximise $u(x)-u(y)-L\,\mathrm{dist}(x,y)$, and use
+$(\nabla\Phi_\mu(x)-\nabla\Phi_\mu(y))\cdot(x-y)\ge-K_\Phi|x-y|^2$ at a positive maximum.
+Mollification of $\Phi_\mu$ preserves this lower Hessian bound, so the estimate passes to the weak resolvent limit.
+The resolvent product formula then gives
+\[
+ \Lip(e^{tL_\mu}f)
+ \le\lim_{n\to\infty}(1-tK_\Phi/n)^{-n}\Lip(f)
+ =e^{K_\Phi t}\Lip(f).
+\]
+As $t\downarrow0$, the spectral form identity gives strong $H^1(\mu^{\otimes2})$
+convergence, while equicontinuity gives uniform convergence. For fixed
+positive $t$,
+\eqref{eq:eigenfunction-bounds} makes the spectral series and its first
+derivatives absolutely uniformly convergent. After choosing the smoothing
+time, choose the spectral cut so that both errors tend to zero. Splitting
+a diagonal increment into its two coordinate increments gives the
+diagonal bounds directly from the Lipschitz estimates.
+
+Let $U_{N,R}=(2N)^{-1}\sum_{\ell,m}K_R(x_\ell,x_m)$.
+Centred moment expansions give, for every finite $q\ge1$,
+\begin{equation}\label{eq:kernel-particle-errors}
+ \sup_N\|U_N-U_{N,R}\|_{L^q(Q_N)}\to0,\qquad
+ \lim_{R\to\infty}\limsup_{N\to\infty}
+       \int|\nabla(U_N-U_{N,R})|^2\dd\PP_N=0.
+\end{equation}
+For the first assertion, expand an even moment. Every term containing a
+label only once vanishes, so the surviving terms in a $2k$th moment use
+at most $2k$ labels. The uniform error of the diagonal values controls the diagonal separately.
+For the second assertion, put $A=K-K_R$ and $D_{N,R}=|\nabla(U_N-U_{N,R})|^2$.
+Centring and the product structure give the exact identity
+\[
+ \int D_{N,R}\dd Q_N
+ =\frac{N-1}{N}\|\nabla_1 A\|_{L^2(\mu^{\otimes2})}^2
+  +\frac1{4N}\|\nabla[A(x,x)]\|_{L^2(\mu)}^2.
+\]
+The uniform gradient bounds give uniform exponential moments of $D_{N,R}$, as in \eqref{eq:reference-force}.
+For $p'=p/(p-1)$, Hölder's inequality and interpolation with these higher moments therefore give some $0<\theta<1$ such that
+\[
+ \begin{aligned}
+ \int D_{N,R}\dd\PP_N
+ &\le\left\|\frac{\dd\PP_N}{\dd Q_N}\right\|_{L^p(Q_N)}
+       \|D_{N,R}\|_{L^{p'}(Q_N)}\\
+ &\le C\left(\int D_{N,R}\dd Q_N\right)^\theta.
+ \end{aligned}
+\]
+Taking $N\to\infty$ first removes the term involving the derivative of the diagonal restriction.
+Then $R\to\infty$ gives the second limit in \eqref{eq:kernel-particle-errors}.
+
+\subsection{The limiting Gaussian form}
+We define the Gaussian form and derive the log Sobolev and dual inequalities needed to compare the energies.
+A smooth compactly supported cylinder function has the form $c(z)=\widetilde c(z_1,\ldots,z_J)$, with $\widetilde c\in C_c^\infty(\R^J)$.
+For such a function, set
+\[
+ \cE_0(c)=\int\sum_i\lambda_i|\partial_i c|^2\dd\gamma_\infty,\qquad
+ L_\infty c=\sum_i\lambda_i[\partial_{ii}c-(z_i+Y_i)\partial_i c],
+ \quad Y_i=\sum_jT_{ij}z_j.
+\]
+The Hilbert--Schmidt bound and boundedness of $C$ give convergence of
+the row sums in $L^2(\gamma_\infty)$. Gaussian integration by parts
+proves closability on the linear span of these cylinders. By using
+compact cutoffs in a common coordinate block, this span has the same
+closure and dual supremum as the individual cylinders. Denote the
+closed form by $\cE_\infty$. Its sharp Gaussian rate is
+\begin{equation}\label{eq:gaussian-rate}
+ \lambda_G=\inf_{0\ne a\in D(\Lambda^{1/2})}
+               \frac{\|\Lambda^{1/2}a\|_{\ell^2}^2}{\langle a,Ca\rangle}.
+\end{equation}
+Here $D(\Lambda^{1/2})=\{a\in\ell^2:\sum_j\lambda_ja_j^2<\infty\}$, and the inner products are those of $\ell^2$.
+The rate is positive and finite, since
+\[
+ 0<\frac{\lambda_1}{\|C\|_{\ell^2\to\ell^2}}\le\lambda_G
+ \le\frac{\lambda_1}{C_{11}}<\infty.
+\]
+We regard $\cE_\infty$ as an extended-valued functional on $L^2(\gamma_\infty)$, setting it equal to $+\infty$ outside $D(\cE_\infty)$.
+For $F\in L^2(\gamma_\infty)$, the estimates we will use are
+\begin{align}
+ \cE_\infty(F)&=\sup_c\left\{2\langle F,-L_\infty c\rangle
+                                        -\cE_0(c)\right\},\label{eq:gaussian-dual}\\
+ \lambda_G\Var_{\gamma_\infty}(F)&\le\cE_\infty(F),\qquad
+ \Ent_{\gamma_\infty}(F^2)\le2\cE_\infty(F)/\lambda_G.
+       \label{eq:gaussian-inequalities}
+\end{align}
+Here the supremum is over the same cylinder functions, and the inner product in \eqref{eq:gaussian-dual} is that of $L^2(\gamma_\infty)$.
+
+For the dual formula \eqref{eq:gaussian-dual}, we need approximation in
+the graph norm of the generator. This follows from a Hermite expansion
+in coordinates adapted to $C$ and $\Lambda$.
+\readingmark{P04}
+The compact positive operator $\Lambda^{-1/2}C\Lambda^{-1/2}$ yields
+generalised eigenvectors $v_j\in D(\Lambda)$ with
+\[
+ \langle v_i,Cv_j\rangle=\delta_{ij},\qquad
+ \Lambda v_j=\nu_jCv_j,\qquad \nu_1=\lambda_G.
+\]
+The variables $\xi_j=\sum_i(v_j)_iz_i$ are independent standard
+Gaussians, and each original coordinate $z_i$ belongs to their closed linear span in $L^2(\gamma_\infty)$.
+Their Hermite products form a complete orthonormal basis. In addition
+to convergence of the coordinates and gradients, one has
+\begin{equation}\label{eq:gaussian-core-drift}
+ \sum_{i\le n}\lambda_i(v_j)_i(z_i+Y_i)\longrightarrow\nu_j\xi_j
+                              \quad\text{in }L^2(\gamma_\infty),
+\end{equation}
+because $\Lambda v_j\in\ell^2$ and $C,T$ are bounded.
+Thus, truncation of the original coordinates approximates compactly
+supported smooth functions of finitely many $\xi_j$ in generator graph
+norm.
+Compact cutoffs in the original coordinates give cylinder approximations for these compactly supported functions of the $\xi_j$.
+Applying compactly supported cutoffs to finite Hermite polynomials in the $\xi_j$ then approximates finite Hermite sums in the same graph norm. Their spectral expansion proves
+\eqref{eq:gaussian-dual}. The Gaussian log Sobolev
+inequality \cite{Gross1975}, first on finitely many $\xi_j$ and then by
+form closure and entropy lower semicontinuity, gives
+\eqref{eq:gaussian-inequalities}. The variance inequality follows from
+the same spectral expansion.
+
+The nonlinear rates satisfy
+\begin{equation}\label{eq:nonlinear-gaussian}
+ r_*\le\lambda_G,\qquad
+ \rms\le b:=\min\{r_{\mathrm{LS}}(\mu),\lambda_G\}.
+\end{equation}
+For the first inequality, take a nonzero finite vector $a$, set $g=\sum_{j\le J}a_je_j$, and solve $h+Th=g$ in $L^2_0(\mu)$. The equation gives a bounded Lipschitz representative of $h$,
+so $(1+th)\mu\in\Prob(\T^d)$ has a strictly positive density relative to $\mu$ for sufficiently small $|t|$.
+The equilibrium identity \eqref{eq:equilibrium-score} and the second variation give
+\[
+ \cG(q(1+th))=\tfrac12t^2\langle a,Ca\rangle+o(t^2),\qquad
+ \cD(q(1+th))=t^2\sum_j\lambda_ja_j^2+o(t^2).
+\]
+Substitution in the scalar quotient gives
+\[
+ r_*\le\lim_{t\to0}\frac{\cD(q(1+th))}{2\cG(q(1+th))}
+ =\frac{\sum_j\lambda_ja_j^2}{\langle a,Ca\rangle}.
+\]
+Taking the infimum over finite vectors, and then approximating $D(\Lambda^{1/2})$, proves the first inequality. The second follows from it, the one-species
+restriction, and Proposition~\ref{prop:rate-comparisons-equilibrium}.
+
+
+\subsection{Symmetric form compactness}
+We compare the forms on $H^1_{\mathrm{sym}}(\PP_N)$ with $\cE_\infty$ to obtain the bounded entropy comparison and the Poincaré lower bound.
+Let $\lambda_N^{\mathrm{sym}}$ denote the Poincaré rate on
+$H^1_{\mathrm{sym}}(\PP_N)$, namely the infimum of
+$\cE_N(f)/\Var_{\PP_N}(f)$ over $f\in H^1_{\mathrm{sym}}(\PP_N)$
+with $\Var_{\PP_N}(f)>0$.
+We write $\lambda_N^{\mathrm{all}}$ for the same infimum over $f\in H^1(\PP_N)$.
+
+\begin{proposition}\label{prop:symmetric-compactness}
+Suppose $N_k\to\infty$ and $f_k\in H^1_{\mathrm{sym}}(\PP_{N_k})$
+with uniformly bounded
+$L^2(\PP_{N_k})$ norms and energies. A subsequence has a limiting
+$F\in D(\cE_\infty)$ such that the joint laws of $f_k$ and every finite
+block of $Z_{N_k}$ converge to those of $F$ and the corresponding
+Gaussian block, the first and second moments of $f_k$ converge, and
+\begin{equation}\label{eq:symmetric-liminf}
+ \cE_\infty(F)\le\liminf_k\cE_{N_k}(f_k).
+\end{equation}
+The same subsequence works for each fixed Lipschitz composition.
+Moreover,
+\begin{equation}\label{eq:symmetric-gap-limit}
+ \lambda_N^{\mathrm{sym}}\longrightarrow\lambda_G.
+\end{equation}
+
+\end{proposition}
+\begin{proof}
+\readingmark{P05}
+For notational simplicity, write $N,f_N$ for the given subsequence $N_k,f_k$.
+We first obtain compactness under $Q_N$, then transfer it to $\PP_N$, and finally identify the limiting energy.
+For the reference product measure, symmetrised tensor eigenfunctions
+give the normalised occupation basis indexed by finite occupation
+vectors $\alpha=(\alpha_j)_{j\ge1}$, with $\sum_j\alpha_j\le N$.
+Its eigenvalue is $\Lambda_\alpha=\sum_j\lambda_j\alpha_j$.
+We extend coefficients by zero when $\sum_j\alpha_j>N$, so that all coefficient vectors lie in the same $\ell^2$ space.
+For $\Psi_N\in H^1_{\mathrm{sym}}(Q_N)$ with coefficients
+$c_{\alpha,N}$,
+\begin{equation}\label{eq:occupation-tail}
+ \sum_\alpha c_{\alpha,N}^2=\|\Psi_N\|_{L^2(Q_N)}^2,\qquad
+ \sum_\alpha\Lambda_\alpha c_{\alpha,N}^2\le\cE_N^0(\Psi_N),\qquad
+ \sum_{\Lambda_\alpha>L}c_{\alpha,N}^2\le\cE_N^0(\Psi_N)/L,
+\end{equation}
+where $\cE_N^0(\Psi)=\int|\nabla\Psi|^2\dd Q_N$.
+Since the sublevels of $\Lambda_\alpha$ are finite, bounded reference
+norm and energy give strong $\ell^2$ compactness of the coefficients
+after extraction. On each finite occupation block, the tensor expansion
+and the central limit theorem give the corresponding Hermite polynomial
+in the limit. The terms with repeated particle labels give the subtractions in the corresponding Hermite polynomials.
+The fourth-moment bound on each such block and the tail estimate
+\eqref{eq:occupation-tail} imply uniform integrability of $\Psi_N^2$.
+Applying the quadratic kernel approximation in the same finite-block
+argument gives joint convergence with $U_N$.
+
+To apply this compactness to the original functions, use the
+ground-state transform
+$\Psi_N=f_N\sqrt{p_N}$, $p_N=e^{-U_N}/K_N(1)$.
+The defective inequality and \eqref{eq:reference-force} give
+\begin{equation}\label{eq:ground-bounds}
+ \|\Psi_N\|_{L^2(Q_N)}^2=\|f_N\|_{L^2(\PP_N)}^2,\qquad
+ \cE_N^0(\Psi_N)\le C\bigl(\cE_N(f_N)+\|f_N\|_{L^2(\PP_N)}^2\bigr).
+\end{equation}
+Indeed, differentiation of $\sqrt{p_N}$ and application of
+\eqref{eq:reference-force} to
+$f_N^2\PP_N/\int f_N^2\dd\PP_N$ give the energy bound. If $\int f_N^2\dd\PP_N=0$, the bound is immediate.
+Apply the reference compactness established above, and denote its limiting function by $\Psi\in L^2(\gamma_0)$.
+The joint convergence with $U_N$ under the product
+reference and the density moment in \eqref{eq:reference-bounds}
+transfer the laws to $\PP_N$, with
+$F=\Psi/\sqrt{e^{-U_\infty}/K_\infty}$.
+The isometry and the reference convergence give
+\[
+ \int f_N^2\dd\PP_N=\int\Psi_N^2\dd Q_N
+ \longrightarrow\int\Psi^2\dd\gamma_0=\int F^2\dd\gamma_\infty.
+\]
+Together with convergence in law, this gives uniform integrability of the squares and convergence of first moments.
+
+We now compare $\cE_N(f_N)$ with $\cE_\infty(F)$ using the dual formula \eqref{eq:gaussian-dual}.
+For a fixed smooth compactly supported cylinder function $c$, integration by parts against $c(Z_N)$ gives
+\begin{equation}\label{eq:particle-dual}
+ \cE_N(f_N)\ge2\langle f_N,G_Nc\rangle_{\PP_N}
+                         -\cE_N(c(Z_N)),
+\end{equation}
+where all derivatives of $c$ below are evaluated at $Z_N$, and
+\[
+ G_Nc=\sum_i\lambda_iZ_{N,i}\partial_ic
+       -\sum_{i,j}A_{N,ij}\partial_{ij}c+\sum_iD_{N,i}\partial_ic,
+\]
+\[
+ A_{N,ij}=N^{-1}\sum_\ell\nabla e_i(x_\ell)\cdot\nabla e_j(x_\ell),
+ \qquad
+ D_{N,i}=N^{-1/2}\sum_\ell\nabla_{x_\ell}U_N\cdot\nabla e_i(x_\ell).
+\]
+The law of large numbers for the bounded summands and the density
+moment give
+$A_{N,ij}\to\lambda_i\delta_{ij}$ in every fixed finite moment under
+$\PP_N$. For a kernel $K_R$ from \eqref{eq:kernel-approximation},
+including its diagonal terms, define $D^R_{N,i}$ by replacing $U_N$ with $U_{N,R}$ in $D_{N,i}$. Then
+\[
+ D^R_{N,i}=\sum_{p,q}a^R_{pq}Z_{N,q}A_{N,pi}.
+\]
+For fixed $R$, uniform fluctuation moments, uniform integrability of $f_N^2$, and joint convergence allow passage to the limit in these weighted terms.
+To remove the kernel approximation, use
+\[
+ \|D_{N,i}-D^R_{N,i}\|_{L^2(\PP_N)}
+ \le\|\nabla e_i\|_{L^\infty}
+       \|\nabla(U_N-U_{N,R})\|_{L^2(\PP_N)}
+\]
+and then \eqref{eq:kernel-particle-errors}. Since $C\le\sigma^{-1}I$, Bessel's inequality and \eqref{eq:kernel-approximation} give, for each fixed $i$,
+\[
+ \left\|\sum_j a^R_{ij}z_j-Y_i\right\|_{L^2(\gamma_\infty)}^2
+ \le \sigma^{-1}\sum_j|a^R_{ij}-T_{ij}|^2
+ \le \sigma^{-1}\|K_R-K\|_{L^2(\mu^{\otimes2})}^2\longrightarrow0.
+\]
+This identifies the limiting generator as
+$-L_\infty c$, while the energy of the test function $c(Z_N)$ converges to $\cE_0(c)$.
+Passing to the limit in \eqref{eq:particle-dual} and then using \eqref{eq:gaussian-dual} gives
+\[
+ \liminf_N\cE_N(f_N)
+ \ge\sup_c\{2\langle F,-L_\infty c\rangle_{\gamma_\infty}-\cE_0(c)\}
+ =\cE_\infty(F).
+\]
+This proves \eqref{eq:symmetric-liminf}.
+For a fixed Lipschitz composition, the convergence in law and uniform
+integrability persist, and its energy remains bounded. The argument
+therefore applies along the same subsequence.
+
+For the Poincaré lower bound, choose near-minimisers $f_N\in H^1_{\mathrm{sym}}(\PP_N)$ with
+\[
+ \int f_N\dd\PP_N=0,\qquad\int f_N^2\dd\PP_N=1.
+\]
+Their limit has mean zero and variance one. The Gaussian inequality
+\eqref{eq:gaussian-inequalities} gives the lower bound in
+\eqref{eq:symmetric-gap-limit}. For the upper bound, evaluate the Poincaré quotient on $a\cdot Z_N$ for finite vectors $a$, and then take the infimum in \eqref{eq:gaussian-rate}.
+
+\end{proof}
+The compactness result also gives a comparison for bounded observables:
+for each $M,E_0,\varepsilon>0$, all sufficiently large $N$ satisfy
+\begin{equation}\label{eq:symmetric-bounded}
+ \frac{\lambda_G}{2}\Ent_{\PP_N}(f^2)\le\cE_N(f)+\varepsilon
+\end{equation}
+for $f\in H^1_{\mathrm{sym}}(\PP_N)$ with $|f|\le M$ and $\cE_N(f)\le E_0$.
+Otherwise, Proposition~\ref{prop:symmetric-compactness} gives a limiting function.
+Boundedness and continuity of $s\log s$ at zero give convergence of the entropies, contradicting \eqref{eq:gaussian-inequalities}.
+
+\subsection{Joint replacement with retained labels}
+To prove the bounded comparison on $H^1(\PP_N)$, we compare finite tensor expansions with Gaussian polynomials jointly with the empirical fluctuations.
+In this subsection, $\alpha=(\alpha_1,\ldots,\alpha_N)$ records the eigenfunction at each particle label, and $\Lambda_\alpha=\sum_i\lambda_{\alpha_i}$.
+We retain the labels with large influence and
+apply the low-influence replacement method of Mossel, O'Donnell, and
+Oleszkiewicz \cite{MOO} to the remaining labels. The joint Taylor expansion preserves the dependence between the function and its empirical fluctuations needed for the Gibbs tilt.
+Fix a spectral level $L$, a coefficient bound $B$, and a finite block
+of fluctuation modes. Write
+\[
+ F_N=\sum_{\Lambda_\alpha\le L}c_\alpha
+                 \prod_{i=1}^Ne_{\alpha_i}(x_i),\qquad
+ \sum_\alpha c_\alpha^2\le B^2,\qquad
+ \Inf_i(c)=\sum_{\alpha:\alpha_i\ne0}c_\alpha^2.
+\]
+For a threshold $\delta>0$, retain the labels
+$B_N=\{i:\Inf_i(c)>\delta\}$ and put $n=N-|B_N|$.
+Since each tensor term involves at most $D=\lfloor\max(L/\lambda_1,0)\rfloor$
+nonconstant labels,
+\[
+ |B_N|\le DB^2/\delta,\qquad \sum_i\Inf_i(c)\le DB^2.
+\]
+Choose a finite vector $(e_1(x_i),\ldots,e_J(x_i))$ containing every mode used in the expansion or in the chosen fluctuation block.
+Replace this vector at every remaining label by an independent standard Gaussian vector with the same mean and covariance. Denote the resulting multilinear polynomial
+by $F_N^G$, and the normalised empirical feature sums over these labels
+by $Z_n$ and $Z_n^G$.
+For a replacement set $A\subseteq B_N^c$, let $F_A$ be the polynomial with the feature vectors at those labels replaced.
+Write $g_i=(g_{i,1},\ldots,g_{i,J})$ for the Gaussian coordinate vector at label $i$.
+For each $j$ in the chosen fluctuation block, define
+\[
+ Z_{n,j}^A=\frac1{\sqrt n}\left(
+ \sum_{i\in B_N^c\setminus A}e_j(x_i)+\sum_{i\in A}g_{i,j}\right).
+\]
+Thus $F_\varnothing=F_N$, $F_{B_N^c}=F_N^G$, $Z_n^\varnothing=Z_n$, and $Z_n^{B_N^c}=Z_n^G$.
+
+\begin{proposition}\label{prop:joint-replacement}
+For every continuous test function $\Theta(s,z)$ of polynomial growth,
+\begin{equation}\label{eq:joint-replacement}
+ \lim_{\delta\downarrow0}\limsup_{N\to\infty}
+ \sup_{\sum c_\alpha^2\le B^2}
+ \left|\E\Theta(F_N,Z_n)-\E\Theta(F_N^G,Z_n^G)\right|=0.
+\end{equation}
+The retained torus variables are unchanged. The supremum is over the
+stated spectral arrays, and the particle threshold may depend on
+$\delta$.
+
+\end{proposition}
+\begin{proof}
+\readingmark{P06}
+We compare the two integrals in \eqref{eq:joint-replacement} by replacing one label at a time.
+The Taylor remainders require moment bounds uniform over all intermediate products of torus and Gaussian reference measures.
+All expectations in this proof are integrals against the corresponding product of $\mu$ and standard Gaussian measures.
+The one-particle log Sobolev inequality and tensorisation give, for some fixed $a>0$,
+$\|H\|_{L^q(Q_N)}\le(q-1)^{L/(2a)}\|H\|_{L^2(Q_N)}$ on the torus spectral subspace,
+$q\ge2$. For each fixed vector of Gaussian coordinates, integrate first over the torus coordinates. Then apply Gaussian multilinear hypercontractivity and Minkowski's inequality. For every integer
+$p\ge1$ and every replacement set $A$, we obtain
+\begin{equation}\label{eq:hybrid-moments}
+ \E|F_A|^{2p}\le(2p-1)^{pL/a+pD}\|c\|_{\ell^2}^{2p}.
+\end{equation}
+Applying this homogeneous bound to the terms involving label $i$
+replaces $\|c\|_{\ell^2}^2$ by $\Inf_i(c)$. The centred moment expansion
+also gives uniform moments for the empirical Gaussian and torus sums.
+
+Now take a smooth test function with bounded third derivatives and replace one
+label. For fixed values of all other coordinates, $(F_A,Z_n^A)$ is affine in
+the feature vector at this label. The original and Gaussian feature
+vectors have the same mean and covariance. Thus, all Taylor terms
+through degree two cancel, including those mixing the polynomial and
+the fluctuation coordinates. By \eqref{eq:hybrid-moments}, the
+sum of the third-order remainders is bounded by
+\[
+ C\sum_{i\notin B_N}\bigl(\Inf_i(c)^{3/2}+n^{-3/2}\bigr)
+ \le C\left(\sqrt\delta\sum_i\Inf_i(c)+n^{-1/2}\right)
+ \le C(\sqrt\delta+n^{-1/2}).
+\]
+For continuous $\Theta$ of polynomial growth, use the uniform higher moments to cut off outside a large ball, then approximate by smooth functions.
+Choose the ball and approximation first, then $\delta$, and finally the particle threshold. This proves \eqref{eq:joint-replacement}.
+
+\end{proof}
+
+\begin{proposition}\label{prop:unrestricted-bounded}
+For every $M,E_0,\varepsilon>0$, all sufficiently large $N$ satisfy
+\begin{equation}\label{eq:unrestricted-bounded}
+ \frac b2\Ent_{\PP_N}(f^2)\le\cE_N(f)+\varepsilon
+\end{equation}
+for every $f\in H^1(\PP_N)$ with $|f|\le M$ and $\cE_N(f)\le E_0$.
+The unrestricted Poincaré rates satisfy $\liminf_N\lambda_N^{\mathrm{all}}\ge b$.
+
+\end{proposition}
+\begin{proof}
+We want to bound $\cE_N(f)-(b/2)\Ent_{\PP_N}(f^2)$ from below, uniformly over the bounded class in the statement.
+For such $f$, put
+$\Psi=f\sqrt{p_N}$. Uniformly over this class,
+$\cE_N^0(\Psi)\le C$ and $\int|\Psi|^{2p}\dd Q_N\le C$ for some $p>1$.
+The ground-state transform gives the identities
+\begin{align}
+ \cE_N(f)&=\int|\nabla\Psi+\tfrac12\Psi\nabla U_N|^2\dd Q_N,
+       \label{eq:ground-energy}\\
+ \Ent_{\PP_N}(f^2)&=\Ent_{Q_N}(\Psi^2)+\E_{Q_N}\Psi^2U_N
+                           +\log K_N(1)\E_{Q_N}\Psi^2.
+       \label{eq:ground-entropy}
+\end{align}
+
+For a fixed large rank $R$, put $A=a^R$, $C_R=(I+A)^{-1}$,
+$b_R=\min\{r_{\mathrm{LS}}(\mu),\lambda_G(C_R)\}$.
+Here $\lambda_G(C_R)$ is the rate in \eqref{eq:gaussian-rate} with $C_R$ in place of $C$.
+Define
+\[
+ u_R(z)=\tfrac12z^TAz,\qquad
+ v_R(z)=\tfrac14(Az)^T\Lambda(Az)-\tfrac12\tr(\Lambda A)
+                                  +\tfrac12z^T\Lambda Az.
+\]
+These sums are finite. The kernel approximation
+gives $C_R\to C$ in operator norm and $b_R\to b$.
+Let $K_{\infty,R}=\int e^{-u_R}\dd\gamma_0$. Uniform convergence of $K_R(x,x)$ to $K(x,x)$
+and convergence of $K_R$ to $K$ in $L^2(\mu^{\otimes2})$, together with
+Gaussian exponential integrability, give $K_{\infty,R}\to K_\infty$.
+
+By the second estimate in \eqref{eq:kernel-particle-errors}, replacing $U_N$ by $U_{N,R}$ changes the square root of the energy in \eqref{eq:ground-energy} by at most
+$(M/2)\|\nabla(U_N-U_{N,R})\|_{L^2(\PP_N)}$.
+Hölder's inequality and the first estimate in \eqref{eq:kernel-particle-errors} control the replacement of $U_N$ by $U_{N,R}$ in \eqref{eq:ground-entropy}.
+For the finite-rank shifted energy, integration by parts gives
+\[
+ \int|\nabla\Psi+\tfrac12\Psi\nabla U_{N,R}|^2\dd Q_N
+ =\cE_N^0(\Psi)+\E_{Q_N}\Psi^2 V_{N,R},
+\]
+\[
+ V_{N,R}=\tfrac14(AZ_N)^TA_N(AZ_N)-\tfrac12\tr(AA_N)
+                                    +\tfrac12Z_N^T\Lambda AZ_N.
+\]
+The empirical matrix $A_N$ defined above converges to $\Lambda$ in
+every finite moment. Thus, $V_{N,R}-v_R(Z_N)\to0$ in every finite
+$L^q(Q_N)$ at fixed $R$. 
+
+To write the resulting energy and entropy difference, define
+\begin{align}
+ \cJ_{N,R}(F)={}&\cE_N^0(F)+\E_{Q_N}F^2v_R(Z_N)\notag\\
+ &-\frac{b_R}{2}\left\{\Ent_{Q_N}(F^2)+\E_{Q_N}F^2u_R(Z_N)
+                           +\log K_{\infty,R}\E_{Q_N}F^2\right\}.
+       \label{eq:comparison-expression}
+\end{align}
+The preceding estimates, $b_R\to b$, and convergence of the partition functions give, for every $\varepsilon>0$, first for sufficiently large $R$ and then for sufficiently large $N$,
+\[
+ \cE_N(f)-\frac b2\Ent_{\PP_N}(f^2)
+ \ge\cJ_{N,R}(\Psi)-\varepsilon.
+\]
+This bound is uniform over the class in the statement.
+At fixed spectral level, we first prove $\liminf_N\cJ_{N,R}(F_N)\ge0$, uniformly over the bounded coefficient arrays above.
+We then approximate $\Psi$ by such functions.
+
+For fixed $\delta$, the bound on $|B_N|$ gives
+\[
+ \|Z_N-Z_n\|_{L^2(Q_N)}^2\le C|B_N|/N\longrightarrow0.
+\]
+The uniform higher moments allow this substitution in the four test functions $s^2$, $s^2\log s^2$, $s^2u_R(z)$, and $s^2v_R(z)$.
+Apply Proposition~\ref{prop:joint-replacement} to their integrals.
+Let $\gamma_J$ be the standard Gaussian measure on $\R^J$, and define the product reference measure and the energy integrand by
+\[
+ \begin{aligned}
+ Q_N^G&=\bigotimes_{i\in B_N}\mu\otimes\bigotimes_{i\notin B_N}\gamma_J,\\
+ \Gamma_G(H)&=\sum_{i\in B_N}|\nabla_{x_i}H|^2
+       +\sum_{i\notin B_N}\sum_{j=1}^J\lambda_j|\partial_{g_{i,j}}H|^2.
+ \end{aligned}
+\]
+The coefficient energies agree:
+\[
+ \cE_N^0(F_N)=\sum_\alpha\Lambda_\alpha c_\alpha^2
+            =\int\Gamma_G(F_N^G)\dd Q_N^G.
+\]
+Write $g=(g_i)_{i\notin B_N}$ and define the linear map
+\[
+ Gg=\frac1{\sqrt n}\sum_{i\notin B_N}g_i,\qquad GG^*=I.
+\]
+For this application, we take the fluctuation block to consist of all $J$ feature coordinates, including every mode appearing in $A$.
+The matrices in the following covariance formula act on $\mathbb R^J$, with $A$ extended by zero on any additional coordinates.
+Under the tilted measure
+\[
+ \dd\widehat Q_{N,R}=K_{\infty,R}^{-1}e^{-u_R(Gg)}\dd Q_N^G,
+\]
+the Gaussian coordinates have covariance
+\[
+ \Sigma=I+G^*[(I+A)^{-1}-I]G.
+\]
+Decomposing them into the label average and its orthogonal complement gives a Gaussian rate at least $b_R$.
+The retained torus factors have rate $r_{\mathrm{LS}}(\mu)\ge b_R$.
+Set $H=\sqrt{K_{\infty,R}}e^{u_R(Gg)/2}F_N^G$.
+Tensorisation and the ground-state identities give
+\[
+ \begin{aligned}
+ 0&\le\int\Gamma_G(H)\dd\widehat Q_{N,R}
+          -\frac{b_R}{2}\Ent_{\widehat Q_{N,R}}(H^2)\\
+ &=\int\bigl[\Gamma_G(F_N^G)+(F_N^G)^2v_R(Gg)\bigr]\dd Q_N^G\\
+ &\quad-\frac{b_R}{2}\biggl\{\Ent_{Q_N^G}((F_N^G)^2)
+       +\int(F_N^G)^2\bigl[u_R(Gg)+\log K_{\infty,R}\bigr]\dd Q_N^G\biggr\}.
+ \end{aligned}
+\]
+The four joint comparisons and the coefficient-energy identity now give $\liminf_N\cJ_{N,R}(F_N)\ge0$ after $\delta\downarrow0$.
+The mass term in entropy passes to the limit by continuity of $s\log s$ on bounded intervals.
+The order of limits is $N\to\infty$ followed by $\delta\downarrow0$.
+
+To approximate $\Psi$ while controlling the entropy and weighted terms,
+we smooth it before taking a spectral projection.
+Let $S_t=e^{t\sum_iL_\mu^{(i)}}$, and let $\Pi_L$ be the reference spectral projection onto the tensor eigenfunctions with $\Lambda_\alpha\le L$.
+Set $F_{t,L}=\Pi_LS_t\Psi$. Then
+\[
+ \|\Psi-S_t\Psi\|_{L^2(Q_N)}\le\sqrt{t\cE_N^0(\Psi)},\qquad
+ \|S_t\Psi-F_{t,L}\|_{L^2(Q_N)}\le e^{-tL}\|\Psi\|_{L^2(Q_N)},
+ \qquad \cE_N^0(F_{t,L})\le\cE_N^0(\Psi).
+\]
+The Markov semigroup contracts $L^{2p}(Q_N)$, and hypercontractivity bounds
+both $S_t\Psi$ and $F_{t,L}$ in $L^{1+e^{at}}(Q_N)$, uniformly in $N,L$.
+For the projected function, use
+$F_{t,L}=S_{t/2}\Pi_LS_{t/2}\Psi$: the $L^2(Q_N)$ contraction of $\Pi_L$
+and the outer semigroup supply the required bound.
+For $q>2$, a uniform $L^q(Q_N)$ bound and $L^2(Q_N)$ convergence control entropy
+and quadratic expressions with weights in $L^{(1/2-1/q)^{-1}}(Q_N)$.
+Apply this first to $(\Psi,S_t\Psi)$ with $q=2p$, and then to
+$(S_t\Psi,F_{t,L})$ with $t$ fixed. Consequently,
+$\cJ_{N,R}(F_{t,L})\le\cJ_{N,R}(\Psi)+\varepsilon$.
+We choose the rank first, then the smoothing time, spectral cut, influence threshold, and particle threshold.
+Choosing each of the displayed approximation bounds with error at most $\varepsilon/3$ gives, for sufficiently large $N$,
+\[
+ \cE_N(f)-\frac b2\Ent_{\PP_N}(f^2)
+ \ge\cJ_{N,R}(\Psi)-\frac\varepsilon3
+ \ge\cJ_{N,R}(F_{t,L})-\frac{2\varepsilon}3
+ \ge-\varepsilon.
+\]
+This proves \eqref{eq:unrestricted-bounded}.
+
+We finally prove $\liminf_N\lambda_N^{\mathrm{all}}\ge b$.
+Suppose there is a violating sequence of mean-zero, unit-variance functions $f_N$ with bounded energy.
+The defective inequality makes $f_N^2$ uniformly integrable.
+For a fixed $T>0$, define
+\[
+ g_N=\max\{-T,\min\{f_N,T\}\}.
+\]
+For fixed $T$ and sufficiently small $t>0$, apply \eqref{eq:unrestricted-bounded} to $1+tg_N$ with additive error $t^3$.
+The entropy expansion is uniform for $|g_N|\le T$, and therefore gives, for sufficiently large $N$,
+\[
+ b\Var_{\PP_N}(g_N)
+ \le\cE_N(g_N)+C_Tt
+ \le\cE_N(f_N)+C_Tt.
+\]
+Take $N\to\infty$ and then $t\downarrow0$.
+Finally, uniform integrability gives
+\[
+ \sup_N\|f_N-g_N\|_{L^2(\PP_N)}^2
+ \le\sup_N\int f_N^2\one_{\{|f_N|>T\}}\dd\PP_N\longrightarrow0
+ \qquad(T\to\infty).
+\]
+Thus $\Var_{\PP_N}(g_N)\to1$ uniformly as $T\to\infty$.
+Letting $T\to\infty$ yields $\liminf_N\cE_N(f_N)\ge b$, contradicting the choice of the sequence.
+
+\end{proof}
+
+\subsection{Removing the defect}
+We prove the log Sobolev lower bounds by truncating a sequence violating the desired inequality.
+We separate the cases of positive and vanishing limiting entropy. Let $\mathcal A_N$ be
+either $H^1(\PP_N)$ or $H^1_{\mathrm{sym}}(\PP_N)$, and let
+$R=\rms$ or $r_*$, respectively.
+Theorem~\ref{thm:defective} gives a uniform defective inequality for every $0<r_0<R$.
+In the symmetric class, \eqref{eq:symmetric-bounded} and \eqref{eq:symmetric-gap-limit} give the bounded comparison and the Poincaré lower bound at rate $\lambda_G\ge R$, by \eqref{eq:nonlinear-gaussian}.
+In the unrestricted class, Proposition~\ref{prop:unrestricted-bounded} gives both conclusions at rate $b\ge R$.
+
+Suppose some $0<r<R$ fails to be an eventual rate.
+After normalisation and taking absolute values, there are
+$N_k\to\infty$ and nonnegative $f_k\in\mathcal A_{N_k}$,
+$\int f_k^2\dd\PP_{N_k}=1$, with
+\[
+ h_k:=\Ent_{\PP_{N_k}}(f_k^2)>0,\qquad
+ 2E_k:=2\cE_{N_k}(f_k)<rh_k.
+\]
+Choose $r<r_0<R$.
+The defective inequality gives
+\[
+ h_k\le\frac2{r_0}E_k+C_{r_0}
+ <\frac r{r_0}h_k+C_{r_0}.
+\]
+Thus $h_k$ and $E_k$ are bounded, and a subsequence has limits $h,E$.
+
+Suppose first that $h>0$.
+We apply the bounded comparison to a truncation and the defective inequality to the remainder.
+Choose $\eta>0$ with $(1+\eta)r<r_0$.
+\readingmark{P07}
+The entropy bound gives $\int f_k^2\log^+f_k^2\dd\PP_{N_k}\le A$ uniformly in $k$.
+Fix an integer $K\ge1$ and $L\ge\max(3,24A)$.
+For $s_j=2^jL$, $0\le j<K$, let
+$\psi_{k,j}=\int f_k^2\one_{\{f_k^2>e^{s_j}\}}\dd\PP_{N_k}$.
+Summing over the dyadic levels gives
+$\sum_{j<K}(s_j/2)\psi_{k,j}\le A$.
+Hence, for some $j<K$,
+$(s_j/2)\psi_{k,j}\le A/K$ and $\psi_{k,j}\le2A/L$.
+To compare the entropy of $f_k^2$ with that of a truncation, we use the
+following scalar inequality, valid for $M\ge e$ and $s>M$:
+\[
+ s^2\log s^2-M^2\log M^2
+ \le(1+\eta)(s-M)^2\log^+(s-M)^2+C_\eta s^2\log M^2.
+\]
+To see this, choose $A_\eta\ge2$ with
+$(1+\eta)(1-A_\eta^{-1})^2\ge1$. For $s\le A_\eta M$, use
+$\log s^2\le\log M^2+2\log A_\eta$. For $s>A_\eta M$, use
+$s-M\ge(1-A_\eta^{-1})s$. The resulting logarithmic error is bounded
+by a constant multiple of $s^2$.
+Take $M_j=2e^{s_j/2}$ and split $f_k=g_k+t_k$ with
+$g_k=f_k\wedge M_j$, $t_k=(f_k-M_j)_+$.
+The gradients of the two parts have disjoint supports almost everywhere, so
+\[
+ E_k=\cE_{N_k}(g_k)+\cE_{N_k}(t_k).
+\]
+Apply the scalar inequality and then the defective inequality to $t_k$ to obtain
+\begin{align*}
+ h_k\le{}&\Ent_{\PP_{N_k}}(g_k^2)+(1+\eta)\frac2{r_0}(E_k-\cE_{N_k}(g_k))\\
+ &+\bigl((1+\eta)C_{r_0}+C_\eta\log M_j^2\bigr)
+            \int \tfrac43\bigl(f_k^2-(f_k\wedge(M_j/2))^2\bigr)\dd\PP_{N_k}.
+\end{align*}
+Here we used $\tfrac43(s^2-(s\wedge(M/2))^2)\ge s^2$ on $s>M$.
+If $c=\int t_k^2\dd\PP_{N_k}\le e^{-1}$, then
+$\int t_k^2\log^+t_k^2\dd\PP_{N_k}\le\Ent_{\PP_{N_k}}(t_k^2)$: for $c>0$ integrate
+$x\log^+x\le x\log(x/c)-x+c$. If $c=0$, the assertion is immediate.
+The choice $L\ge\max(3,24A)$ ensures this small-mass bound.
+Since $\int g_k^2\dd\PP_{N_k}\le1$, its unnormalised logarithmic integral is at
+most its entropy. For large $k$, the bounded comparison applies
+simultaneously at all $K$ truncation levels. We conclude that
+\[
+ h_k\le(1+\eta)\frac{2E_k}{r_0}
+       +\frac{2\varepsilon}{r_0}
+       +\frac{8(1+\eta)C_{r_0}A}{3L}
+       +\frac{16C_\eta A}{3K}.
+\]
+For each $\gamma>0$, choose $L,K$ large and $\varepsilon$ small so
+that the three error terms sum to at most $\gamma$. Passing to the
+limit in $k$ gives $h\le(1+\eta)2E/r_0+\gamma$. Letting
+$\gamma\downarrow0$ yields $h\le(1+\eta)2E/r_0<h$, a contradiction.
+
+Suppose now that $h_k\to0$.
+We use the Poincaré inequality on a bounded truncation and the defective inequality on the part removed, keeping both estimates proportional to $h_k$.
+For this purpose, define $v_k=(f_k-1)/\sqrt{h_k}$.
+For $s\ge0$, let $\Phi(s)=s^2\log s^2-s^2+1$. Then
+$\Phi(s)\ge(s-1)^2$, because their difference is
+$2s(s\log s+1-s)\ge0$. Hence, $\int v_k^2\dd\PP_{N_k}\le1$, and
+$\cE_{N_k}(v_k)<r/2$. The defective inequality applied to $v_k$ makes
+$v_k^2$ uniformly integrable. Choose $r<\rho_1<r_0$ and $a>1$ such
+that $1+\log a=r_0/\rho_1$. For all sufficiently large $k$, the
+Poincaré rate exceeds $r_0$. With $g_k=f_k\wedge a$ and
+$t_k=(f_k-a)_+$, uniform integrability of the rescaled squares gives
+\[
+ \int t_k^2\dd\PP_{N_k}=o(h_k),\qquad \int t_k\dd\PP_{N_k}=o(h_k),\qquad
+                  \left(\int g_k\dd\PP_{N_k}-1\right)^2=o(h_k).
+\]
+Indeed, the tail is contained in $v_k^2>(a-1)^2/h_k$. After division
+by $h_k$, the first two integrands are bounded there by $v_k^2$ and
+$v_k^2/(a-1)$, respectively.
+For the last assertion, normalisation gives
+\[
+ \int g_k\dd\PP_{N_k}-1
+ =-\frac12\int(f_k-1)^2\dd\PP_{N_k}-\int t_k\dd\PP_{N_k}
+ =O(h_k).
+\]
+For $g=s\wedge a$ and $t=(s-a)_+$, Taylor's formula gives
+\[
+ \Phi(s)\le2(1+\log a)(g-1)^2+t^2\log^+t^2
+                +2(1+\log(a+1))t^2+\Phi'(a)t.
+\]
+This follows from $\Phi''(s)=4(1+\log s)$ on the two ranges and
+$a+t\le(a+1)\max\{1,t\}$. Integrate and apply the Poincaré inequality
+to $g_k$, and the small-mass entropy bound and defective inequality
+to $t_k$, to obtain
+\[
+ h_k\le\frac{2(1+\log a)}{r_0}\cE_{N_k}(g_k)
+              +\frac2{r_0}\cE_{N_k}(t_k)+o(h_k)
+       \le\frac2{\rho_1}E_k+o(h_k).
+\]
+Dividing the displayed bound by $h_k>0$ gives
+\[
+ 1\le\frac{2E_k}{\rho_1h_k}+o(1)
+ <\frac r{\rho_1}+o(1),
+\]
+which contradicts $r<\rho_1$.
+All truncations and rescalings preserve $\mathcal A_N$.
+
+Thus $\liminf_Nr_N^{\mathrm{all}}\ge\rms$ and
+$\liminf_Nr_N^{\mathrm{sym}}\ge r_*$. The product-recovery bounds \eqref{eq:upper-bounds} give the reverse inequalities. If $r_*=0$, then $\rms=0$, and the upper bounds
+alone prove both limits. This completes the proof of
+Theorem~\ref{thm:sharp-limits}.
+%%%%%%%%%% end lower_bounds.tex %%%%%%%%%%
+%%%%%%%%%% begin examples.tex %%%%%%%%%%
+\section{Comparison of the rates and examples}\label{sec:examples}
+
+We compare $\rms$ and $r_*$ through an agreement criterion and explicit examples.
+For densities in the examples below, we write
+\[
+ H(\rho):=\HH(\rho m\mid m),\qquad I(\rho):=\II(\rho m\mid m).
+\]
+When the argument is unambiguous, we omit it from $H$ and $I$.
+
+\subsection{Agreement, splitting, and linearisation}
+
+We first ask whether allowing different species lowers the scalar rate. Both rates are finite,
+since a smooth positive density with positive energy defect gives a finite
+one-species quotient. By Proposition~\ref{prop:decompositions},
+\begin{equation}\label{eq:agreement}
+ \rms=r_*\quad\Longleftrightarrow\quad
+ \sum_s\theta_s[\II(\rho^{(s)}m\mid\bar\rho m)-2r_*\HH(\rho^{(s)}m\mid\bar\rho m)]
+ \ge-[\cD(\bar\rho)-2r_*\cG(\bar\rho)],
+\end{equation}
+where the inequality on the right is required for every
+$(q,\boldsymbol\theta,\boldsymbol\rho)\in\mathfrak A_{\mathrm{fin}}$.
+Proposition~\ref{prop:product-recovery} allows us to restrict to
+elements of $\mathfrak A_{\mathrm{fin}}$ with smooth positive densities.
+If $r_*>0$, Proposition~\ref{prop:rate-comparisons-equilibrium} shows that $r_{\mathrm{LS}}(\mu)\ge r_*$ is necessary for equality of the rates.
+When $W=0$, we have $\cG(\rho)=\HH(\rho m\mid\mu)$ and
+$\cD(\rho)=\II(\rho m\mid\mu)$, where
+$\mu=e^{-V}m/\int e^{-V}\dd m$. Hence
+\begin{equation}\label{eq:no-interaction}
+ \rms=r_*=r_{\mathrm{LS}}(\mu),\qquad
+ r_N^{\mathrm{all}}=r_{\mathrm{LS}}(\mu)\quad(N\ge1).
+\end{equation}
+The finite-particle identity follows by tensorisation for the lower bound
+and by choosing a function of one particle for the upper bound.
+
+We obtain strict inequality by varying two species while keeping their mean density fixed.
+If $\rho$ is smooth and positive, $\cG(\rho)>0$,
+$\cD(\rho)=2r_*\cG(\rho)$, and 
+\[
+ \lambda_{\mathrm P}(\rho m)
+ :=\inf_{\substack{f\in H^1(\rho m)\\ \Var_{\rho m}(f)>0}}
+   \frac{\int|\nabla f|^2\rho\dd m}{\Var_{\rho m}(f)}<r_*,
+\]
+then $\rms<r_*$.
+To see this, choose a smooth test function $k$ with $\int k\rho\dd m=0$ and
+$\int|\nabla k|^2\rho\dd m<r_*\int k^2\rho\dd m$ and split $\rho$ into
+$\rho^{(\pm)}=\rho(1\pm tk)$ with equal weights. The mean stays $\rho$,
+and the additional entropy and information satisfy
+\[
+ \tfrac12\sum_\pm\HH(\rho^{(\pm)} m\mid\rho m)
+       =\tfrac12t^2\int k^2\rho\dd m+o(t^2),\qquad
+ \tfrac12\sum_\pm\II(\rho^{(\pm)} m\mid\rho m)
+       =t^2\int|\nabla k|^2\rho\dd m+o(t^2).
+\]
+Substituting these expansions in \eqref{eq:agreement} gives
+\[
+ \cD_{\boldsymbol\theta}-2r_*\cG_{\boldsymbol\theta}
+ =t^2\left(\int|\nabla k|^2\rho\dd m-r_*\int k^2\rho\dd m\right)+o(t^2)<0
+\]
+for sufficiently small nonzero $t$, proving $\rms<r_*$.
+
+Assume $r_*>0$. We compare perturbations of the mean density with differences between species.
+In this paragraph, $H=I+T$ denotes the Hessian of the free energy at $\mu$ on $L^2_0(\mu)$, with $I$ the identity operator.
+We write $\cE_\mu(f)=\int|\nabla f|^2\dd\mu$.
+Take a finite family of bounded Lipschitz functions $h_s$ of zero $\mu$-mean, with weights $\theta_s>0$ satisfying $\sum_s\theta_s=1$. For
+$\rho_t^{(s)}=q(1+th_s)$, $\bar h=\sum_s\theta_sh_s$, and
+$\eta_s=h_s-\bar h$, Taylor expansion and cancellation of the mixed terms, using $\sum_s\theta_s\nabla\eta_s=0$, give
+\begin{align}
+ \cG_{\boldsymbol\theta}(\boldsymbol\rho_t)
+ &=\tfrac12t^2\left(\langle\bar h,H\bar h\rangle_\mu+
+                         \sum_s\theta_s\|\eta_s\|_{L^2(\mu)}^2\right)+o(t^2),
+       \label{eq:two-sector-gap}\\
+ \cD_{\boldsymbol\theta}(\boldsymbol\rho_t)
+ &=t^2\left(\cE_\mu(H\bar h)+
+                         \sum_s\theta_s\cE_\mu(\eta_s)\right)+o(t^2).
+       \label{eq:two-sector-dissipation}
+\end{align}
+Over all such finite families and weights with positive denominator, the infimum of the bracketed dissipation quadratic form in \eqref{eq:two-sector-dissipation} divided by the bracketed defect quadratic form in \eqref{eq:two-sector-gap} is $\min\{\lambda_G,\lambda_1\}$.
+Indeed, with $g=H\bar h$, \eqref{eq:gaussian-rate} and the one-particle Poincaré inequality give
+\[
+ \cE_\mu(H\bar h)\ge\lambda_G\langle\bar h,H\bar h\rangle_\mu,
+ \qquad
+ \sum_s\theta_s\cE_\mu(\eta_s)\ge\lambda_1\sum_s\theta_s\|\eta_s\|_{L^2(\mu)}^2.
+\] For the reverse inequalities, use $h_1=e_1$,
+$h_2=-e_1$ with equal weights, and the one-species choice
+$h=H^{-1}\sum_{j\le J}a_je_j$.
+Taking finite vectors approaching the infimum in \eqref{eq:gaussian-rate} gives $\lambda_G$ from these one-species perturbations.
+
+\begin{remark}\label{rem:below-gaussian}
+The first inequality in \eqref{eq:nonlinear-gaussian} can be strict even when the two nonlinear rates agree.
+One can construct attractive interactions on the circle, with interaction kernel of Poisson type, for which $0<\rms=r_*<\lambda_G$.
+Thus the Gaussian linearisation need not determine the sharp log Sobolev limit.
+We do not pursue this here.
+\end{remark}
+
+\subsection{Repulsive interactions and strict separation}
+
+We compute $\rms$ for repulsive interactions, then compare it with $r_*$ for the cosine model.
+Let $G$ be a smooth real even function on $\T^d$ with
+$\widehat G(k)\ge0$ for $k\ne0$, and take
+$V=0$, $W(x,y)=G(x-y)-G(0)$. Put $a_0=4\pi^2$.
+Then
+\begin{equation}\label{eq:repulsive-rate}
+ \rms=a_0,\qquad \lim_Nr_N^{\mathrm{all}}=a_0.
+\end{equation}
+To prove the lower bound, we compare the multispecies dissipation with $2a_0$ times its energy defect. Write
+\[
+ Q_K(\nu):=\iint K(x-y)\dd\nu(x)\dd\nu(y),\qquad
+ \widehat\nu(k):=\int e^{-2\pi i k\cdot x}\dd\nu(x).
+\]
+Absolute summability of the Fourier series gives
+$Q_K(\nu)=\sum_k\widehat K(k)|\widehat\nu(k)|^2$ for every $\nu\in\Prob(\T^d)$,
+including singular measures. The nonnegative Fourier coefficients and
+strict positivity of entropy away from Haar therefore make Haar the
+unique minimiser. With $G_0=G-\int G\dd m$, integration by parts and
+Proposition~\ref{prop:decompositions} give
+\[
+ \cD_{\boldsymbol\theta}-2a_0\cG_{\boldsymbol\theta}
+ =\sum_s\theta_s(I_s-2a_0H_s)
+   +Q_{-2\Delta G-a_0G_0}(\bar\rho m)
+   +\int\bar\rho|\nabla G*\bar\rho|^2\dd m\ge0.
+\]
+Here $H_s=\HH(\rho^{(s)}m\mid m)$ and $I_s=\II(\rho^{(s)}m\mid m)$.
+The first term is nonnegative by tensorisation of the circle inequality,
+and the second by the nonnegative Fourier coefficients of its kernel.
+Proposition~\ref{prop:rate-comparisons-equilibrium}, applied to $\mu=m$, gives the reverse bound $\rms\le r_{\mathrm{LS}}(m)=a_0$.
+
+On the circle, consider in particular
+$W_\kappa(x,y)=\kappa(\cos(2\pi(x-y))-1)$, $\kappa>0$.
+For $Q=|\widehat\rho(1)|^2$ and
+$J=\int\rho|(\cos(2\pi\cdot)*\rho)'|^2\dd m$, one has
+\begin{equation}\label{eq:cosine-identities}
+ \cF_*=-\kappa/2,\qquad
+ \cG_\kappa=H+\kappa Q/2,\qquad
+ \cD_\kappa=I+2a_0\kappa Q+\kappa^2J.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:cosine-separation}
+ r_{\mathrm{ms},\kappa}=a_0<r_{*,\kappa}
+       \le a_0\min\{1+\kappa/2,4\},\qquad
+ r_{N,\kappa}^{\mathrm{all}}\le a_0\quad(N\ge1).
+\end{equation}
+We prove $r_{*,\kappa}>a_0$ by contradiction. Suppose there is a minimising sequence whose scalar quotients tend to $a_0$.
+Since $Q\le2H$, the corresponding energy defects are at most $(1+\kappa)H$.
+The dissipation minus $2a_0$ times the energy defect in
+\eqref{eq:cosine-identities} is
+\[
+ \cD_\kappa-2a_0\cG_\kappa
+ =(I-2a_0H)+a_0\kappa Q+\kappa^2J\ge0.
+\]
+It follows that $I/(2H)\to a_0$ and $Q/H\to0$.
+The quantitative circle remainder \eqref{eq:circle-remainder} then gives $H,I\to0$.
+By one-dimensional Sobolev embedding, $\|\rho-1\|_{L^\infty}\to0$.
+Writing $S=\|\rho-1\|_{L^2}^2$, the entropy expansion and Fourier separation
+give
+\[
+ H=(1+o(1))S/2,\qquad
+ 2Q\le S,\qquad a_0(4S-6Q)\le(1+o(1))I.
+\]
+These inequalities force $Q/H\to1$, a contradiction. The test functions
+$1+t\cos(2\pi x)$ and $1+t\cos(4\pi x)$ give the two scalar upper
+bounds. Invariance under common translations makes every tagged marginal of
+$\PP_N$ Haar. A perturbation of the constant function depending on one particle gives
+$r_{N,\kappa}^{\mathrm{all}}\le a_0$.
+
+For $d\ge2$ and
+$W_{\kappa,d}(x,y)=\kappa\sum_{\ell=1}^d
+(\cos(2\pi(x_\ell-y_\ell))-1)$, the same lower bound and a
+test function depending on one coordinate give $a_0\le r_{*,\kappa,d}\le a_0(1+\kappa/2)$.
+The test function $1+t\cos(2\pi(x_1+x_2))$ has no interacting first-coordinate
+moments and yields the further bound
+\begin{equation}\label{eq:mixed-cosine}
+ a_0\le r_{*,\kappa,d}\le a_0\min\{1+\kappa/2,2\}.
+\end{equation}
+The factor two comes from differentiating in the two nonzero coordinate
+directions.
+
+The proof of the next proposition uses the following regularity lemma.
+\begin{lemma}\label{lem:logarithmic-equation}
+Let $B\in C(\T)$ and $\ell\ge0$.
+Let $f\in H^1(m)$ satisfy $f\ge0$ almost everywhere, $\int f^2\dd m=1$, and $f''=f(B-\ell\log f)$ weakly, with $f\log f=0$ at zero.
+Then $f$ has a strictly positive $C^2$ representative.
+If $B$ is smooth, this representative is smooth.
+\end{lemma}
+\begin{proof}
+The embedding of $H^1(m)$ into $C(\T)$ makes the right-hand side of the equation continuous, so $f\in C^2$.
+Suppose $\ell>0$ and $f$ vanishes somewhere. By periodicity, a component
+of its positivity set has a left endpoint at which $f=0$.
+Choose $M$ bounding $|B|$.
+Near that endpoint, $B-\ell\log f>0$, so $f''>0$ and $f'>0$,
+since nonnegativity makes the derivative vanish at that endpoint.
+Multiplying the equation by $2f'$ shows that
+$(f')^2-f^2(M+\ell/2-\ell\log f)$ is nonincreasing.
+Thus $f'/f\le Y=\sqrt{M+\ell/2-\ell\log f}$ and $Y'\ge-\ell/2$.
+The lower bound on $Y'$ contradicts $Y\to\infty$ at the endpoint.
+When $\ell=0$, uniqueness for the linear equation excludes a double
+zero. Once positivity is known, the equation gives smoothness by
+bootstrapping whenever $B$ is smooth.
+\end{proof}
+
+For $\kappa=1$, the scalar quotient has an optimiser to which the
+species-splitting argument above applies.
+\begin{proposition}\label{prop:cosine-optimizer}
+For $\kappa=1$, let $R=r_{*,1}$. There exists a smooth, strictly
+positive density $\rho$ with $\int\rho\dd m=1$ such that
+$\cG(\rho)>0$, $\cD(\rho)=2R\cG(\rho)$, and
+$\lambda_{\mathrm P}(\rho m)<R$.
+\end{proposition}
+\begin{proof}
+\readingmark{P08}
+We first prove $a_0<R<3a_0/2$, then establish attainment and regularity, and finally compare the optimiser's Poincaré rate with $R$. The lower bound follows from
+\eqref{eq:cosine-separation}. For the upper bound, take
+$\rho_t=1+t\cos(2\pi x)+(t^2/5)\cos(4\pi x)$ at $t=10^{-8}$.
+The moment identities give $Q=t^2/4$ and
+$J=a_0(t^2/8-t^4/80)$ exactly. To control the entropy and information
+at this positive value of $t$, we use, for $0<t\le1/4$,
+\[
+ \left|H-\left(\frac{t^2}4+\frac{13t^4}{800}\right)\right|\le129t^5,
+ \qquad
+ \left|\frac I{a_0}-\left(\frac{t^2}2+\frac{11t^4}{200}\right)\right|\le t^5.
+\]
+For these estimates, put $z=\cos(2\pi x)$, $b=2z^2-1$, and
+$v=tz+t^2b/5$. For $p(v)=v^2/2-v^3/6+v^4/12$ and
+$\Phi(r)=r\log r-r+1$, the logarithm series gives
+$|\Phi(1+v)-p(v)|\le4|v|^5\le128t^5$.
+The terms of degree at least five in $p(v)$ have absolute sum at most
+$t^5$. For the information, expand
+$t^2(1-z^2)(1+4tz/5)^2/(1+v)$ through degree four. The error is at
+most $t^5$, since multiplication by $1+v\ge9/20$ leaves a polynomial
+remainder bounded by $(18/125)t^5$.
+Integration of these polynomials gives the displayed coefficients.
+At $t=10^{-8}$ both errors are smaller than $t^4/10000$, so
+\[
+ H\ge t^2/4+13t^4/800-t^4/10000,\qquad
+ I\le a_0(t^2/2+11t^4/200+t^4/10000).
+\]
+Substitution in \eqref{eq:cosine-identities} gives
+$\cD-3a_0\cG\le a_0t^4(-1/160+4/10000)<0$.
+
+We next prove attainment. Along a minimising sequence with quotients
+below $3a_0/2$, \eqref{eq:cosine-identities} gives $I<3a_0H$.
+The circle remainder \eqref{eq:circle-remainder} implies $H<6$ and $I<18a_0$.
+The square roots are therefore bounded in $H^1(m)$. A subsequence converges uniformly, and its derivatives converge weakly in $L^2$. The entropy and interaction
+terms are continuous under this convergence, while the dissipation $\cD(\rho)$ is weakly lower semicontinuous.
+It remains to show that the limiting energy defect is positive. Put $S=\|\rho-1\|_{L^2}^2$. If
+$\|\rho-1\|_{L^\infty}\le\varepsilon$, then
+\[
+ 2Q\le S,\qquad a_0(4S-6Q)\le(1+\varepsilon)I,\qquad
+ H\le S/[2(1-\varepsilon)],\qquad J\ge a_0(1-\varepsilon)Q/2.
+\]
+For every $0<b<3a_0/2$, these estimates imply $\cD\ge2b\cG$ when
+$\varepsilon$ is sufficiently small. Indeed,
+\begin{align*}
+ \cD-2b\cG\ge{}&\left(\frac{4a_0}{1+\varepsilon}-\frac b{1-\varepsilon}\right)(S-2Q)\\
+ &+\left[a_0\left(\frac2{1+\varepsilon}+\frac52-\frac\varepsilon2\right)
+               -b\left(\frac2{1-\varepsilon}+1\right)\right]Q.
+\end{align*}
+Both coefficients are positive at $\varepsilon=0$. Thus, the limit of
+the minimising sequence has positive energy defect and attains $R$.
+
+To obtain the Euler equation without assuming positivity of the
+optimiser, let $u=\sqrt\rho$, $c=\cos(2\pi x)$, $s=\sin(2\pi x)$, and
+$e=(1,c,s,c^2,cs)$. For smooth $\varphi$ satisfying
+$\int e_j u\varphi\dd m=0$ for all five components, put
+$N_t=\int(u+t\varphi)^2\dd m$ and $\rho_t=(u+t\varphi)^2/N_t$.
+For small $|t|$, the energy defects remain positive, and each of the five normalised
+moments has zero derivative at $t=0$. The Fisher information satisfies
+\[
+ I(\rho_t)\le\frac4{N_t}\int|u'+t\varphi'|^2\dd m,
+\]
+with equality at $t=0$. Replacing $I$ by this upper bound in
+$\cD(\rho_t)-2R\cG(\rho_t)$ gives a differentiable nonnegative function
+of $t$ that vanishes at zero. Since $z^2\log z^2$ is $C^1$ at zero,
+differentiation yields
+\[
+ 8\int u'\varphi'\dd m-4R\int u\varphi\log u^2\dd m=0.
+\]
+The resulting linear functional vanishes on the common kernel of the five moment constraints, so it is a linear combination of those constraints. This does not require their independence. We obtain
+$u''=u(B-R\log u)$ distributionally for a smooth trigonometric $B$.
+The right-hand side is continuous, so $u\in C^2$.
+Lemma~\ref{lem:logarithmic-equation} gives a smooth positive representative.
+
+We now prove $\lambda_{\mathrm P}(\rho m)<R$. When $Q>0$, we use $k=(\log\rho)'$ in the Poincaré quotient and show that its energy is less than $R$ times its variance. For the half-turn
+average
+$\sigma=(\rho+\rho(\cdot+1/2))/2$, the circle inequality after dilation
+and Fisher convexity give $8a_0H(\sigma)\le I(\rho)$, while the
+entropy chain rule gives $H(\rho)\le H(\sigma)+\log2$.
+Since $I<3a_0H(\rho)$, we obtain
+$H(\sigma)<(3/5)\log2<4/9$.
+If $Q>0$, write $\int\rho e^{2\pi ix}\dd m=\sqrt Qe^{i\theta}$ and set
+$\beta=\int\rho\cos(4\pi x-2\theta)\dd m
+       =\int\sigma\cos(4\pi x-2\theta)\dd m$.
+The exponential series gives
+\[
+ \int e^{t\cos(2\pi x)}\dd m
+   =\sum_{j\ge0}\frac{(t^2/4)^j}{(j!)^2}\le e^{t^2/4}.
+\]
+Applying entropy duality to the second harmonic with phase $2\theta$
+and $t=2\beta$ therefore yields $\beta^2\le H(\sigma)<4/9$.
+Consider the affine variation $\rho_h=\rho+h\rho''$.
+Strict positivity and positive energy defect persist for small $|h|$ of either sign.
+With $k=(\log\rho)'$ and $E=\int\rho(k')^2\dd m$, integration by parts gives
+$H'_0=-I$ and $I'_0=-2E$. The moment identities give
+$Q_h=(1-a_0h)^2Q$ and
+$(Q\beta)_h=(1-a_0h)^2(1-4a_0h)Q\beta$.
+Since $J=a_0(Q-Q\beta)/2$, stationarity of the quotient gives
+\[
+ 0=-2E-5a_0^2Q+3a_0^2Q\beta+2R(I+a_0Q),
+ \qquad
+ E=RI-a_0Q(5a_0/2-R-3a_0\beta/2)<RI.
+ \]
+The identities $\int k\rho\dd m=0$, $\int k^2\rho\dd m=I$, and $\int|k'|^2\rho\dd m=E$ therefore give
+$\lambda_{\mathrm P}(\rho m)<R$.
+If $Q=0$, the centred sine and cosine test functions give
+$\lambda_{\mathrm P}(\rho m)\le a_0<R$ directly.
+
+\end{proof}
+
+\subsection{Finite-particle bounds for the cosine model}
+
+We next bound the Poincaré and log Sobolev rates at each fixed particle number.
+For $N\ge1$, $\kappa>0$, write
+$\lambda=\lambda_{N,\kappa}^{\mathrm{all}}$ and
+$r=r_{N,\kappa}^{\mathrm{all}}$. Then
+\begin{align}
+ 0<\lambda<\infty,\qquad
+ \lambda&\ge a_0\max\{e^{-\kappa N/2},e^{-2\kappa}-\kappa/N\},
+       \label{eq:cosine-finite-gap}\\
+ r&\ge\frac{2a_0\lambda}{4\lambda+(2\kappa+8)a_0},\qquad
+ r\ge\frac{2a_0\lambda}{2\lambda+(\kappa+2)a_0}.
+       \label{eq:cosine-finite-lsi}
+\end{align}
+We first prove a defective log Sobolev inequality, then combine it with a Poincaré bound after centring $f$. Put $z_j=e^{2\pi ix_j}$ and
+$U=\kappa|\sum_jz_j|^2/(2N)$.
+The Gibbs density is $Ce^{-U}$, $C\ge1$, with
+$0\le U\le\kappa N/2$ and $\Delta U=a_0\kappa-2a_0U$.
+Under the change of unknown $v=f\sqrt{Ce^{-U}}$, integration by parts gives
+\[
+ \int|\nabla v|^2\dd m^{\otimes N}
+ =\cE_N(f)+\tfrac12\int f^2\Delta U\dd\PP_N
+                -\tfrac14\int f^2|\nabla U|^2\dd\PP_N.
+\]
+Changing the entropy reference to Haar and applying its sharp log Sobolev inequality give
+\begin{equation}\label{eq:cosine-defect}
+ \Ent_{\PP_N}(f^2)\le2\cE_N(f)/a_0+\kappa\int f^2\dd\PP_N.
+\end{equation}
+Indeed, substitution of $\Delta U=a_0\kappa-2a_0U$ gives
+\[
+ \begin{aligned}
+ \Ent_{\PP_N}(f^2)
+ &\le\frac2{a_0}\cE_N(f)+\kappa\int f^2\dd\PP_N
+ -\frac1{2a_0}\int f^2|\nabla U|^2\dd\PP_N\\
+ &\quad-\int f^2U\dd\PP_N-(\log C)\int f^2\dd\PP_N\\
+ &\le\frac2{a_0}\cE_N(f)+\kappa\int f^2\dd\PP_N.
+ \end{aligned}
+\]
+
+The bounded-perturbation principle gives
+$\lambda\ge a_0e^{-\kappa N/2}$. To obtain the second lower bound,
+use the Bochner identity for
+$L=\Delta-\nabla U\cdot\nabla$:
+\[
+ \int(Lg)^2\dd\PP_N
+ =\int\bigl(|D^2g|^2+D^2U[\nabla g,\nabla g]\bigr)\dd\PP_N.
+\]
+For $v=(v_1,\ldots,v_N)\in\R^N$, the off-diagonal Hessian satisfies
+\[
+ \sum_{j\ne k}U_{jk}v_jv_k
+ =\frac{a_0\kappa}{N}
+       \left(\left|\sum_jv_jz_j\right|^2-\sum_jv_j^2\right)
+ \ge-\frac{a_0\kappa}{N}|v|^2.
+\]
+Writing $x_{-i}$ for the coordinates other than $x_i$, we use the disintegration
+\[
+ \PP_N(\dd x_i,\dd x_{-i})=(\PP_N)_{-i}(\dd x_{-i})
+ \frac{e^{-\cH_N(x_i,x_{-i})}m(\dd x_i)}
+ {\int e^{-\cH_N(y,x_{-i})}\dd m(y)},
+\]
+where $(\PP_N)_{-i}$ is the marginal on $x_{-i}$.
+For fixed $x_{-i}$, the potential $x_i\mapsto\cH_N(x_i,x_{-i})$ has oscillation at most $2\kappa$.
+Applying the weighted Poincaré inequality and the one-dimensional Bochner identity in each coordinate, then integrating over the remaining coordinates, gives
+\[
+ \sum_j\int\bigl[(\partial_{jj}g)^2+U_{jj}(\partial_jg)^2\bigr]\dd\PP_N
+ \ge a_0e^{-2\kappa}\int|\nabla g|^2\dd\PP_N.
+\]
+Combining this with the bound on the off-diagonal terms gives
+\[
+ \int(Lg)^2\dd\PP_N
+ \ge a_0(e^{-2\kappa}-\kappa/N)\int|\nabla g|^2\dd\PP_N.
+\]
+Compactness gives an eigenfunction attaining the spectral gap, and the
+smooth Gibbs weight gives its $H^2$ regularity. Approximation in the
+generator norm permits us to apply the preceding inequality to this
+eigenfunction. Since $\lambda>0$, division proves
+\eqref{eq:cosine-finite-gap}.
+
+We now apply the defective inequality to the centred function. Define
+\[
+ c:=\int f\dd\PP_N,\qquad g:=f-c.
+\]
+The two entropy centring inequalities are
+\[
+ \begin{aligned}
+ \Ent_{\PP_N}(f^2)&\le2\Ent_{\PP_N}(g^2)+8\int g^2\dd\PP_N,\\
+ \Ent_{\PP_N}(f^2)&\le\Ent_{\PP_N}(g^2)+2\int g^2\dd\PP_N.
+ \end{aligned}
+\]
+For the second inequality, differentiate $\Ent_{\PP_N}((c+tg)^2+\varepsilon)$ twice.
+Entropy duality bounds its second derivative by $2\Ent_{\PP_N}(g^2)+4\int g^2\dd\PP_N$, and its value and derivative at zero vanish.
+Integrating in $t$, letting $\varepsilon\downarrow0$, and truncating $g$ give the bound.
+The first inequality follows from the tangent inequality for the logarithm.
+Substituting \eqref{eq:cosine-defect} and $\int g^2\dd\PP_N\le\cE_N(f)/\lambda$ gives
+\[
+ \begin{aligned}
+ \Ent_{\PP_N}(f^2)&\le\left(\frac4{a_0}+\frac{2\kappa+8}{\lambda}\right)\cE_N(f),\\
+ \Ent_{\PP_N}(f^2)&\le\left(\frac2{a_0}+\frac{\kappa+2}{\lambda}\right)\cE_N(f),
+ \end{aligned}
+\]
+which are the two bounds in \eqref{eq:cosine-finite-lsi}.
+
+In particular, with
+\[
+ c_\kappa=a_0\min\{e^{-2\kappa}/2,e^{-\kappa^2e^{2\kappa}}\}>0,
+\]
+one has
+$\inf_N\lambda_{N,\kappa}^{\mathrm{all}}\ge c_\kappa$ and
+$\inf_Nr_{N,\kappa}^{\mathrm{all}}
+\ge2a_0c_\kappa/[4c_\kappa+(2\kappa+8)a_0]>0$.
+For $N\ge2\kappa e^{2\kappa}$, the two respective lower bounds become
+\[
+ r\ge\frac{a_0}{2+(2\kappa+8)e^{2\kappa}},\qquad
+ r\ge\frac{a_0}{1+(\kappa+2)e^{2\kappa}}.
+\]
+The uniform estimates follow by splitting the particle numbers at
+$2\kappa e^{2\kappa}$ in \eqref{eq:cosine-finite-gap}.
+
+For comparison, we identify $z_j$ with a unit vector in $\R^2$. Then
+\[
+ U=\frac12\sum_{i,j=1}^N M_{ij}z_i\cdot z_j,\qquad
+ M=\frac\kappa N\one\one^T,\qquad \one=(1,\ldots,1)^T.
+\]
+For this $O(2)$ model, Bauerschmidt and Bodineau~\cite[Theorem~1]{BauerschmidtBodineau2019}
+obtain a log Sobolev inequality uniform in $N$ if the difference between the largest and smallest
+eigenvalues of the coupling matrix is at most $2-\delta$ for some $\delta>0$ independent of $N$.
+For $N\ge2$, this difference is $\kappa$, so their criterion applies for $0<\kappa<2$.
+Our bounds hold for every $\kappa>0$.
+
+Since $|z_j|=1$, adding a diagonal matrix to $M$ changes $U$ only by a constant.
+For $\kappa\ge2$ and $N\ge2$, no such change can reduce the difference below $2$.
+Indeed, if the difference were less than $2$ after such a change, a further scalar shift
+would give a diagonal matrix $D$ such that $A=M+D$ satisfies $0<A<2I$.
+Evaluating the quadratic form of $A$ on $e_i-e_j$ for $i\ne j$ gives $D_{ii}+D_{jj}>0$,
+and summing over pairs gives $\sum_iD_{ii}>0$.
+Positivity of $2I-A$ on $\one$ instead gives
+\[
+ 0<\langle\one,(2I-A)\one\rangle
+ =(2-\kappa)N-\sum_iD_{ii}\le-\sum_iD_{ii},
+\]
+a contradiction.
+
+\subsection{Inverse temperature}
+
+To restore the inverse temperature $\beta>0$, apply the results to
+$\beta V,\beta W$. In this paragraph,
+$r_*$ and $r_N^{\mathcal A}$ denote the rates for these scaled potentials.
+The corresponding particle measure and partition function are
+\[
+ \dd\PP_{N,\beta}=\ZZ_{N,\beta}^{-1}e^{-\beta\cH_N}\dd m^{\otimes N},
+ \qquad \ZZ_{N,\beta}:=\int e^{-\beta\cH_N}\dd m^{\otimes N}.
+\]
+We compare the energy-dissipation quotients for the scaled and physical free energies.
+For $\nu\in\Prob(\T^d)$ and a density $\rho$ with $\sqrt\rho\in H^1(m)$, define
+\[
+ \begin{aligned}
+ \cF_{\mathrm{phys}}(\nu)
+ &=\beta^{-1}\HH(\nu\mid m)+\int V\dd\nu
+   +\frac12\iint W(x,y)\dd\nu(x)\dd\nu(y),\\
+ \cG_{\mathrm{phys}}(\rho)
+ &=\cF_{\mathrm{phys}}(\rho m)
+   -\min_{\nu\in\Prob(\T^d)}\cF_{\mathrm{phys}}(\nu),\\
+ \cD_{\mathrm{phys}}(\rho)
+ &=\int|2\beta^{-1}\nabla\sqrt\rho+\sqrt\rho\nabla(V+W*\rho)|^2\dd m.
+ \end{aligned}
+\]
+Substitution gives $\cG_\beta=\beta\cG_{\mathrm{phys}}$ and $\cD_\beta=\beta^2\cD_{\mathrm{phys}}$.
+Taking the scalar infimum over the density class in \eqref{eq:scalar-rate}, with positive physical energy defect, gives
+\[
+ \inf_\rho\frac{\cD_{\mathrm{phys}}(\rho)}{\cG_{\mathrm{phys}}(\rho)}
+ =\frac{2r_*}{\beta}.
+\]
+For either observable class $\mathcal A$,
+\[
+ \inf_\nu\frac{\beta^{-1}\II(\nu\mid\PP_{N,\beta})}
+                    {\HH(\nu\mid\PP_{N,\beta})}
+       =\frac{2r_N^{\mathcal A}}{\beta}.
+\]
+The infimum is over $\nu\in\Prob((\T^d)^N)$ with $0<\HH(\nu\mid\PP_{N,\beta})<\infty$,
+with symmetry imposed for $\mathcal A=\mathrm{sym}$ and $\II(\nu\mid\PP_{N,\beta})=+\infty$ if $\sqrt{\dd\nu/\dd\PP_{N,\beta}}\notin H^1(\PP_{N,\beta})$.
+The finite-particle identity follows by writing
+$\nu=f^2\PP_{N,\beta}/\int f^2\dd\PP_{N,\beta}$ and using homogeneity
+of entropy.
+%%%%%%%%%% end examples.tex %%%%%%%%%%
+\appendix
+%%%%%%%%%% begin circle.tex %%%%%%%%%%
+\section{The quantitative circle inequality}\label{sec:circle-lsi}
+
+For normalised Haar measure on $\T$, put $a=4\pi^2$.
+We prove a logarithmic improvement of the circle inequality. It gives
+the remainder used in the examples and, by tensorisation, the defective
+estimate needed at each fixed particle number.
+
+\begin{proposition}\label{prop:circle-quantitative}
+For every probability density $\rho$ with $\sqrt\rho\in H^1(m)$,
+\begin{equation}\label{eq:circle-logarithmic}
+ H:=\HH(\rho m\mid m)\le6\log\left(1+\frac{I}{12a}\right),
+ \qquad I:=4\int|(\sqrt\rho)'|^2\dd m,
+\end{equation}
+and consequently
+\begin{equation}\label{eq:circle-remainder}
+ I-2aH\ge\frac a6H^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\readingmark{P11}
+Let $H_t$ denote the heat semigroup on $\T$, and let $p=H_t\rho$ be the heat flow. Denote its entropy and Fisher
+information by $H(t),I(t)$, respectively. We first work at positive times,
+when $p$ is smooth and bounded away from zero. Periodic integration by
+parts gives $H'=-I$ and $I'=-2A+B$, where
+\[
+ A=\int\frac{p_{xx}^2}{p},\qquad
+ B=\int\frac{p_x^2p_{xx}}{p^2},\qquad
+ C=\int\frac{p_x^4}{p^3}.
+\]
+Integration of $(p_x^3/p^2)'$ gives $3B=2C$. Applying Wirtinger's
+inequality to the mean-zero function $(\sqrt p)_x$, we obtain
+\[
+ \frac{aI}{4}\le\int| (\sqrt p)_{xx}|^2
+ =\frac A4-\frac B4+\frac C{16},
+ \qquad A\ge aI+\frac5{12}C.
+\]
+Since $I^2\le C$, it follows that $I'\le-2aI-I^2/6$.
+Together with $H'=-I$, this shows that
+$H-6\log(1+I/(12a))$ is nondecreasing. The heat flow converges uniformly
+to $1$, so $H(t)\to0$ as $t\to\infty$. Nonnegativity of the logarithm
+bounds this nondecreasing difference by $H(T)$ for every $T\ge t$.
+Letting $T\to\infty$ proves \eqref{eq:circle-logarithmic} at positive times.
+
+To pass to the initial density, set $u=\sqrt\rho$. The weak identity
+$\rho_x=2uu_x$ and positivity of the heat kernel give
+\[
+ \frac{|\partial_xH_t\rho|^2}{H_t\rho}
+ \le4H_t(|u_x|^2),\qquad I(t)\le4\int|u_x|^2\dd m.
+\]
+Together with $H_t\rho\to\rho$ in $L^1$ and lower semicontinuity of
+entropy, this permits $t\downarrow0$ even when $\rho$ vanishes.
+Finally, $I\ge12a(e^{H/6}-1)\ge2aH+aH^2/6$ gives
+\eqref{eq:circle-remainder}.
+\end{proof}
+
+By tensorisation and the bound
+$\log(1+s)\le\varepsilon s+C_\varepsilon$, the coefficient of the
+Dirichlet energy can be made arbitrarily small on every fixed product
+torus, at the cost of an $L^2$ term. This property is preserved by a
+bounded change of density. Hence, for fixed $N\ge1$, every $\eta>0$,
+and every $f\in H^1(\PP_N)$,
+\begin{equation}\label{eq:fixed-N-defective}
+ \Ent_{\PP_N}(f^2)\le\eta\cE_N(f)+C_{N,\eta}\int f^2\dd\PP_N.
+\end{equation}
+%%%%%%%%%% end circle.tex %%%%%%%%%%
+%%%%%%%%%% begin technical.tex %%%%%%%%%%
+\section{Evolution with semiconvex potentials}\label{sec:evolution-technical}
+\readingmark{P12}
+
+This appendix establishes the evolution estimates used in
+Theorem~\ref{thm:coercivity} under the semiconvexity assumptions
+\eqref{eq:hyp}. Write $a_\rho=\nabla V+\nabla_1W*\rho$.
+For bounded initial probability densities, \eqref{eq:mean-field-flow} has a
+unique mild solution taking values in probability densities which is continuous into $L^1$ and
+bounded on every finite time interval. With $H_t$ the heat semigroup on $\T^d$, the heat divergence estimate
+$\|\nabla H_t\|_{L^1\to L^1}\le Ct^{-1/2}$ and the bounds
+\[
+ \|a_\rho\|_{L^\infty}\le C,\qquad
+ \|a_\rho-a_\eta\|_{L^\infty}\le C\|\rho-\eta\|_{L^1}
+\]
+give $L^1$ stability by the mild equation and the singular Gronwall
+inequality. For the construction, first replace the density in the
+mean-field drift by its normalised positive part:
+\[
+ P(\eta)=\frac{\eta^+}{\max\{1,\int\eta^+\dd m\}},\qquad
+ \mathcal N(\eta)=\eta\bigl(\nabla V+\nabla_1W*P(\eta)\bigr).
+\]
+The map $P$ is $2$-Lipschitz in $L^1$, and
+$|\mathcal N(\eta)|\le C|\eta|$. The modified mild equation is
+\[
+ \rho_t=H_t\rho_0+\int_0^t\operatorname{div}
+                       H_{t-u}\mathcal N(\rho_u)\dd u.
+\]
+Picard iteration converges on finite time intervals after introducing
+an exponential time weight, by the heat divergence bound. The same
+estimate gives $\|\rho_t\|_{L^\infty}\le2\|\rho_0\|_{L^\infty} e^{ct}$,
+where $c$ depends on the initial bound and the potentials. The solution
+therefore extends globally. With $N_t=\mathcal N(\rho_t)$, the Fourier
+representation of the Duhamel integral gives
+\[
+ \int_0^T\|\nabla\rho_t\|_{L^2}^2\dd t
+ \le\|\rho_0\|_{L^2}^2+2\int_0^T\|N_t\|_{L^2}^2\dd t<\infty.
+\]
+To prove positivity, regularise the mild equation in space and apply the
+integrated chain rule to $(\min\{\rho,0\})^4$. Complete the square in
+the gradient terms and remove the regularisation to obtain
+\[
+ E_-(t):=\int(\min\{\rho_t,0\})^4\dd m
+       \le C\int_0^t E_-(u)\dd u.
+\]
+Boundedness of the density and flux on each finite time cylinder justifies
+the passage to the limit. Since $E_-(0)=0$, Gronwall's inequality gives
+positivity. The zero Fourier mode conserves mass. Hence
+$P(\rho_t)=\rho_t$ and $\mathcal N(\rho_t)=\rho_t a_{\rho_t}$.
+The heat semigroup and the mild formula give continuity into $L^1$.
+The stability estimate gives uniqueness.
+
+We now prove the energy-dissipation and transport estimates
+\begin{align}
+ \cF(\rho_t m)+\int_s^t\cD(\rho_u)\dd u&\le\cF(\rho_s m),
+       \label{eq:evolution-edi}\\
+ W_1(\rho_s m,\rho_t m)&\le
+             \int_s^t\sqrt{\cD(\rho_u)}\dd u.
+       \label{eq:evolution-length}
+\end{align}
+The dual formula for $W_1$ in Section~\ref{subsec:notation} gives the second estimate by applying the weak equation to heat-regularised Lipschitz functions and then removing the regularisation. Cauchy--Schwarz and mass one give
+$\int|\nabla\rho+\rho a_\rho|\dd m\le\sqrt{\cD(\rho)}$.
+The first estimate requires an entropy regularisation at zero density.
+
+Write $J=\nabla\rho+\rho a_\rho$. Spatially regularise both solution and
+flux, and regularise the entropy by
+$G_\delta''(r)=(r^2+\delta^2)^{-1/2}$.
+The time chain rule gives the regularised energy identity. Fix
+$\delta>0$ before removing the spatial regularisation. The gradients
+and fluxes converge in space-time $L^2$, while the regularised multiplier
+is bounded and Lipschitz on the bounded density range. The resulting
+dissipation integrand is
+\begin{equation}\label{eq:regularized-flux}
+ R_\delta=\int\frac{|J|^2}{\sqrt{\rho^2+\delta^2}}\dd m
+ +\int\left(1-\frac\rho{\sqrt{\rho^2+\delta^2}}\right)
+                           a_\rho\cdot J\dd m.
+\end{equation}
+As $\delta\downarrow0$, the first term increases to
+$Q=\int|J|^2/\rho$, with $0/0=0$ and a positive numerator divided by
+zero equal to $+\infty$. The absolute value of the second term is bounded by
+$B(t)=C(1+\|\nabla\rho_t\|_{L^2}^2)$, which is integrable on finite time
+intervals. Here the squared gradient norm is taken in its measurable
+Fourier-series representative.
+If $Q<\infty$, the flux $J$ vanishes almost everywhere on $\{\rho=0\}$,
+and dominated convergence sends the second term to zero. If $Q=\infty$,
+the first term diverges and the second remains bounded. Thus
+$R_\delta+B\to Q+B$ almost everywhere in time, with nonnegative left
+side. The regularised rates and their limits are measurable, so Fatou's
+lemma applies.
+
+For definiteness take
+$G_\delta(r)=r\operatorname{arsinh}(r/\delta)-\sqrt{r^2+\delta^2}$.
+Its term $-r\log\delta$ cancels between endpoint energies because both
+endpoints have mass one. The remaining entropy integrand converges to
+$r\log(2r)-r$, dominated on bounded density intervals, including at zero.
+Fatou's lemma in the regularised energy identity therefore gives
+\[
+ \int_s^t Q(\rho_u)\dd u\le\cF(\rho_s m)-\cF(\rho_t m).
+\]
+In particular, $Q$ is finite almost everywhere in time. At such a time,
+approximate $\sqrt\rho$ by $(\rho^2+\delta^2)^{1/4}$. The gradients are
+bounded in $L^2$ by $Q$ and the bounded drift, and their weak limit is
+$\one_{\{\rho>0\}}\nabla\rho/(2\sqrt\rho)$. Substituting this identity,
+with zero flux on the zero set of the density, gives
+$\cD(\rho)=Q(\rho)$. This proves \eqref{eq:evolution-edi}. It also
+identifies the dissipation almost everywhere with a measurable integrable
+function, so all time integrals above are Lebesgue integrals.
+%%%%%%%%%% end technical.tex %%%%%%%%%%
+%%%%%%%%%% begin bibliography.tex %%%%%%%%%%
+\begin{thebibliography}{99}
+\bibitem{BakryGentilLedoux}
+D.~Bakry, I.~Gentil, and M.~Ledoux,
+\emph{Analysis and geometry of Markov diffusion operators},
+Grundlehren der Mathematischen Wissenschaften, vol.~348,
+Springer, Cham, 2014, xx+552~pp.
+\href{https://doi.org/10.1007/978-3-319-00227-9}{doi:10.1007/978-3-319-00227-9};
+\href{https://mathscinet.ams.org/mathscinet/relay-station?mr=3155209}{MR3155209}.
+
+\bibitem{GrayEntropy}
+R.~M.~Gray,
+\emph{Entropy and Information Theory}, first edition, corrected 26 June 2023,
+originally published by Springer-Verlag, New York, 1990.
+\url{https://ee.stanford.edu/~gray/it.pdf}.
+
+\bibitem{HatcherAT}
+A.~Hatcher,
+\emph{Algebraic Topology},
+Cambridge University Press, 2002;
+Theorem~3.26 and Lemma~3.27 (including the revised proof available at
+\url{https://pi.math.cornell.edu/~hatcher/AT/AT3.27rev.pdf}).
+
+\bibitem{Hoeffding1963}
+W.~Hoeffding,
+Probability inequalities for sums of bounded random variables,
+\emph{Journal of the American Statistical Association} \textbf{58} (1963), no.~301, 13--30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem{Gross1975}
+L.~Gross,
+Logarithmic Sobolev inequalities,
+\emph{American Journal of Mathematics} \textbf{97} (1975), no.~4, 1061--1083.
+\href{https://doi.org/10.2307/2373688}{doi:10.2307/2373688};
+\href{https://mathscinet.ams.org/mathscinet/relay-station?mr=0420249}{MR0420249}.
+
+\bibitem{MOO}
+E.~Mossel, R.~O'Donnell, and K.~Oleszkiewicz,
+Noise stability of functions with low influences: Invariance and optimality,
+\emph{Annals of Mathematics} (2) \textbf{171} (2010), no.~1, 295--341.
+\href{https://doi.org/10.4007/annals.2010.171.295}{doi:10.4007/annals.2010.171.295}.
+
+\bibitem{DGPS}
+M.~G.~Delgadino, R.~S.~Gvalani, G.~A.~Pavliotis, and S.~A.~Smith,
+\emph{Phase transitions, logarithmic Sobolev inequalities, and uniform-in-time propagation of chaos for weakly interacting diffusions},
+Comm. Math. Phys. \textbf{401} (2023), 275--323.
+\href{https://doi.org/10.1007/s00220-023-04659-z}{doi:10.1007/s00220-023-04659-z};
+\href{https://arxiv.org/abs/2112.06304v1}{arXiv:2112.06304v1}.
+
+\bibitem{Wang}
+S.~Wang,
+\emph{Uniform log-Sobolev inequalities for mean field particles with flat-convex energy},
+preprint, 2024.
+\href{https://arxiv.org/abs/2408.03283v2}{arXiv:2408.03283v2}.
+
+\bibitem{Sznitman1991}
+A.-S.~Sznitman,
+Topics in propagation of chaos,
+in \emph{\'{E}cole d'\'{e}t\'{e} de probabilit\'{e}s de Saint-Flour XIX---1989},
+Lecture Notes in Mathematics, vol.~1464,
+Springer, Berlin, 1991, pp.~165--251.
+\href{https://doi.org/10.1007/BFb0085169}{doi:10.1007/BFb0085169};
+\href{https://mathscinet.ams.org/mathscinet/relay-station?mr=1108185}{MR1108185}.
+
+\bibitem{Oelschlaeger1984}
+K.~Oelschl\"ager,
+A martingale approach to the law of large numbers for weakly interacting stochastic processes,
+\emph{The Annals of Probability} \textbf{12} (1984), no.~2, 458--479.
+\href{https://doi.org/10.1214/aop/1176993301}{doi:10.1214/aop/1176993301};
+\href{https://mathscinet.ams.org/mathscinet/relay-station?mr=0735849}{MR0735849}.
+
+\bibitem{BenArousBrunaud1990}
+G.~Ben~Arous and M.~Brunaud,
+M\'ethode de Laplace: \'etude variationnelle des fluctuations de diffusions de type ``champ moyen'',
+\emph{Stochastics Stochastics Rep.} \textbf{31} (1990), no.~1--4, 79--144.
+\href{https://mathscinet.ams.org/mathscinet/relay-station?mr=1080535}{MR1080535}.
+
+\bibitem{Guionnet1999}
+A.~Guionnet,
+Stability of precise Laplace's method under approximations; applications,
+\emph{ESAIM Probab. Stat.} \textbf{3} (1999), 67--88.
+\href{https://www.numdam.org/item/PS_1999__3__67_0/}{Full text}.
+\href{https://mathscinet.ams.org/mathscinet/relay-station?mr=1716132}{MR1716132}.
+
+\bibitem{JordanKinderlehrerOtto1998}
+R.~Jordan, D.~Kinderlehrer, and F.~Otto,
+The variational formulation of the Fokker--Planck equation,
+\emph{SIAM Journal on Mathematical Analysis} \textbf{29} (1998), no.~1, 1--17.
+\href{https://doi.org/10.1137/S0036141096303359}{doi:10.1137/S0036141096303359}.
+\href{https://mathscinet.ams.org/mathscinet/relay-station?mr=1617171}{MR1617171}.
+
+\bibitem{Malrieu2001}
+F.~Malrieu,
+Logarithmic Sobolev inequalities for some nonlinear PDE's,
+\emph{Stochastic Processes and their Applications} \textbf{95} (2001), no.~1, 109--132.
+\href{https://doi.org/10.1016/S0304-4149(01)00095-3}{doi:10.1016/S0304-4149(01)00095-3}.
+
+\bibitem{GuillinLiuWuZhang2022}
+A.~Guillin, W.~Liu, L.~Wu, and C.~Zhang,
+Uniform Poincar\'e and logarithmic Sobolev inequalities for mean field particle systems,
+\emph{The Annals of Applied Probability} \textbf{32} (2022), no.~3, 1590--1614.
+\href{https://doi.org/10.1214/21-AAP1707}{doi:10.1214/21-AAP1707}.
+\href{https://arxiv.org/abs/1909.07051}{arXiv:1909.07051}.
+\href{https://mathscinet.ams.org/mathscinet/relay-station?mr=4429996}{MR4429996}.
+
+\bibitem{ChenRenWang2025}
+F.~Chen, Z.~Ren, and S.~Wang,
+Uniform-in-time propagation of chaos for mean field Langevin dynamics,
+\emph{Annales de l'Institut Henri Poincar\'e, Probabilit\'es et Statistiques} \textbf{61} (2025), no.~4, 2357--2404.
+\href{https://doi.org/10.1214/24-AIHP1499}{doi:10.1214/24-AIHP1499}.
+\href{https://arxiv.org/abs/2212.03050v4}{arXiv:2212.03050v4}.
+
+\bibitem{Monmarche2024}
+P.~Monmarch\'e,
+Uniform log-Sobolev inequalities for mean field particles beyond flat-convexity,
+preprint, 2024.
+\href{https://arxiv.org/abs/2409.17901}{arXiv:2409.17901}.
+
+\bibitem{BauerschmidtBodineau2019}
+R.~Bauerschmidt and T.~Bodineau,
+A very simple proof of the LSI for high temperature spin systems,
+\emph{Journal of Functional Analysis} \textbf{276} (2019), no.~8, 2582--2588.
+\href{https://doi.org/10.1016/j.jfa.2019.01.007}{doi:10.1016/j.jfa.2019.01.007}.
+
+\bibitem{BauerschmidtBodineauDagallier2025}
+R.~Bauerschmidt, T.~Bodineau, and B.~Dagallier,
+A criterion on the free energy for log-Sobolev inequalities in mean-field particle systems,
+preprint, 2025.
+\href{https://arxiv.org/abs/2503.24372}{arXiv:2503.24372}.
+
+\bibitem{Monmarche2026}
+P.~Monmarch\'e,
+Equivalence between $N$-particle log-Sobolev inequalities and non-linear \L{}ojasiewicz inequalities for a class of mean field systems,
+preprint, 2026.
+\href{https://arxiv.org/abs/2609.06574v2}{arXiv:2609.06574v2}.
+
+\bibitem{MesserSpohn1982}
+J.~Messer and H.~Spohn,
+Statistical mechanics of the isothermal Lane--Emden equation,
+\emph{Journal of Statistical Physics} \textbf{29} (1982), no.~3, 561--578.
+\href{https://doi.org/10.1007/BF01342187}{doi:10.1007/BF01342187}.
+
+\bibitem{CarrilloGvalaniPavliotisSchlichting2020}
+J.~A.~Carrillo, R.~S.~Gvalani, G.~A.~Pavliotis, and A.~Schlichting,
+Long-time behaviour and phase transitions for the McKean--Vlasov equation on the torus,
+\emph{Archive for Rational Mechanics and Analysis} \textbf{235} (2020), no.~1, 635--690.
+\href{https://doi.org/10.1007/s00205-019-01430-4}{doi:10.1007/s00205-019-01430-4};
+\href{https://arxiv.org/abs/1806.01719}{arXiv:1806.01719}.
+
+\end{thebibliography}
+%%%%%%%%%% end bibliography.tex %%%%%%%%%%
+\end{document}
