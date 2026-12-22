@@ -2,19 +2,21 @@
 version: v0.4
 
 project:
-  name: Mean-field limit of the log Sobolev constant
+  name: The mean-field limit of the log Sobolev constant
   description: >-
-    We determine the limit of the optimal log Sobolev constant for mean-field
-    Gibbs measures on the unit torus in any positive dimension. We assume that
-    the confinement and interaction potentials are continuous and semiconvex,
-    and that the interaction is symmetric and vanishes on the diagonal.
-    For symmetric observables the limit is the infimum, over single densities,
-    of the dissipation divided by twice the excess free energy. For unrestricted
-    observables we take the corresponding infimum over all finite families of
-    densities and their weights. For the repulsive cosine interaction on the
-    circle with unit coupling and no confinement, the unrestricted limit is
-    strictly smaller. In this example a smooth, strictly positive density
-    attains the scalar infimum and has Poincaré constant below it.
+    We identify the limits of the optimal log Sobolev constants for mean-field
+    Gibbs measures on the unit flat torus in every positive dimension. The
+    potentials are continuous. The confinement is semiconvex, and the
+    interaction is jointly semiconvex in its two variables, symmetric, and
+    zero on the diagonal. For symmetric observables, the limit is the infimum
+    over single densities of the dissipation divided by twice the excess free
+    energy. For unrestricted observables, the infimum also ranges over the
+    number of species, their weights, and their densities. Both limits are
+    positive if either is positive. We give a criterion for equality and
+    prove strict separation for the repulsive cosine interaction on the
+    circle at every positive coupling. In this example the unrestricted
+    limit is 4π². At unit coupling a smooth, strictly positive density attains
+    the scalar infimum and has Poincaré constant strictly below it.
   authors:
     - Matias G. Delgadino
     - Rishabh S. Gvalani
@@ -27,7 +29,7 @@ classification:
   msc2020: [60E15, 26D10]
 
 sources:
-  - title: Mean-field limit of the log Sobolev constant
+  - title: The mean-field limit of the log Sobolev constant
     authors:
       - Matias G. Delgadino
       - Rishabh S. Gvalani
@@ -35,13 +37,14 @@ sources:
     type: paper
     relationship: formalizes
     location: >-
-      Authors' manuscript dated 17 December 2026. See the theorem entitled
-      “Sharp limiting rates” and the subsection “Repulsive interactions and
-      strict separation”, including the proposition on the optimiser at unit coupling.
+      Authors' manuscript dated 17 December 2026. Theorem 2.1 gives the
+      two limits. The entries below refer to the numbering in Sections 1–7
+      of that version.
     note: >-
       The original Lean proofs were developed alongside earlier versions of
-      the manuscript. The four statements below identify the results in the
-      revised account. No public preprint identifier was available for this draft.
+      the manuscript. The alignment below identifies each selected statement
+      in the revised account. No public preprint identifier was supplied for
+      this version.
   - title: >-
       Phase transitions, logarithmic Sobolev inequalities, and uniform-in-time
       propagation of chaos for weakly interacting diffusions
@@ -80,10 +83,12 @@ related_formalizations:
   - id: https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/a2ab45e31ebb916d45b05d9903d8564d8fa28325/projects/sharp-mean-field-lsi
     relationship: adapts
     note: >-
-      This distribution contains the Lean proofs needed for four results from
-      the authors' earlier development. It adapts the sources to Lean's module
-      system and provides a shorter independent statement file. The full
-      proof sources for these results are included here.
+      This distribution adapts the authors' earlier proofs to Lean's module
+      system and includes their dependencies. It adds proofs for the full
+      product recovery statement, the converse for symmetric defective
+      inequalities, the comparison for bounded symmetric observables, and
+      regularity of the logarithmic equation on the circle. The independent
+      statement file imports only Mathlib.
   - id: https://github.com/TauCetiProject/TauCeti/tree/b6d1ecaf5bf5781b2852ea17e3e2b00f4416afae
     relationship: builds-on
     note: >-
@@ -98,16 +103,22 @@ related_formalizations:
 
 status:
   scope: >-
-    The four results concern the two limits on the torus, attainment of
-    the scalar infimum for the cosine interaction at unit coupling, and
-    strict separation of the two limits in that example. The comparison
-    does not cover all the additional conclusions of the main theorem, the
-    value of the cosine constants at general coupling, or a whole-space extension.
+    The 47 targets include all the conclusions of Theorem 2.1, the
+    decomposition and recovery results, coercivity at the minimiser,
+    sharp defective inequalities, and comparisons for bounded observables
+    and Poincaré constants. They also include the agreement criterion,
+    linearisation, examples, finite-particle estimates for the cosine model,
+    and the conversion to the inverse-temperature convention. The evolution
+    equations and energy identities in Section 1.3 motivate the variational
+    problems. The comparison does not certify those dynamics, the differential
+    identities for mixtures, or the proposed extension to the whole space
+    in Remark 2.2. Supporting lemmas are only separate targets when listed
+    in the alignment below.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   count_basis: >-
-    These counts refer to the proof sources. The four deliberate theorem
+    These counts refer to the proof sources. The 47 deliberate theorem
     placeholders in Challenge.lean are excluded. The three listed axioms are
     the only ones permitted by comparator.json.
 
@@ -133,23 +144,54 @@ automation:
         Challenge and matching Solution, and ran Comparator on the earlier
         package. They selected the proof dependencies, migrated the modules,
         and prepared the documentation and metadata for this distribution.
+        Codex agents also expanded the statements and supplied additional
+        proofs for product recovery, sharpness, symmetric compactness, bounded
+        comparison, and regularity on the circle.
   notes: >-
     The authors directed the project and selected the mathematical questions.
     The available records do not give a complete breakdown of model versions,
     time, or cost across the development.
 
 fidelity:
-  divergences: >-
-    The manuscript defines the symmetric space by closure of smooth symmetric
-    functions. In Lean the infimum runs over functions in the weighted H¹ space
-    with a pointwise symmetric representative. For each fixed particle number,
-    the Gibbs density is bounded above and away from zero. Smooth approximation
-    followed by averaging over the finite permutation group identifies the two
-    classes up to equality almost everywhere. This identification is not a
-    separate comparison target. Lean states both limits in the extended
-    nonnegative reals. The proof of each limit allows the limiting constant to
-    vanish. The comparison concerns the statements below and makes no claim
-    that every intermediate argument follows the revised manuscript.
+  divergences: |-
+    The formal hypotheses implement (1.2) by distributional lower bounds
+    on the Hessians of the periodic lifts of V and W. The bound for W is
+    joint in both variables. Neither potential needs to be twice continuously
+    differentiable.
+
+    In (1.8) the symmetric space is the closure of the smooth symmetric
+    functions. Lean uses weighted H¹ functions with a pointwise symmetric
+    representative. For fixed N the Gibbs density is bounded above and away
+    from zero. Smooth approximation followed by averaging over permutations
+    identifies the two classes up to equality almost everywhere. This
+    identification is not a separate target.
+
+    The constants in (1.7), (1.9), (1.20), and (1.28) take values in the
+    extended nonnegative reals in Lean. The limit statements allow zero.
+    Family.Admissible requires positive weights summing to one and probability
+    densities whose square roots belong to H¹. MsAdmissible adds the positive
+    excess free energy required for the quotient in (1.28). The decomposition
+    and recovery statements also cover families with zero excess free energy.
+
+    In Section 4 the manuscript proves the entropy bound in (4.6) by reducing
+    the coefficient of the entropy and studying the resulting minimisers
+    with the implicit function theorem. Lean instead approximates the
+    centred interaction by finite-rank kernels and uses the variational
+    formula for entropy near the minimiser. Compactness and boundedness of
+    the interaction give the bound away from the minimiser.
+
+    In Section 5.2 the manuscript obtains the partition function bound from
+    Ben Arous and Brunaud, Theorem B, and Guionnet's extension. Entropy
+    duality then gives (5.10). The Lean proof first uses disintegration and
+    the entropy chain rule for symmetric probability measures. It then
+    applies the resulting bound to tilted product measures to control the
+    partition function. Permutation averaging gives the entropy estimate
+    for unrestricted probability measures.
+
+    The comparisons in Section 6 and the linearised minimum in Section 7.1
+    take a reference eigenbasis and the matrix of the inverse Hessian as
+    explicit inputs. Identifiers in the original Lean files retain older
+    numbering. The source references below follow the revised manuscript.
 
 review:
   status: agent-reviewed
@@ -166,21 +208,313 @@ review:
 alignment:
   namespace: SharpMeanFieldLSIChallenge
   statements:
-    - source: Sharp limiting rates, symmetric limit
+    - source: "Theorem 2.1, (2.1)"
       lean: SharpMeanFieldLSIChallenge.R01_sharp_symmetric_lsi_limit
       module: Solution
-      note: For symmetric observables the limit is the scalar infimum rStar.
-    - source: Sharp limiting rates, unrestricted limit
+      note: >-
+        The symmetric constants in (1.9) converge to the scalar infimum rStar in
+        (1.20).
+    - source: "Theorem 2.1, (2.1)"
       lean: SharpMeanFieldLSIChallenge.S01_full_labeled_lsi_limit
       module: Solution
-      note: The infimum rMs ranges over the number of species, their weights, and their densities.
-    - source: Repulsive interactions and strict separation, proposition on the cosine optimiser
+      note: >-
+        The unrestricted constants in (1.7) converge to the multispecies infimum
+        rMs in (1.28).
+    - source: "Theorem 2.1, after (2.2)"
+      lean: SharpMeanFieldLSIChallenge.R01_sharp_symmetric_lsi_finiteN
+      module: Solution
+      note: >-
+        Every positive rate below rStar gives the log Sobolev inequality for
+        symmetric observables for all sufficiently large N.
+    - source: "Theorem 2.1, (2.2)"
+      lean: SharpMeanFieldLSIChallenge.S01_full_labeled_lsi_finiteN
+      module: Solution
+      note: >-
+        If rStar is positive, then rMs is positive and every positive rate below
+        rMs works for all observables for all sufficiently large N.
+    - source: "Theorem 2.1, final sentence"
+      lean: SharpMeanFieldLSIChallenge.S01_rMs_eq_zero_of_rStar_eq_zero
+      module: Solution
+      note: >-
+        If rStar vanishes, then rMs vanishes.
+    - source: "Proposition 3.1, (3.2)–(3.3)"
+      lean: SharpMeanFieldLSIChallenge.S07_species_decomposition
+      module: Solution
+      note: >-
+        The excess free energy of the family equals that of the mean density plus
+        the weighted sum of relative entropies. The analogous identity for
+        dissipation uses relative Fisher information. The excess free energy is
+        nonnegative.
+    - source: "Proposition 3.2, (3.8)"
+      lean: SharpMeanFieldLSIChallenge.S08_product_recovery_full
+      module: Solution
+      note: >-
+        For every finite admissible family, product measures with smooth, strictly
+        positive factors recover the excess free energy and dissipation as limits
+        of the relative entropy and Fisher information per particle. With one
+        species the factors are identical.
+    - source: "Proposition 3.2, after (3.9)"
+      lean: SharpMeanFieldLSIChallenge.R35_rStar_eq_smooth_inf
+      module: Solution
+      note: >-
+        Restricting (1.20) to smooth, strictly positive densities leaves rStar
+        unchanged.
+    - source: "Proposition 3.2, after (3.9)"
+      lean: SharpMeanFieldLSIChallenge.S02_rMs_eq_smooth_inf
+      module: Solution
+      note: >-
+        Restricting (1.28) to families of smooth, strictly positive densities
+        leaves rMs unchanged.
+    - source: "Proposition 3.2, (3.9)"
+      lean: SharpMeanFieldLSIChallenge.S02_upper_comparison
+      module: Solution
+      note: >-
+        The upper limit of the unrestricted constants is at most rMs, which is at
+        most rStar. The symmetric upper bound follows separately from the
+        symmetric limit in (2.1).
+    - source: "Section 4, (4.1)"
+      lean: SharpMeanFieldLSIChallenge.R13_minimizers_regular
+      module: Solution
+      note: >-
+        All minimisers satisfy the Gibbs equation. Their densities have uniform
+        positive lower bounds, upper bounds, and Lipschitz bounds. Lean also gives
+        sequential compactness in W¹,∞.
+    - source: "Theorem 4.1, first conclusion and (4.6)"
+      lean: SharpMeanFieldLSIChallenge.R01_equilibrium_of_rStar_pos
+      module: Solution
+      note: >-
+        When rStar is positive, there is a unique minimiser with a strictly
+        positive Lipschitz density. Its second variation is positive on every
+        nonzero mean-zero L² direction.
+    - source: "Theorem 4.1, (4.6)"
+      lean: SharpMeanFieldLSIChallenge.R02_prop_equilibrium
+      module: Solution
+      note: >-
+        For positive rStar, Lean computes the second variation along bounded
+        mean-zero perturbations, proves uniform coercivity on the mean-zero L²
+        space, and bounds the excess free energy below by a positive multiple of
+        the relative entropy for measures of finite entropy relative to Haar
+        measure.
+    - source: "Proposition 4.2, with the definition in (4.12)"
+      lean: SharpMeanFieldLSIChallenge.S02_rMs_pos_le_rLS
+      module: Solution
+      note: >-
+        If rStar is positive, then rMs is positive and at most the one-particle
+        log Sobolev constant of the minimiser.
+    - source: "Proposition 4.2, restriction on the mean density"
+      lean: SharpMeanFieldLSIChallenge.S09_equilibrium_families
+      module: Solution
+      note: >-
+        For positive rStar, restricting the mean measure in (1.28) to the
+        minimiser gives exactly its one-particle log Sobolev constant.
+    - source: "Proposition 4.2, (4.13)"
+      lean: SharpMeanFieldLSIChallenge.S10_rMs_lower_bound
+      module: Solution
+      note: >-
+        The quantitative lower bound for rMs uses positive rStar, the entropy
+        constant c in (4.6), and the bound |∇₁W|² ≤ B² almost everywhere. Lean
+        expresses the bound in the extended nonnegative reals.
+    - source: "Theorem 5.1, (5.3)"
+      lean: SharpMeanFieldLSIChallenge.R03_prop_defective
+      module: Solution
+      note: >-
+        For each positive rate below rStar the symmetric defective log Sobolev
+        inequality holds with a constant independent of N.
+    - source: "Theorem 5.1, (5.3)"
+      lean: SharpMeanFieldLSIChallenge.S03_prop_defective_all
+      module: Solution
+      note: >-
+        For positive rStar and each positive rate below rMs, the unrestricted
+        defective log Sobolev inequality holds with a constant independent of N.
+    - source: "Section 3.1, final paragraph"
+      lean: SharpMeanFieldLSIChallenge.R03_le_rStar_of_uniform_defective
+      module: Solution
+      note: >-
+        A uniform bound of the form 2rH ≤ I + C for symmetric probability measures
+        and nonnegative r implies r ≤ rStar.
+    - source: "Section 3.1, final paragraph"
+      lean: SharpMeanFieldLSIChallenge.S08_le_rMs_of_uniform_defective
+      module: Solution
+      note: >-
+        The same bound for all probability measures implies r ≤ rMs.
+    - source: "Section 3.1, final paragraph, and Theorem 5.1"
+      lean: SharpMeanFieldLSIChallenge.S11_defective_optimal
+      module: Solution
+      note: >-
+        The supremum of nonnegative rates in the unrestricted defective inequality
+        for probability measures with finite Fisher information is rMs. The
+        statement leaves attainment open.
+    - source: "Section 6.3, (6.17)"
+      lean: SharpMeanFieldLSIChallenge.R04_symmetric_bounded_comparison
+      module: Solution
+      note: >-
+        For positive rStar the comparison at the Gaussian rate holds for bounded
+        symmetric observables with bounded energy, up to any prescribed positive
+        error for all sufficiently large N.
+    - source: "Proposition 6.3, (6.20)"
+      lean: SharpMeanFieldLSIChallenge.S04_prop_bounded
+      module: Solution
+      note: >-
+        For positive rStar the unrestricted comparison holds at the minimum of the
+        Gaussian rate and the one-particle log Sobolev constant in (6.11). Lean
+        states it along every sequence of uniformly bounded observables with
+        uniformly bounded energy as N tends to infinity.
+    - source: "Proposition 6.1, (6.13), and (6.11)"
+      lean: SharpMeanFieldLSIChallenge.R04_symmetric_poincare_limit
+      module: Solution
+      note: >-
+        When rStar is positive, the symmetric Poincaré constants converge to the
+        Gaussian rate, which is at least rStar.
+    - source: "Proposition 6.3, after (6.20)"
+      lean: SharpMeanFieldLSIChallenge.S06_liminf_lamAll_ge
+      module: Solution
+      note: >-
+        When rStar is positive, the lower limit of the unrestricted Poincaré
+        constants is at least the minimum of the Gaussian rate and the
+        one-particle log Sobolev constant in (6.11).
+    - source: "Section 7.1, (7.1)"
+      lean: SharpMeanFieldLSIChallenge.S12_criterion_terms_finite
+      module: Solution
+      note: >-
+        All terms in the criterion are finite for every finite admissible family,
+        including families with zero excess free energy.
+    - source: "Section 7.1, (7.1)"
+      lean: SharpMeanFieldLSIChallenge.S12_agreement_iff
+      module: Solution
+      note: >-
+        The symmetric and unrestricted limits agree if and only if every finite
+        admissible family satisfies (7.1).
+    - source: "Section 7.1, (7.1)"
+      lean: SharpMeanFieldLSIChallenge.S12_agreement_smooth_suffices
+      module: Solution
+      note: >-
+        It suffices to check the criterion for families of smooth, strictly
+        positive densities.
+    - source: "Section 7.1, after (7.1)"
+      lean: SharpMeanFieldLSIChallenge.S12_agreement_necessary
+      module: Solution
+      note: >-
+        If the limits agree and rStar is positive, then the one-particle log
+        Sobolev constant of the minimiser is at least rStar.
+    - source: "Section 7.1, after (7.2)"
+      lean: SharpMeanFieldLSIChallenge.S13_quotient_optimizer_obstruction
+      module: Solution
+      note: >-
+        If a smooth, strictly positive density attains the scalar quotient at
+        positive excess free energy and has Poincaré constant below rStar, the
+        unrestricted limit is strictly smaller than the symmetric limit.
+    - source: "Section 7.1, (7.3)–(7.4)"
+      lean: SharpMeanFieldLSIChallenge.S14_linearization_expansions
+      module: Solution
+      note: >-
+        When rStar is positive, bounded mean-zero Lipschitz perturbations at the
+        minimiser give the stated second-order expansions of the multispecies
+        excess free energy and dissipation.
+    - source: "Section 7.1, after (7.4), and (6.7)"
+      lean: SharpMeanFieldLSIChallenge.S14_linearized_minimum
+      module: Solution
+      note: >-
+        For positive rStar the infimum of the linearised quotient over finite
+        families with positive denominator is the minimum of the Gaussian rate and
+        the first positive reference eigenvalue.
+    - source: "Section 7.1, (7.2)"
+      lean: SharpMeanFieldLSIChallenge.S17_no_interaction
+      module: Solution
+      note: >-
+        With zero interaction both limiting constants and every unrestricted
+        particle constant equal the one-particle log Sobolev constant of the
+        minimiser.
+    - source: "Section 7.2, (7.5)"
+      lean: SharpMeanFieldLSIChallenge.S16_fourier_positive_type_limit
+      module: Solution
+      note: >-
+        For zero confinement and W(x,y) = G(x−y) − G(0), with G smooth, real,
+        even, and having nonnegative Fourier coefficients at every nonzero mode,
+        rMs and the unrestricted limit equal 4π².
+    - source: "Section 7.2, (7.7)"
+      lean: SharpMeanFieldLSIChallenge.S15_cosine_full_labeled_limit
+      module: Solution
+      note: >-
+        At every positive coupling the unrestricted cosine limit equals 4π² and
+        the symmetric limit is strictly larger.
+    - source: "Section 7.2, (7.7), and Section 7.3"
+      lean: SharpMeanFieldLSIChallenge.R08_prop_cosine
+      module: Solution
+      note: >-
+        At every positive coupling the cosine potentials satisfy (1.2). The
+        unrestricted constants are uniformly positive and at most 4π². The
+        symmetric constants converge to rStar, with 4π² < rStar ≤ 4π² min{1 + κ/2,
+        4}.
+    - source: "Lemma 7.2"
+      lean: SharpMeanFieldLSIChallenge.E01_logarithmic_equation
+      module: Solution
+      note: >-
+        For continuous B and nonnegative ℓ, a nonnegative, L²-normalised weak H¹
+        solution of f″ = f(B − ℓ log f) on the circle has a strictly positive C²
+        representative. It is smooth if B is smooth.
+    - source: "Proposition 7.3"
       lean: SharpMeanFieldLSIChallenge.NV01_nonvacuous
       module: Solution
       note: >-
-        At unit coupling a smooth positive probability density with positive
-        excess free energy attains rStar. Its Poincaré constant is less than rStar.
-    - source: Repulsive interactions and strict separation, cosine model at unit coupling
+        At unit coupling a smooth, strictly positive probability density with
+        positive excess free energy attains rStar. Its Poincaré constant is less
+        than rStar.
+    - source: "Proposition 7.3 and (7.7)"
       lean: SharpMeanFieldLSIChallenge.NV01_prop82_applies
       module: Solution
-      note: Both particle constants converge and rMs is strictly smaller than rStar.
+      note: >-
+        At unit coupling both particle constants converge and rMs is strictly
+        smaller than rStar.
+    - source: "Section 7.3, (7.11)"
+      lean: SharpMeanFieldLSIChallenge.R40_cosine_defective
+      module: Solution
+      note: >-
+        The cosine model has a defective log Sobolev inequality at rate 4π² with
+        additive term κ times the squared L² norm.
+    - source: "Section 7.3, (7.9)"
+      lean: SharpMeanFieldLSIChallenge.R39_cosine_labeled_poincare
+      module: Solution
+      note: >-
+        For every N ≥ 1 and κ > 0 the unrestricted Poincaré constant is at least
+        4π² max{exp(−κN/2), exp(−2κ) − κ/N}.
+    - source: "Section 7.3, first bound in (7.10)"
+      lean: SharpMeanFieldLSIChallenge.R39_cosine_labeled_lsi
+      module: Solution
+      note: >-
+        The first lower bound for the unrestricted log Sobolev constant holds in
+        terms of the unrestricted Poincaré constant for every N ≥ 1 and κ > 0.
+    - source: "Section 7.3, after (7.11)"
+      lean: SharpMeanFieldLSIChallenge.R39_cosine_uniform_all
+      module: Solution
+      note: >-
+        For fixed positive coupling both unrestricted constants are uniformly
+        positive in N. The target includes an explicit uniform lower bound for the
+        Poincaré constant.
+    - source: "Section 7.3, after (7.11)"
+      lean: SharpMeanFieldLSIChallenge.R43_cosine_labeled_constants
+      module: Solution
+      note: >-
+        For N ≥ 1 and N ≥ 2κ exp(2κ), the unrestricted Poincaré and log Sobolev
+        constants are at least 4π² exp(−2κ)/2 and 4π²/(2 + (2κ + 8) exp(2κ)),
+        respectively.
+    - source: "Section 7.3, second bound in (7.10)"
+      lean: SharpMeanFieldLSIChallenge.R43_cosine_labeled_lsi_rothaus
+      module: Solution
+      note: >-
+        The sharper bound holds for every N ≥ 1 and κ > 0. For N ≥ 2κ exp(2κ) it
+        gives the lower bound 4π²/(1 + (κ + 2) exp(2κ)).
+    - source: "Section 7.3, final paragraph"
+      lean: SharpMeanFieldLSIChallenge.R43_bb_hypothesis_fails
+      module: Solution
+      note: >-
+        For κ ≥ 2 and N ≥ 2, no diagonal shift of the matrix with every entry κ/N
+        places its spectrum strictly between 0 and 2.
+    - source: "Section 7.4"
+      lean: SharpMeanFieldLSIChallenge.R37_physical_convention
+      module: Solution
+      note: >-
+        Scaling both potentials by β > 0 multiplies the physical free energy and
+        dissipation by β and β², respectively. The physical scalar and particle
+        quotients have infima equal to 2/β times the corresponding rates at the
+        scaled potentials. The particle identities use positive, finite relative
+        entropy in both classes.
