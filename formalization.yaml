@@ -120,7 +120,14 @@ status:
 automation:
   methods:
     - method: agent
-      tool_setup: AI agents assisted with the Lean formalisation and its verification.
+      tool_setup: >-
+        The Lean formalisation was carried out entirely by AI agents (Claude
+        and OpenAI Codex), including the writing and revision of definitions
+        and proofs. Codex agents subsequently adapted the formalisation for
+        Palomar, supplied additional proofs to establish the full statements
+        in the manuscript, and prepared the Challenge and Solution files.
+        They checked the correspondence between the formal statements and the
+        manuscript, compiled the Lean development, and ran Comparator.
 
 fidelity:
   divergences: |-
