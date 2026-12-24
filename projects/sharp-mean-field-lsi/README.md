@@ -4,6 +4,8 @@ Matias G. Delgadino, Rishabh S. Gvalani, and Matthew Rosenzweig
 
 ## The mean-field limit of the log Sobolev constant
 
+[![Palomar registration for the mean-field limit of the log Sobolev constant](https://data.palomar-registry.org/badges/PALOMAR-2026-12-24-000017.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000017&version=1)
+
 **[Read the manuscript (44 pages)](manuscript/paper.pdf)** · [LaTeX source](manuscript/source/main.tex) · [Comparison with Lean](CORRESPONDENCE.md)
 
 The manuscript, dated 17 December 2026, gives a natural-language account of the main results of the Lean formalisation.
