@@ -1,5 +1,7 @@
 # The mean-field limit of the log Sobolev constant
 
+[![Palomar registration for the mean-field limit of the log Sobolev constant](https://data.palomar-registry.org/badges/PALOMAR-2026-12-24-000017.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000017&version=1)
+
 Matias G. Delgadino, Rishabh S. Gvalani, and Matthew Rosenzweig
 
 How does the optimal logarithmic Sobolev constant of a mean-field Gibbs
