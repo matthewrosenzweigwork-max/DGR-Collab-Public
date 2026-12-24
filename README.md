@@ -12,7 +12,8 @@ The catalogue is organized by research theme. Each project has one home, with it
 
 ## Attractive logarithmic gases
 
-- **[Part I: partition functions and equilibrium fluctuations](projects/attractive-log-equilibrium/)** — all-order equilibrium expansions, marginals, cumulants and fluctuations. [Draft PDF](projects/attractive-log-equilibrium/manuscript/paper.pdf). Includes a separate [Lean package for the conditional uniform partition bound](projects/attractive-log-equilibrium/lean/), with explicit integrability and log-HLS assumptions; [scope and limitations](projects/attractive-log-equilibrium/verification/SCOPE.md).
+- **[Sharp partition function bound for the attractive logarithmic gas](https://arxiv.org/abs/2611.14914)** — [arXiv preprint (13 pages)](https://arxiv.org/pdf/2611.14914). The [Lean formalisation](projects/attractive-log-equilibrium/lean/) proves Theorem 2.1 under the [integrability and log-HLS assumptions](projects/attractive-log-equilibrium/verification/SCOPE.md) of the preprint.
+- **[Part I: partition functions and equilibrium fluctuations](projects/attractive-log-equilibrium/)** — all-order equilibrium expansions, marginals, cumulants, and fluctuations. [Working draft (127 pages)](projects/attractive-log-equilibrium/manuscript/paper.pdf).
 - **[Part II: mean-field dynamics](projects/attractive-log-dynamics/)** — modulated free energy and uniform-in-time near-equilibrium estimates under the stated assumptions. [Draft PDF](projects/attractive-log-dynamics/manuscript/paper.pdf).
 - **[Uniform LSI on the homogeneous two-dimensional torus](projects/attractive-log-uniform-lsi/)** — completed formalization throughout the subcritical coupling range, uniformly on compact subintervals. A natural-language informalization will follow. This is a separate result, not a formalization of all of Parts I and II.
 
@@ -26,7 +27,7 @@ The catalogue is organized by research theme. Each project has one home, with it
 
 **Manuscript status**, **formal verification**, and **manuscript–Lean correspondence** are separate. A checked Lean result does not imply that every assertion in a companion working draft has been formalized, or that the authors have completed their review of the draft. Consult each project's scope and verification records.
 
-The four working manuscripts carry a DRAFT watermark and a Statement on AI use. They are AI-generated working manuscripts, and the authors have not yet reviewed and independently verified all AI-generated content. The authors are formalizing results in Lean and reworking the natural-language presentation. Statements, proofs, references and exposition remain subject to correction.
+The four working manuscripts carry a DRAFT watermark and a Statement on AI use. They are AI-generated working manuscripts. The authors are formalizing results in Lean and reworking the natural-language presentation. Statements, proofs, references and exposition remain subject to correction.
 
 ## Using the Lean sources
 

@@ -1,36 +1,35 @@
 # Attractive log gas I: partition functions and equilibrium fluctuations
 
-Matias G. Delgadino, Rishabh Gvalani and Matthew Rosenzweig
+Matias G. Delgadino, Rishabh Gvalani, and Matthew Rosenzweig
 
-**[Read the draft (127 pages)](manuscript/paper.pdf)** · **[LaTeX source](manuscript/source/)**
+**[Read the draft (127 pages)](manuscript/paper.pdf)** · **[LaTeX source](manuscript/source/)** · **[arXiv preprint (13 pages)](https://arxiv.org/abs/2611.14914)**
 
-All-order equilibrium expansions for partition functions, fixed-particle marginals, cumulants and fluctuations of attractive logarithmic gases.
+This directory contains our work on the equilibrium properties of the attractive logarithmic gas in the mean-field regime, together with a Lean formalisation of one of the main results, the uniform partition function bound.
 
 ## Status
 
-- **Manuscript:** public working draft; the authors have not yet reviewed and independently verified all AI-generated content.
-- **Lean formalization:** [conditional uniform partition bound](lean/), assuming the log-HLS inequality and explicit integrability of its energy integrand, plus existence of the Fourier-normalized kernel. See the [exact scope](verification/SCOPE.md) and [verification records](verification/README.md).
-- **Correspondence:** no claim of complete manuscript-to-Lean correspondence is made.
+- **Manuscript:** public working draft.
+- **Preprint:** the proof of the uniform partition function bound is presented in [*Sharp partition function bound for the attractive logarithmic gas* (arXiv:2611.14914)](https://arxiv.org/abs/2611.14914).
+- **Lean formalisation:** the conditional uniform partition function bound, assuming the logarithmic Hardy–Littlewood–Sobolev inequality and absolute integrability of the interaction energy integrand, together with the existence of the Fourier-normalised logarithmic kernel. See the [exact scope](verification/SCOPE.md) and [verification records][verification].
+- **Correspondence:** the Lean theorem `LogGasPaper.main_with_domain` establishes [Theorem 2.1 of the preprint](https://arxiv.org/pdf/2611.14914#page=3) under precisely the integrability and log-HLS assumptions (2.3) and (2.4).
 
-The manuscript includes a Statement on AI use and a diagonal DRAFT watermark. The authors are formalizing the results in Lean and revising the natural-language presentation. Statements, proofs, references and exposition remain subject to correction.
+## Relationship between the preprint and the full manuscript
 
-The homogeneous torus LSI formalization is a separate result: it is **not** a formalization of all of Parts I and II.
+The uniform partition function bound is a key ingredient in the analysis of the attractive logarithmic gas. The preprint establishes that, given a log-HLS inequality with constant $B\in(0,2d]$, the partition function satisfies
 
-The partition-bound release covers the conditional implication corresponding to
-the short draft's uniform bound. It does not establish the log-HLS assumption,
-threshold identification, determinant asymptotics, fluctuations, or the rest of
-this working manuscript. Its public declaration is
-`LogGasPaper.main_with_domain`. AI fidelity and verification reviews, machine
-acceptance and author scope decisions are recorded separately; none is presented
-as independent human certification of the complete manuscript.
+$$
+\sup_{N\geq 2}\sup_{0\leq\beta\leq\beta_0} Z_{N,\beta}<\infty
+$$
 
-## Related projects
+for every $0\leq\beta_0<B$.
 
-- [Part II: mean-field dynamics](../attractive-log-dynamics/)
-- [Homogeneous two-dimensional torus LSI](../attractive-log-uniform-lsi/)
+In the full manuscript, we identify the sharp threshold for the validity of this bound with the global minimisation threshold of the macroscopic free energy. We use the bound to establish quantitative convergence of the partition function to a Carleman–Fredholm determinant, derive expansions to all orders for fixed-particle marginals, and study correlations and fluctuations at equilibrium. We also consider nonuniform reference measures and the planar logarithmic gas under quadratic confinement.
 
-## Source and version
+These further results are outside the scope of the current Lean formalisation.
 
-This distribution contains the author-selected manuscript, with author/contact formatting, draft markings and an updated AI-use disclosure prepared on 28 October 2026. Those presentation changes do not change the mathematical source. The accompanying [file manifest](manuscript/manifest.json) identifies the distributed PDF and source files; it is an integrity record, not a mathematical certificate.
+## Lean sources and verification
 
-To rebuild, run `pdflatex main.tex` in `manuscript/source/` with a standard TeX Live installation. Then run `bibtex main`, followed by `pdflatex main.tex` twice.
+[Challenge](lean/PaperDomainChallenge.lean) · [Solution](lean/PaperDomainSolution.lean) · [Build instructions][build] · [Verification records][verification]
+
+[build]: https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/0e65eebf06a989e6da2f0ce34384afe75083d9d7/projects/attractive-log-equilibrium/lean
+[verification]: https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/0e65eebf06a989e6da2f0ce34384afe75083d9d7/projects/attractive-log-equilibrium/verification
