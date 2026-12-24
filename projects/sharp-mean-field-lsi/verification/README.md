@@ -1,5 +1,7 @@
 # Verification records
 
+[Release history](RELEASE.md) · [Scope and qualifications](RELEASE.md#current-scope-and-qualifications) · [Build instructions](RELEASE.md#toolchain-and-package-layout)
+
 ## Comparator checks for the manuscript
 
 Both runs used Lean 4.35.0-rc3 and the same Mathlib revision. In each run, Comparator matched the selected statements in the Challenge with the proofs in the Solution. Lean's default kernel, NanoDa, and Con-Ron accepted both solutions.
@@ -17,7 +19,7 @@ The [statement index](palomar-lsi/statement-comparison.json) gives the names, fi
 
 Source pin: `40f266f117e2ac74b447f5fa7372ba2d0355b327`. Current cloud combined gate: **PASS**. See [the dated current release record](release-verification-20261030.md); do not use the historical receipts below as certification of the refreshed entire tree. The new gate selects `DGPS` plus explicit T05/T06 imports and inspects 35 public declarations; this is an inventory, not a count of 35 independent campaign obligations.
 
-The manifest binds all distributed source bytes, including six auxiliary modules outside the current root gate. Distribution does not imply verification of those optional modules. The root Lake build does not recursively compile every tracked source. See [project scope and build commands](../README.md).
+The manifest binds all distributed source bytes, including six auxiliary modules outside the current root gate. Distribution does not imply verification of those optional modules. The root Lake build does not recursively compile every tracked source. See the [release history and qualifications](RELEASE.md) and [build instructions](RELEASE.md#toolchain-and-package-layout).
 
 ## Prior repair-campaign acceptance and later integration
 
