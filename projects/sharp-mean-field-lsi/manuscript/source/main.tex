@@ -394,7 +394,9 @@ The Lipschitz constant here is taken for the geodesic distance on $\T^d$.
 The authors treated all AI-generated suggestions as provisional, checked the suggested references against the original sources, and independently worked through the mathematical arguments before incorporating them into the manuscript.
 
 \noindent\textbf{Formalisation.} A Lean verification of Theorem~\ref{thm:sharp-limits} and the other results of this paper is available at
-\url{https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/main/projects/sharp-mean-field-lsi}. The repository also contains further results and examples. 
+\url{https://github.com/matthewrosenzweigwork-max/DGR-Collab-Public/tree/palomar-lsi}.
+The repository also contains further results and examples. The formalisation has been independently verified by Palomar and is registered at
+\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000017&version=1}.
 
 %%%%%%%%%% begin variational.tex %%%%%%%%%%
 \section{Variational structure and upper bounds}\label{sec:variational}
@@ -548,7 +550,7 @@ For a label $i$ in group $s$, put $A_s(x)=\nabla_x\log\rho^{(s)}(x)+\nabla_xV(x)
  \nabla_{x_i}\log\frac{\dd\nu_N}{\dd\PP_N}(X)
  =A_s(x_i)+\frac1N\sum_{j\ne i}B(x_i,x_j).
 \]
-Let $\nu_N^{\widehat i}$ denote the product measure with the factor corresponding to label $i$ omitted. Fixing $x_i=x$, product integration gives
+Let $\nu_N^{\widehat i}$ denote the product measure with the factor corresponding to label $i$ omitted. We set $x_i=x$. For $m$-almost every $x$, product integration gives
 \begin{align*}
  \int\left[\frac1N\sum_{j\ne i}B(x,x_j)-(B*\bar\rho_N)(x)\right]\dd\nu_N^{\widehat i}
  &=-\frac1N(B*\rho^{(s)})(x),\\
@@ -758,7 +760,7 @@ The convergence in $W_1$ is therefore uniform over bounded initial densities wit
  p_\nu:=Z_\nu^{-1}e^{-V-W*\nu},\qquad
  Z_\nu:=\int e^{-V-W*\nu}\dd m.
 \]
-The continuity of $W$ on $\T^d$ implies that weak convergence of $\nu$ gives uniform convergence of $p_\nu$.
+The continuity of $W$ on $\T^d\times\T^d$ implies that weak convergence of $\nu$ gives uniform convergence of $p_\nu$.
 The boundedness of $V,W$ gives common positive lower bounds and upper bounds for these densities.
 We fix $\mu=q m\in S$ and define
 \[
@@ -911,7 +913,7 @@ Since by \eqref{eq:reduced-dissipation}, $c_0\Phi\le|b|^2$ and $c_0>2L$, it foll
 
 We will now show that the graph contains every minimiser in a neighbourhood of $\mu$ in the weak topology. Assume $\nu$ is a minimiser of $\cF$ which is close to $\mu$ in the weak topology. Using \eqref{eq:equilibrium-density}, we have that $\nu=(1+h)\mu$ for some $h\in X$ with small uniform norm as long as $\nu,\mu$ are sufficiently close. Decomposing $h$ as $h=\sum_i a_i\phi_i+y$ with $y\in Y$, we have that $F(a,y)=0$ and thus $P_YF(a,y)=0$. Since the map in the implicit-function theorem is unique, we have that $y=y(a)$ for some $a$ close to $0$. Thus, every minimiser $\nu$ in a neighbourhood of $\mu$ is represented by a point $a$ on the graph.
  The
-inverse coordinates $a_i=\int\phi_i\dd\nu$ are weakly continuous and form a local coordinate system, i.e. $N(\mu) \ni \nu \mapsto (a_i=\int\phi_i\dd\nu)_{1\le i\le k}\in \R^k$ is a homeomorphism onto an open set, where $N(\mu)$ is a sufficiently small neighbourhood of $\mu$ in the weak topology. The map is clearly invertible by the argument above, and the inverse is continuous by the continuity of the map $a \mapsto y(a)$ in the implicit-function theorem.   Thus $S$ is locally Euclidean without boundary, with local dimension
+inverse coordinates $a_i=\int\phi_i\dd\nu$ are weakly continuous and form a local coordinate system, i.e. $N(\mu) \ni \nu \mapsto (a_i=\int\phi_i\dd\nu)_{1\le i\le k}\in \R^k$ is a homeomorphism onto an open set, where $N(\mu)$ is a sufficiently small weak neighbourhood of $\mu$ in $S$. The map is clearly invertible by the argument above, and the inverse is continuous by the continuity of the map $a \mapsto y(a)$ in the implicit-function theorem.   Thus $S$ is locally Euclidean without boundary, with local dimension
 $\dim E$. Existence of a minimiser and lower semicontinuity on the weakly
 compact space of probability measures make $S$ nonempty and compact.
 Invariance of dimension makes its dimension locally constant. Since $S$
@@ -1076,7 +1078,10 @@ For $f\in H^1_{\mathrm{sym}}(\PP_N)$, the same assertion holds for every
 $0<r<r_*$.
 \end{theorem}
 
-The proof uses the entropy chain rule (see \cite[Lemma~5.3.1]{GrayEntropy}) after disintegrating $\nu$ with respect to a randomly chosen set of coordinate projections. The remaining one-particle marginals form a species
+For symmetric observables, Wang~\cite[Theorem~5 and Corollary~6]{Wang2025} proved \eqref{eq:defective} for every $0<r<r_*$ under additional assumptions on $W$ and $\nabla_1 W$.
+When $W(x,y)=w(x-y)$, his Assumptions~W and~R hold, for instance, if $\sum_{k\in\mathbb Z^d}|k|^2|\widehat w(k)|<\infty$ (see \cite[Remark~1]{Wang2025}).
+
+Our proof uses the entropy chain rule (see \cite[Lemma~5.3.1]{GrayEntropy}) after disintegrating $\nu$ with respect to a randomly chosen set of coordinate projections. The remaining one-particle marginals form a species
 family. For a symmetric law, they coincide and the scalar variational
 inequality applies. We first establish entropy estimates and bounds on $\nabla U_N$ relative to $Q_N$, which control the errors in this conditional argument.
 
@@ -1353,7 +1358,7 @@ Define
  \end{gathered}
 \end{equation}
 The term $b_\Delta$ is the derivative of $K(x,x)/2$.
-For fixed $x_i$, the functions $b(x_i,x_l)$, $l\ne i$, are bounded, independent, and have zero mean under $\mu^{\otimes(N-1)}(\dd x_{-i})$.
+For $\mu$-almost every $x_i$, the functions $b(x_i,x_l)$, $l\ne i$, are bounded, independent, and have zero mean under $\mu^{\otimes(N-1)}(\dd x_{-i})$.
 Hoeffding's bound \cite[Eq.~(4.16)]{Hoeffding1963}, followed by Gaussian integration, gives $a_0>0$ such that
 \[
  \begin{aligned}
@@ -1425,8 +1430,8 @@ In the symmetric case, we instead take $0<r<r_0<r_*$.
 First assume that $\nu\in\Prob((\T^d)^N)$ has a density bounded above and away from zero relative to $m^{\otimes N}$ and satisfies $I<\infty$.
 
 We first compare the energy defect of the conditional family with its dissipation.
-For each $S,x_S$, the densities $(\rho_{S,i})_{i\in R}$ with weights $1/n$ form an element of $\mathfrak A_{\mathrm{fin}}$.
-Their square roots belong to $H^1(m)$ for $\nu_S$-almost every $x_S$.
+For each $S$ and $\nu_S$-almost every $x_S$, the densities $(\rho_{S,i})_{i\in R}$ with weights $1/n$ form an element of $\mathfrak A_{\mathrm{fin}}$,
+since their square roots belong to $H^1(m)$.
 By \eqref{eq:centered-gap}, the energy defect of this family and its averaged interaction term are
 \[
  \frac1n\sum_{i\in R}\HH(\rho_{S,i}m\mid\mu)+J(\bar\rho_Sm),
@@ -2244,7 +2249,7 @@ $s-M\ge(1-A_\eta^{-1})s$. The resulting logarithmic error is bounded
 by a constant multiple of $s^2$.
 Take $M_j=2e^{s_j/2}$ and split $f_k=g_k+t_k$ with
 $g_k=f_k\wedge M_j$, $t_k=(f_k-M_j)_+$.
-The gradients of the two parts have disjoint supports almost everywhere, so
+By the chain rule, $\nabla g_k\cdot\nabla t_k=0$ almost everywhere, so
 \[
  E_k=\cE_{N_k}(g_k)+\cE_{N_k}(t_k).
 \]
@@ -3055,6 +3060,12 @@ S.~Wang,
 \emph{Uniform log-Sobolev inequalities for mean field particles with flat-convex energy},
 preprint, 2024.
 \href{https://arxiv.org/abs/2408.03283v2}{arXiv:2408.03283v2}.
+
+\bibitem{Wang2025}
+S.~Wang,
+\emph{Large-scale concentration and relaxation for mean-field Langevin particle systems},
+preprint, 2025, revised 2026.
+\href{https://arxiv.org/abs/2508.16428v3}{arXiv:2508.16428v3}.
 
 \bibitem{Sznitman1991}
 A.-S.~Sznitman,
