@@ -4,7 +4,7 @@ Matias G. Delgadino, Rishabh S. Gvalani, and Matthew Rosenzweig
 
 [![Palomar registration](https://data.palomar-registry.org/badges/PALOMAR-2026-12-24-000017.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000017&version=1)
 
-**[Read the manuscript (44 pages)](manuscript/paper.pdf)** · **[LaTeX source](manuscript/source/)** · **[Lean formalisation](lean/)** · **[Palomar registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000017&version=1)**
+**[arXiv:2612.41399](https://arxiv.org/abs/2612.41399)** · **[Read the manuscript (44 pages)](manuscript/paper.pdf)** · **[LaTeX source](manuscript/source/)** · **[Lean formalisation](lean/)** · **[Palomar registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000017&version=1)**
 
 This directory contains our work on the mean-field limit of the optimal log Sobolev constant of interacting particle systems, including the manuscript, the Lean formalisation, and further results concerning singular interactions.
 
