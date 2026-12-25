@@ -4,6 +4,8 @@
 
 Matias G. Delgadino, Rishabh S. Gvalani, and Matthew Rosenzweig
 
+**[arXiv:2612.41399](https://arxiv.org/abs/2612.41399)**
+
 How does the optimal logarithmic Sobolev constant of a mean-field Gibbs
 measure depend on the number of particles? We identify its limit both for
 symmetric observables and for arbitrary observables. Even though the Gibbs

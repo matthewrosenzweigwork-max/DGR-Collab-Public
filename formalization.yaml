@@ -35,6 +35,7 @@ sources:
       - Rishabh S. Gvalani
       - Matthew Rosenzweig
     type: paper
+    id: https://arxiv.org/abs/2612.41399
     relationship: formalizes
     location: >-
       Authors' manuscript dated 17 December 2026. Theorem 2.1 gives the
